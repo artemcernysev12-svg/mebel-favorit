@@ -200,7 +200,7 @@
 /* V41_115 (TBT): каталог парсится в Web Worker — главный поток не блокируется 2.2МБ.
    Готово -> window.CATALOG + событие catalog-ready. Фолбэк: обычный <script defer>. */
 (function(){
-  var URL_='catalog.js?v=bff83078';
+  var URL_='catalog.js?v=ff28e86a';
   var settled=false;
   function ready(arr,meta){
     if(settled) return; settled=true;
@@ -230,7 +230,7 @@
 <!-- V41_146: сайтовые скрипты с defer — HTML разбирается без остановок,
      раньше парсер стоял на 718 КБ JS в середине страницы. -->
 <script src="/chpu-routes.js?v=75f9647e" defer></script>
-<script src="app.js?v=c9189710" defer></script>
+<script src="app.js?v=2b061ef9" defer></script>
 <link rel="stylesheet" href="styles.css?v=1db69bf8">
 
 
@@ -874,12 +874,12 @@
   </div>
 </div>
 
-<script src="catalog-data/wardrobe-attic.js?v=df8f40e8" defer></script>
-<script src="catalog-data/wardrobe-attic-mif.js?v=837bbb1e" defer></script>
+<script src="catalog-data/wardrobe-attic.js?v=6dbba961" defer></script>
+<script src="catalog-data/wardrobe-attic-mif.js?v=edd853f1" defer></script>
 <!-- bed-options.js (261КБ) + mattress-options.js (172КБ) с v41_102 грузятся ЛЕНИВО (requestIdleCallback),
      не на критическом пути — см. блок «ленивая дозагрузка опций кроватей/матрасов» перед </body>. -->
-<script src="catalog-data/wardrobe-coupe.js?v=a2e6768d" defer></script>
-<script src="catalog-data/wardrobe-coupe-mif.js?v=90cbff3c" defer></script>
+<script src="catalog-data/wardrobe-coupe.js?v=2116bcd4" defer></script>
+<script src="catalog-data/wardrobe-coupe-mif.js?v=afd71f6a" defer></script>
 <script src="catalog-data/seat-options.js?v=70d5f0ee" defer></script>
 <!-- V41_146: chpu-routes.js и app.js переехали в head с defer -->
 
@@ -891,6 +891,6 @@
      Имя цели должно совпадать с настроенным в кабинете Метрики. --><!-- V41_146: карта, корзина, доставка, отзывы, заявка, фокус-ловушка и ленивые
      загрузчики вынесены в site-ui.js — общий кэшируемый файл вместо инлайна
      в каждой сгенерированной странице. -->
-<script src="site-ui.js?v=6c6a3edf" defer></script>
+<script src="site-ui.js?v=d39227c3" defer></script>
 </body>
 </html>
