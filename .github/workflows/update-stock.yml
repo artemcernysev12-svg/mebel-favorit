@@ -1,6 +1,13 @@
 name: Update stock from Yandex Mail
 
 on:
+  # Verify and apply robot fixes immediately. Stock commits do not retrigger it.
+  push:
+    branches: [main]
+    paths:
+      - scripts/update_stock_from_yandex.py
+      - tests/test_update_stock_from_yandex.py
+      - .github/workflows/update-stock.yml
   schedule:
     # Основная проверка вскоре после полуночи по времени Стерлитамака (UTC+5).
     - cron: "37 1 * * *"

@@ -3,6 +3,7 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 from datetime import datetime, timedelta, timezone
 from email.header import Header
@@ -125,6 +126,34 @@ class StaleSearchIMAP(FakeIMAP):
         rows = [f"{seq} (UID {uids[seq - 1]})".encode("ascii")
                 for seq in range(start, end + 1) if 1 <= seq <= len(uids)]
         return "OK", rows
+
+
+class ResilienceTests(unittest.TestCase):
+    def test_reconnects_after_transient_mailbox_failure(self):
+        expected = updater.UpdateResult(updater.Outcome.UNCHANGED, False)
+        with patch.object(updater, "_run_once", side_effect=[updater.MailboxError("offline"), expected]) as run_once, patch.object(updater.time, "sleep"):
+            self.assertEqual(updater.run(), expected)
+            self.assertEqual(run_once.call_count, 2)
+
+    def test_persistent_failure_is_not_reported_as_success(self):
+        with patch.object(updater, "_run_once", side_effect=updater.MailboxError("offline")) as run_once, patch.object(updater.time, "sleep"):
+            with self.assertRaises(updater.MailboxError):
+                updater.run()
+            self.assertEqual(run_once.call_count, 3)
+
+    def test_old_headers_are_never_requested_and_latest_date_wins(self):
+        now = datetime(2026, 12, 2, tzinfo=timezone.utc)
+        class OldHeaderFailsIMAP(FakeIMAP):
+            def uid(self, command, *args):
+                if command == "FETCH" and int(args[0]) == 1 and "HEADER" in str(args[1]):
+                    raise updater.imaplib.IMAP4.error("bad old header")
+                return super().uid(command, *args)
+        mailbox = OldHeaderFailsIMAP({
+            1: (now - timedelta(days=10), mail_message()),
+            2: (now - timedelta(hours=1), mail_message()),
+            3: (now - timedelta(hours=2), mail_message()),
+        })
+        self.assertEqual(updater.find_latest_matching_uid(mailbox, now=now, max_age_hours=72), b"2")
 
 
 class MimeTests(unittest.TestCase):
@@ -286,7 +315,7 @@ class MailboxTests(unittest.TestCase):
             self.assertEqual(target.read_bytes(), latest_payload)
         fetch_queries = [str(args[1]) for command, args in mailbox.calls if command == "FETCH"]
         self.assertTrue(fetch_queries)
-        self.assertTrue(all("BODY.PEEK" in query for query in fetch_queries))
+        self.assertTrue(all("BODY.PEEK" in query or query == "(INTERNALDATE)" for query in fetch_queries))
 
     def test_finds_fresh_message_when_imap_search_index_is_stale(self) -> None:
         now = datetime(2026, 10, 13, 5, 0, tzinfo=timezone.utc)

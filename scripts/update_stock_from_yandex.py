@@ -11,6 +11,7 @@ import ssl
 import stat
 import sys
 import tempfile
+import time
 import unicodedata
 import zipfile
 from dataclasses import dataclass
@@ -327,7 +328,15 @@ def find_latest_matching_uid(
           f"окно свежести с {cutoff.isoformat(timespec='minutes')} UTC")
 
     matches: list[tuple[datetime, int, bytes]] = []
-    for uid in dict.fromkeys(uids):
+    for uid in sorted(set(uids), key=int, reverse=True):
+        # Skip old mail using small metadata responses before fetching headers.
+        # Do not stop at the first match: INTERNALDATE need not follow UID order.
+        status, date_response = mailbox.uid("FETCH", uid, "(INTERNALDATE)")
+        if not _status_is_ok(status):
+            raise MailboxError("IMAP: не удалось прочитать дату письма.")
+        received_at = parse_internaldate(_internaldate_fragments(date_response))
+        if received_at < cutoff or received_at > now + timedelta(minutes=15):
+            continue
         status, fetch_response = mailbox.uid(
             "FETCH",
             uid,
@@ -689,7 +698,7 @@ def _read_max_age_hours() -> int:
     return value
 
 
-def run() -> UpdateResult:
+def _run_once() -> UpdateResult:
     email_address = os.environ.get("YANDEX_EMAIL", "").strip()
     app_password = os.environ.get("YANDEX_APP_PASSWORD", "")
     if not email_address or not app_password:
@@ -706,6 +715,7 @@ def run() -> UpdateResult:
     target = repo_root / TARGET_RELATIVE_PATH
 
     mailbox = None
+    stage = "connect"
     try:
         context = ssl.create_default_context()
         mailbox = imaplib.IMAP4_SSL(
@@ -714,7 +724,9 @@ def run() -> UpdateResult:
             ssl_context=context,
             timeout=30,
         )
+        stage = "login"
         mailbox.login(email_address, app_password)
+        stage = "select"
         status, _response = mailbox.select(MAILBOX, readonly=True)
         if not _status_is_ok(status):
             raise MailboxError("Не удалось открыть папку INBOX в Яндекс Почте.")
@@ -722,6 +734,7 @@ def run() -> UpdateResult:
             total_messages = int((_response or [b"0"])[0])
         except (TypeError, ValueError):
             total_messages = None
+        stage = "read_mail"
         return process_mailbox(
             mailbox,
             target=target,
@@ -733,7 +746,8 @@ def run() -> UpdateResult:
         raise
     except imaplib.IMAP4.error as error:
         raise MailboxError(
-            "Ошибка IMAP Яндекс Почты. Проверьте IMAP и GitHub Secrets."
+            f"IMAP: этап={stage}, тип={type(error).__name__}. "
+            "Ответ сервера скрыт для защиты данных; старый файл сохранён."
         ) from error
     except (OSError, ssl.SSLError) as error:
         raise MailboxError(
@@ -745,6 +759,20 @@ def run() -> UpdateResult:
                 mailbox.logout()
             except Exception:
                 pass
+
+
+def run() -> UpdateResult:
+    # A broken IMAP connection cannot safely be reused. Reconnect and repeat
+    # the complete read-only selection; never publish a partial selection.
+    for attempt in range(1, 4):
+        try:
+            return _run_once()
+        except MailboxError:
+            if attempt == 3:
+                raise
+            print(f"IMAP: попытка {attempt}/3 не удалась; повтор с новым соединением.")
+            time.sleep(10 * attempt)
+    raise AssertionError("unreachable")
 
 
 def write_github_outputs(result: UpdateResult) -> None:
