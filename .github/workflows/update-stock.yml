@@ -9,14 +9,10 @@ on:
       - tests/test_update_stock_from_yandex.py
       - .github/workflows/update-stock.yml
   schedule:
-    # Основная проверка вскоре после полуночи по времени Стерлитамака (UTC+5).
-    - cron: "37 1 * * *"
-      timezone: "Asia/Yekaterinburg"
-    # Резервная проверка на случай позднего письма поставщика или задержки
-    # планировщика GitHub. Скрипт идемпотентен: если файл уже обновлён,
-    # повторный запуск завершается без commit и push.
-    - cron: "7 3 * * *"
-      timezone: "Asia/Yekaterinburg"
+    # Check every 15 minutes, including late arrivals outside the usual night
+    # delivery window. Use UTC and stagger checks away from the top of the hour.
+    # An unchanged attachment does not trigger a commit or Pages rebuild.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
