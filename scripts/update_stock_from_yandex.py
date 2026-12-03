@@ -367,6 +367,9 @@ def find_latest_matching_uid(
             header_message = BytesParser(policy=policy.default).parsebytes(header_bytes)
         except Exception as error:
             raise MailboxError("Не удалось разобрать заголовки найденного письма.") from error
+        report_day = os.environ.get("STOCK_REPORT_DAY")
+        if report_day and report_day not in decode_mime_header(header_message.get("Subject", "")):
+            continue
         if not _message_matches(header_message):
             continue
 

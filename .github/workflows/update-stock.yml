@@ -9,11 +9,8 @@ on:
       - tests/test_update_stock_from_yandex.py
       - .github/workflows/update-stock.yml
   schedule:
-    # 20:07–20:52 UTC = 01:07–01:52 the next day in Sterlitamak (UTC+5).
-    # The 02:07 local check picks up mail delivered at the end of the window.
-    # An unchanged attachment does not trigger a commit or Pages rebuild.
-    - cron: "7,22,37,52 20 * * *"
-    - cron: "7 21 * * *"
+    # 20:00 UTC is 01:00 the following day in Bashkortostan.
+    - cron: "0 20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,10 +25,32 @@ jobs:
   update-stock:
     name: Check mail and update stock
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 85
 
     steps:
+      - name: Check whether today's stock was already processed
+        id: daily
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day=$(TZ=Asia/Yekaterinburg date +%d.%m.%Y)
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/stock-data/stock.json?ref=$GITHUB_REF_NAME" > "$RUNNER_TEMP/stock-current.json" || {
+            # Legacy deployments may have only the fallback XLSX.
+            gh api "repos/$GITHUB_REPOSITORY/contents/stock-data?ref=$GITHUB_REF_NAME" | jq -e 'all(.[]; .name != "stock.json")' > /dev/null
+            echo '{}' > "$RUNNER_TEMP/stock-current.json"
+          }
+          if jq -e --arg day "$day" '.date == $day' "$RUNNER_TEMP/stock-current.json" > /dev/null; then
+            echo "Today's workbook is already processed. Skipping mail."
+            echo "done=true" >> "$GITHUB_OUTPUT"
+            url="https://xn----8sbbglbyuf1awzu4i.xn--p1ai/stock-data/stock.json"
+            if ! curl -fsSL --retry 2 "$url?day=$day" | jq -e --arg day "$day" '.date == $day' > /dev/null; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+            fi
+          fi
+
       - name: Check out the default branch
+        if: steps.daily.outputs.done != 'true'
         uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
@@ -47,6 +66,7 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Set up Python
+        if: steps.daily.outputs.done != 'true'
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -54,32 +74,49 @@ jobs:
           cache-dependency-path: requirements-stock.txt
 
       - name: Install XLSX validation dependencies
+        if: steps.daily.outputs.done != 'true'
         run: python -m pip install --disable-pip-version-check -r requirements-stock.txt
 
       - name: Download and validate the latest stock workbook
+        if: steps.daily.outputs.done != 'true'
         id: stock
         env:
           YANDEX_EMAIL: ${{ secrets.YANDEX_EMAIL }}
           YANDEX_APP_PASSWORD: ${{ secrets.YANDEX_APP_PASSWORD }}
           STOCK_SENDER_EMAIL: ${{ secrets.STOCK_SENDER_EMAIL }}
+          STOCK_REPORT_DAY: ${{ steps.daily.outputs.day }}
           STOCK_MAX_EMAIL_AGE_HOURS: "72"
-        run: python scripts/update_stock_from_yandex.py
-
-      - name: Build lightweight stock.json for the site
-        # Сайт читает лёгкую «шпаргалку» вместо Excel (V41_151). Сбой или
-        # зависание конвертера НЕ останавливает обновление stock.xlsx, но
-        # битая/устаревшая шпаргалка УДАЛЯЕТСЯ — иначе она перекрывала бы
-        # свежий Excel (у сайта автоматический фолбэк на чтение stock.xlsx).
-        # Шаг идёт и при неизменном xlsx: так json восстанавливается после
-        # сбоя, а идемпотентный конвертер лишних правок не делает.
         shell: bash
         run: |
-          if ! timeout 120s python scripts/stock_to_json.py; then
-            echo "::warning::stock.json generation failed; site will fall back to XLSX"
-            rm -f -- stock-data/stock.json
-          fi
+          deadline=$(TZ=Asia/Yekaterinburg date -d 'today 02:00' +%s)
+          attempt_output="$RUNNER_TEMP/stock-attempt-output"
+          while true; do
+            : > "$attempt_output"
+            rc=0
+            GITHUB_OUTPUT="$attempt_output" python scripts/update_stock_from_yandex.py || rc=$?
+            if [[ "$rc" == 0 ]] && grep -Eq '^result=(updated|unchanged)$' "$attempt_output"; then
+              cat "$attempt_output" >> "$GITHUB_OUTPUT"
+              break
+            fi
+            if [[ "$rc" != 0 && "$rc" != 3 ]]; then exit "$rc"; fi
+            remaining=$((deadline - $(date +%s)))
+            if (( remaining <= 0 )); then
+              echo "::error::Today's stock message was not processed by the final check."
+              exit 1
+            fi
+            sleep "$(( remaining < 300 ? remaining : 300 ))"
+          done
+
+      - name: Build lightweight stock.json for the site
+        if: steps.stock.outputs.result == 'updated' || steps.stock.outputs.result == 'unchanged'
+        env:
+          REPORT_DAY: ${{ steps.daily.outputs.day }}
+        run: |
+          timeout 120s python scripts/stock_to_json.py
+          jq -e --arg day "$REPORT_DAY" '.date == $day and (.map | length > 0)' stock-data/stock.json > /dev/null
 
       - name: Commit and push a changed stock workbook
+        if: steps.stock.outputs.result == 'updated' || steps.stock.outputs.result == 'unchanged'
         id: commit
         shell: bash
         env:
