@@ -9,10 +9,11 @@ on:
       - tests/test_update_stock_from_yandex.py
       - .github/workflows/update-stock.yml
   schedule:
-    # 20:07–22:52 UTC = 01:07–03:52 the next day in Sterlitamak (UTC+5).
-    # Check every 15 minutes during the delivery window and allow for late mail.
+    # 20:07–20:52 UTC = 01:07–01:52 the next day in Sterlitamak (UTC+5).
+    # The 02:07 local check picks up mail delivered at the end of the window.
     # An unchanged attachment does not trigger a commit or Pages rebuild.
-    - cron: "7,22,37,52 20-22 * * *"
+    - cron: "7,22,37,52 20 * * *"
+    - cron: "7 21 * * *"
   workflow_dispatch:
 
 permissions:
