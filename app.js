@@ -753,7 +753,7 @@ let mattressTileLoad;
 function mattressTileRegularPrice(it) {
   if (!window.__MATTRESS_OPTIONS__ && it.f === 'Корона') {
     if (!mattressTileLoad) {
-      mattressTileLoad = loadScriptOnce('catalog-data/mattress-options.js?v=f8d52e9c')
+      mattressTileLoad = loadScriptOnce('catalog-data/mattress-options.js?v=9fcfb4c1')
         .then(() => renderGrid())
         .catch(() => { mattressTileLoad = null; });
     }
