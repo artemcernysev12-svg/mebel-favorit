@@ -9,8 +9,12 @@ on:
       - tests/test_update_stock_from_yandex.py
       - .github/workflows/update-stock.yml
   schedule:
-    # 20:00 UTC is 01:00 the following day in Bashkortostan.
-    - cron: "0 20 * * *"
+    # UTC+5: start checking at 01:07 local time, during the delivery window.
+    - cron: "7 20 * * *"
+    # 02:13 and 04:23 local time: recover a dropped run or a late delivery.
+    # The daily check below skips mail once today's workbook is processed.
+    - cron: "13 21 * * *"
+    - cron: "23 23 * * *"
   workflow_dispatch:
 
 permissions:
