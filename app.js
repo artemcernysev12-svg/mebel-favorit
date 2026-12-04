@@ -306,7 +306,7 @@ ${(()=>{ const mts=(it.c==='Матрасы'&&typeof mattressTileSizes==='functio
 ${it.f?`<div class="pc-meta">🏭 ${esc(it.f)}</div>`:''}
 ${chips.length?`<div class="pc-chips">${chips.map(c=>`<span class="pch">${esc(c)}</span>`).join('')}</div>`:''}
 </div>
-<div class="pc-foot"><div class="pc-price">${String(pr).replace(/^от\s/,'<span class="pc-from">от</span>')}</div><button class="btn-ask" onclick="event.preventDefault();event.stopPropagation();openM('${esc(it.id)}')">Узнать</button></div>
+<div class="pc-foot"><div class="pc-price">${mattressPricePairHtml(String(pr).replace(/^от\s/,'<span class="pc-from">от</span>'),it.c==='Матрасы'?mattressTileRegularPrice(it):0)}</div><button class="btn-ask" onclick="event.preventDefault();event.stopPropagation();openM('${esc(it.id)}')">Узнать</button></div>
 </a>`;}).join('');adaptCardImages(g);}
 function favEmptyExplain(em){try{var h=em.querySelector('h3'),p=em.querySelector('p'),b=em.querySelector('.btn-prim');if(!em.__orig)em.__orig={h:h.textContent,p:p.textContent,b:b.textContent,on:b.getAttribute('onclick')};var qOnly=S.q?CATALOG.filter(function(it){return favItemMatchesQ(it,S.q);}).length:0;if(S.q&&qOnly){var why=[];if(S.cat)why.push('категория «'+displayCategoryName(S.cat)+'»');if(S.fac)why.push('фабрика «'+S.fac+'»');if(FAV_RANGE_KEYS.some(function(k){return S[k]!=='';}))why.push('размеры или цена');if(S.os)why.push('«Только в наличии»');if(S.op||S.od||S.oa)why.push('переключатели в фильтрах');if(Object.keys(S.attrs||{}).length)why.push('фильтры в списке слева');h.textContent='«'+S.q+'» есть в каталоге — '+qOnly+' шт., но не с этими фильтрами';p.textContent='Мешает: '+(why.join(', ')||'фильтры')+'.';b.textContent='Показать «'+S.q+'» без фильтров';b.setAttribute('onclick','favDropFiltersKeepQ()');}else{h.textContent=em.__orig.h;p.textContent=em.__orig.p;b.textContent=em.__orig.b;b.setAttribute('onclick',em.__orig.on);}}catch(_){}}
 function favRenderHub(){let box=document.getElementById('catHubTiles');const kids=(FAV_CAT_HUBS[S.cat]||[]).filter(c=>CATALOG.some(i=>i.c===c));if(!kids.length||S.q){if(box){box.style.display='none';box.innerHTML='';box.dataset.hub='';}return;}
@@ -734,7 +734,50 @@ function mattressGiftActive(v){const a=mattressActiveArt(v);return(a&&a.g&&mattr
 function mattressTileGift(it){const rec=getMattressOptions(it);if(!rec||!rec.variants)return false;if(typeof STOCK==='undefined'||!STOCK||!STOCK.loaded)return false;return rec.variants.some(function(v){return!!mattressGiftActive(v);});}
 function mattressSizeFilterActive(){if(typeof S==='undefined'||!S)return false;return(S.wMin!==''||S.wMax!==''||S.dMin!==''||S.dMax!=='');}
 function mattressVariantMatchesFilter(v){if(S.wMin!==''&&!(Number(v.w)>=+S.wMin))return false;if(S.wMax!==''&&!(Number(v.w)<=+S.wMax))return false;if(S.dMin!==''&&!(Number(v.l)>=+S.dMin))return false;if(S.dMax!==''&&!(Number(v.l)<=+S.dMax))return false;return true;}
-function mattressFilterContext(it){if(!mattressSizeFilterActive())return null;const rec=getMattressOptions(it);if(!rec||!rec.variants||!rec.variants.length)return null;const matched=rec.variants.filter(mattressVariantMatchesFilter);if(!matched.length)return null;const stockLoaded=(typeof STOCK!=='undefined'&&STOCK&&STOCK.loaded);const inStock=stockLoaded?matched.filter(mattressVariantInStock):[];const pool=(S.os&&inStock.length)?inStock:matched;let price=Infinity;pool.forEach(function(v){const p=Number(v.price)||0;if(p>0&&p<price)price=p;});if(price===Infinity)price=0;const exactW=(S.wMin!==''&&S.wMax!==''&&+S.wMin===+S.wMax);const distinct=new Set(pool.map(function(v){return Number(v.price)||0;}));const approx=!exactW||distinct.size>1;const seen={},sizes=[];matched.slice().sort(function(a,b){return((a.w||0)-(b.w||0))||((a.l||0)-(b.l||0));}).forEach(function(v){if(!seen[v.size]){seen[v.size]=1;sizes.push({size:v.size,inStock:stockLoaded&&matched.some(function(x){return x.size===v.size&&mattressVariantInStock(x);})});}});const bestSize=(sizes.find(function(s){return s.inStock;})||sizes[0]).size;return{matched:matched,inStockCount:inStock.length,price:price,approx:approx,sizes:sizes,bestSize:bestSize,stockLoaded:stockLoaded};}
+function mattressRegularPrice(variant) {
+  const regular = Number(variant && variant.regularPrice);
+  const current = Number(variant && variant.price);
+  return current > 0 && regular > current ? regular : 0;
+}
+
+function mattressPricePairHtml(currentHtml, regular) {
+  if (!regular) return currentHtml;
+  const regularText = rub(regular);
+  return '<span class="korona-price-current">' + currentHtml + '</span> '
+    + '<s style="display:inline-block;white-space:nowrap;font-size:clamp(.75rem,.65em,1rem);font-weight:500"'
+    + ' title="Цена без скидки" aria-label="Цена без скидки: ' + regularText + '">'
+    + regularText + '</s>';
+}
+
+let mattressTileLoad;
+function mattressTileRegularPrice(it) {
+  if (!window.__MATTRESS_OPTIONS__ && it.f === 'Корона') {
+    if (!mattressTileLoad) {
+      mattressTileLoad = loadScriptOnce('catalog-data/mattress-options.js?v=f8d52e9c')
+        .then(() => renderGrid())
+        .catch(() => { mattressTileLoad = null; });
+    }
+    return 0;
+  }
+  const rec = getMattressOptions(it);
+  if (!rec || !rec.variants.length) return 0;
+  const context = mattressFilterContext(it);
+  let candidates;
+  let price;
+  if (context && context.price) {
+    candidates = context.priceVariants;
+    price = context.price;
+  } else {
+    const size = mattressCardSizeVariant(rec);
+    if (!size) return 0;
+    candidates = rec.variants.filter(v => v.size === size.size);
+    price = mattressMinPrice(it);
+  }
+  const regular = new Set(candidates.filter(v => Number(v.price) === price).map(mattressRegularPrice));
+  return regular.size === 1 ? regular.values().next().value : 0;
+}
+
+function mattressFilterContext(it){if(!mattressSizeFilterActive())return null;const rec=getMattressOptions(it);if(!rec||!rec.variants||!rec.variants.length)return null;const matched=rec.variants.filter(mattressVariantMatchesFilter);if(!matched.length)return null;const stockLoaded=(typeof STOCK!=='undefined'&&STOCK&&STOCK.loaded);const inStock=stockLoaded?matched.filter(mattressVariantInStock):[];const pool=(S.os&&inStock.length)?inStock:matched;let price=Infinity;pool.forEach(function(v){const p=Number(v.price)||0;if(p>0&&p<price)price=p;});if(price===Infinity)price=0;const exactW=(S.wMin!==''&&S.wMax!==''&&+S.wMin===+S.wMax);const distinct=new Set(pool.map(function(v){return Number(v.price)||0;}));const approx=!exactW||distinct.size>1;const seen={},sizes=[];matched.slice().sort(function(a,b){return((a.w||0)-(b.w||0))||((a.l||0)-(b.l||0));}).forEach(function(v){if(!seen[v.size]){seen[v.size]=1;sizes.push({size:v.size,inStock:stockLoaded&&matched.some(function(x){return x.size===v.size&&mattressVariantInStock(x);})});}});const bestSize=(sizes.find(function(s){return s.inStock;})||sizes[0]).size;return{priceVariants:pool,matched:matched,inStockCount:inStock.length,price:price,approx:approx,sizes:sizes,bestSize:bestSize,stockLoaded:stockLoaded};}
 function mattressTileSizes(it){const sizeF=mattressSizeFilterActive();const osF=!!(typeof S!=='undefined'&&S&&S.os);if(!sizeF&&!osF)return null;const rec=getMattressOptions(it);if(!rec||!rec.variants||!rec.variants.length)return null;const stockLoaded=(typeof STOCK!=='undefined'&&STOCK&&STOCK.loaded);let pool=sizeF?rec.variants.filter(mattressVariantMatchesFilter):rec.variants.slice();if(!pool.length)return null;const seen={},sizes=[];pool.slice().sort(function(a,b){return((a.w||0)-(b.w||0))||((a.l||0)-(b.l||0));}).forEach(function(v){if(seen[v.size])return;seen[v.size]=1;const inSt=stockLoaded&&pool.some(function(x){return x.size===v.size&&mattressVariantInStock(x);});if(osF&&!inSt)return;sizes.push({size:v.size,inStock:inSt});});if(!sizes.length)return null;return{sizes:sizes,stockLoaded:stockLoaded};}
 function mattressVariantInStock(v){return mattressVariantQty(v)>0;}
 function mattressMaxQty(it){const rec=getMattressOptions(it);if(!rec)return 0;let mx=0;rec.variants.forEach(function(v){const q=mattressVariantQty(v);if(q>mx)mx=q;});return mx;}
@@ -776,7 +819,7 @@ const ch=getMattressChoice(it,rec);const sizes=mattressSortedSizes(rec);const fa
 +'<div class="mOptLabel">Размер, см</div><div class="mOptSizeGrid">'+sizeChips+'</div>'
 +'<div class="mOptLabel">Ткань</div><div class="mOptChips">'+fabChips+'</div>'
 +'<div class="mOptSummary">'+statusHtml+giftHtml+'</div>'
-+'</div>';box.style.display='';const pri=document.getElementById('mPri');if(pri&&cur)pri.textContent=rub(cur.price);try{const _mb=document.getElementById('mStock');if(_mb){if(!stockLoaded){_mb.style.display='none';}
++'</div>';box.style.display='';const pri=document.getElementById('mPri');if(pri&&cur)pri.innerHTML=mattressPricePairHtml(rub(cur.price),mattressRegularPrice(cur));try{const _mb=document.getElementById('mStock');if(_mb){if(!stockLoaded){_mb.style.display='none';}
 else{_mb.className=inStock?'m-stock ok':'m-stock none';_mb.textContent=inStock?('\u2713 В наличии — '+curQty+' шт.'):'Под заказ';_mb.style.display='inline-flex';}}}catch(_){}
 try{renderMattressAttrs(it,cur,rec);}catch(_){}}
 let GIZ_CHOICE={};function applyGizUrlPreselect(it){const p=window.__GIZ_URL_PRE__;if(!p||!it||String(it.id)!==p.id)return;const gz=getGizBeds(it);if(!gz)return;const v=p.gv?gizVariant(gz,p.gv):gizVariant(gz,((gz.cards||{})[String(it.id)]||{}).baseKey);if(v&&String(v.card)===String(it.id)){const ad={};const grpSeen={};String(p.ga||'').split(',').forEach(k=>{const a=k&&(gz.addons||[]).find(x=>x.key===k);if(!a)return;if(a.grp){if(grpSeen[a.grp])return;grpSeen[a.grp]=1;}
@@ -1673,7 +1716,7 @@ lastY=y;}
 if(y<=SCROLLED_DOWN_THRESHOLD){body.classList.remove('bar-hidden');}
 body.classList.remove('search-hidden');}else{body.classList.remove('search-hidden');body.classList.remove('bar-hidden');if(stickyEl)stickyEl.classList.remove('shown');}
 ticking=false;};window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true;}},{passive:true});setTimeout(onScroll,200);})();const mssQ=document.getElementById('mssQ');if(mssQ){mssQ.addEventListener('input',e=>{const v=e.target.value.trim();if(typeof smartQ==='function'){smartQ(v);}else{S.q=v;const hQ=document.getElementById('hQ');const sQ=document.getElementById('sQ');if(hQ)hQ.value=v;if(sQ)sQ.value=v;page=1;if(typeof dApply==='function')dApply();else apply();}});}
-const catSel=document.getElementById('catSel');if(catSel){catSel.addEventListener('change',()=>{if(window.matchMedia('(max-width:860px)').matches&&document.body.classList.contains('fo')){setTimeout(applyAndCloseSB,250);}});}});(function(){try{var pri=document.getElementById('mPri'),st=document.getElementById('mStickyPrice');if(pri&&st){var sync=function(){st.textContent=pri.textContent;};new MutationObserver(sync).observe(pri,{childList:true,characterData:true,subtree:true});sync();}
+const catSel=document.getElementById('catSel');if(catSel){catSel.addEventListener('change',()=>{if(window.matchMedia('(max-width:860px)').matches&&document.body.classList.contains('fo')){setTimeout(applyAndCloseSB,250);}});}});(function(){try{var pri=document.getElementById('mPri'),st=document.getElementById('mStickyPrice');if(pri&&st){var sync=function(){st.textContent=(pri.querySelector('.korona-price-current')||pri).textContent;};new MutationObserver(sync).observe(pri,{childList:true,characterData:true,subtree:true});sync();}
 var mainBtn=document.getElementById('mAddCart'),bar=document.getElementById('mSticky');if(mainBtn&&bar&&'IntersectionObserver'in window){new IntersectionObserver(function(entries){bar.classList.toggle('on',!entries[0].isIntersecting);try{document.body.classList.toggle('m-stickyon',bar.classList.contains('on'));}catch(_){}},{threshold:0}).observe(mainBtn);}else if(bar){bar.classList.add('on');}}catch(_){}})();function setupMobileKitFold(){try{var mob=window.matchMedia&&window.matchMedia('(max-width:860px)').matches;['mKitComp','mKitPool'].forEach(function(id){var box=document.getElementById(id);if(box){box.classList.remove('m-folded');var h=box.querySelector('.kitHead');if(h)h.onclick=null;}});var pool=document.getElementById('mKitPool');var grid=pool&&pool.querySelector('.builderFilterGrid');if(!grid)return;var head=pool.querySelector('.builderStickyHead');var acts=pool.querySelector('.builderActions');if(head&&acts){if(mob){if(acts.parentNode!==head)head.appendChild(acts);}
 else{var topEl=pool.querySelector('.builderTop');if(topEl&&acts.parentNode!==topEl)topEl.appendChild(acts);}}
 var btn=pool.querySelector('.builderFiltersToggle');if(mob){if(!btn){btn=document.createElement('button');btn.type='button';btn.className='builderFiltersToggle';grid.parentNode.insertBefore(btn,grid);grid.classList.add('m-hide');}
