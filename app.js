@@ -576,7 +576,7 @@ function toggleMatSeries(){var box=document.getElementById('mSeriesTiles');if(!b
 function updateMattressSeriesTiles(){var box=document.getElementById('mSeriesTiles');if(!box)return;if(S.cat==='Матрасы'){renderMattressSeriesTiles();box.style.display='';var active=(S.attrs['Серия']&&S.attrs['Серия'].length===1)?S.attrs['Серия'][0]:'';box.querySelectorAll('.mst').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-series')===active);});}else{box.style.display='none';}}
 function selectMattressSeries(series){var cur=(S.attrs['Серия']&&S.attrs['Серия'].length===1)?S.attrs['Серия'][0]:'';S.cat='Матрасы';S.facetSearch={};S.attrs=(cur===series)?{}:{'Серия':[series]};var sel=document.getElementById('catSel');if(sel)sel.value='Матрасы';if(typeof updateFactoryOptions==='function')updateFactoryOptions('Матрасы');page=1;buildFacets();apply();if(!window.__ROUTING__){favWriteUrl(null,true);}
 goCat();}
-function getItemInitialPriceText(it){if(hasMattressOptions(it)){const ctx=(typeof mattressFilterContext==='function')?mattressFilterContext(it):null;if(ctx&&ctx.price)return(ctx.approx?'от ':'')+rub(ctx.price);return'от '+rub(mattressMinPrice(it));}
+function getItemInitialPriceText(it){if(hasMattressOptions(it)){const ctx=(typeof mattressFilterContext==='function')?mattressFilterContext(it):null;if(ctx&&ctx.priceVariants&&ctx.priceVariants.every(v=>v.price===null))return 'Цена по запросу';if(ctx&&ctx.price)return(ctx.approx?'от ':'')+rub(ctx.price);return'от '+rub(mattressMinPrice(it));}
 try{const _gctx=(typeof gizFilterContext==='function')?gizFilterContext(it):null;if(_gctx&&_gctx.price)return(_gctx.approx?'от ':'')+rub(_gctx.price);}catch(_){}
 if(hasWardrobeCoupe(it))return rub(getWardrobeCoupePrice(it));if(hasWardrobeAtticOption(it))return'от '+rub((getWardrobeAttic(it).base&&getWardrobeAttic(it).base.price)||it.p);if(hasBedOptions(it))return getBedInitialPriceText(it);return rub(it&&it.p);}
 function getBedCardDisplayPrice(it,fallback){if(hasBedOptions(it)){const v=getBedSelectedVariant(it)||(getBedOptions(it)&&getBedOptions(it).choices&&getBedOptions(it).choices.base);const pv=Number(v&&v.price||0);if(pv>0)return pv;}
@@ -753,7 +753,7 @@ let mattressTileLoad;
 function mattressTileRegularPrice(it) {
   if (!window.__MATTRESS_OPTIONS__ && it.f === 'Корона') {
     if (!mattressTileLoad) {
-      mattressTileLoad = loadScriptOnce('catalog-data/mattress-options.js?v=9fcfb4c1')
+      mattressTileLoad = loadScriptOnce('catalog-data/mattress-options.js?v=adc44a02')
         .then(() => renderGrid())
         .catch(() => { mattressTileLoad = null; });
     }
@@ -796,7 +796,7 @@ function mattressInitialPrice(it){const rec=getMattressOptions(it);if(!rec)retur
 function mattressVariantLink(it,v){var base='https://мебель-фаворит.рф';try{var p=(typeof chpuItemPath==='function'&&it)?chpuItemPath(it):('/?item='+encodeURIComponent(it.id));var sep=(p.indexOf('?')===-1)?'?':'&';return base+p+sep+'msize='+encodeURIComponent(v.size)+'&mfab='+encodeURIComponent(v.ftype);}catch(_){return base+'/?item='+((it&&it.id)||'');}}
 function mattressVkMessage(it,v){const fab=(v.fabric||'').toLowerCase();const grade=(String(v.ftype||'').match(/(\d+)/)||[])[1]||'';const sizeMm=((v.l||0)*10)+'*'+((v.w||0)*10);const price=(Number(v.price)||0).toLocaleString('ru-RU');const link=mattressVariantLink(it,v);const tail=(fab+' '+grade).trim();const gift=mattressGiftActive(v);return'Здравствуйте! Интересует товар:\n'
 +'\u2022 ('+(it.f||'Корона')+') '+it.t+' '+sizeMm+(tail?(' '+tail):'')+(gift?(' ('+gift+')'):'')+'\n'
-+'\u2022 Цена: '+price+' \u20bd\n'
++'\u2022 Цена: '+(v.price===null?'по запросу':price+' \u20bd')+'\n'
 +'\u2022 Ссылка: '+link+'\n'
 +'Подскажите как сделать заказ?';}
 function selectMattressSize(id,i){window.__attrFlashOnce=true;const it=findItemById(id);if(!it)return;const rec=getMattressOptions(it);if(!rec)return;const size=mattressSortedSizes(rec)[i];if(!size)return;const ch=getMattressChoice(it,rec);ch.size=size;const fabs=mattressFabricsForSize(rec,size);if(fabs.indexOf(ch.ftype)<0)ch.ftype=fabs[0];renderMattressOptions(it);favSyncVariantUrl(id);}
@@ -819,7 +819,7 @@ const ch=getMattressChoice(it,rec);const sizes=mattressSortedSizes(rec);const fa
 +'<div class="mOptLabel">Размер, см</div><div class="mOptSizeGrid">'+sizeChips+'</div>'
 +'<div class="mOptLabel">Ткань</div><div class="mOptChips">'+fabChips+'</div>'
 +'<div class="mOptSummary">'+statusHtml+giftHtml+'</div>'
-+'</div>';box.style.display='';const pri=document.getElementById('mPri');if(pri&&cur)pri.innerHTML=mattressPricePairHtml(rub(cur.price),mattressRegularPrice(cur));try{const _mb=document.getElementById('mStock');if(_mb){if(!stockLoaded){_mb.style.display='none';}
++'</div>';box.style.display='';const pri=document.getElementById('mPri');if(pri&&cur)pri.innerHTML=cur.price===null?'Цена по запросу':mattressPricePairHtml(rub(cur.price),mattressRegularPrice(cur));try{const _mb=document.getElementById('mStock');if(_mb){if(!stockLoaded){_mb.style.display='none';}
 else{_mb.className=inStock?'m-stock ok':'m-stock none';_mb.textContent=inStock?('\u2713 В наличии — '+curQty+' шт.'):'Под заказ';_mb.style.display='inline-flex';}}}catch(_){}
 try{renderMattressAttrs(it,cur,rec);}catch(_){}}
 let GIZ_CHOICE={};function applyGizUrlPreselect(it){const p=window.__GIZ_URL_PRE__;if(!p||!it||String(it.id)!==p.id)return;const gz=getGizBeds(it);if(!gz)return;const v=p.gv?gizVariant(gz,p.gv):gizVariant(gz,((gz.cards||{})[String(it.id)]||{}).baseKey);if(v&&String(v.card)===String(it.id)){const ad={};const grpSeen={};String(p.ga||'').split(',').forEach(k=>{const a=k&&(gz.addons||[]).find(x=>x.key===k);if(!a)return;if(a.grp){if(grpSeen[a.grp])return;grpSeen[a.grp]=1;}
