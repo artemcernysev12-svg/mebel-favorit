@@ -1,3 +1,9 @@
+if (!document.querySelector('link[href*="korona-bed.css"]')) {
+  const bedStyle = document.createElement('link');
+  bedStyle.rel = 'stylesheet';
+  bedStyle.href = '/korona-bed.css';
+  document.head.append(bedStyle);
+}
 const _loadedScripts=new Map();function loadScriptOnce(src){if(_loadedScripts.has(src))return _loadedScripts.get(src);const p=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>resolve();s.onerror=()=>{_loadedScripts.delete(src);reject(new Error('Не удалось загрузить '+src));};document.head.appendChild(s);});_loadedScripts.set(src,p);return p;}
 const KITCHEN_BUILDER_CATS=new Set(['Кухни','Гарнитуры и комплекты','Спальные гарнитуры','Прихожие и обувницы']);function itemNeedsKitchenData(it){if(!it)return false;if(KITCHEN_BUILDER_CATS.has(String(it.c||it.sheet||'')))return true;const rec=(typeof getWardrobeCoupe==='function')?getWardrobeCoupe(it):null;return!!(rec&&rec.display==='kit');}
 async function ensureKitchenData(){if(typeof window.__KITCHEN_COMP__!=='undefined'&&typeof window.__KITCHEN_POOL__!=='undefined'&&typeof window.__AGAVA_MODULES__!=='undefined'&&window.__MIF_KITS_MERGED__)return;await Promise.all([loadScriptOnce('catalog-data/kitchen-comp.js?v=9dfde6e9').then(()=>loadScriptOnce('catalog-data/wardrobe-kits-mif.js?v=c5b3faa4')),loadScriptOnce('catalog-data/kitchen-pools.js?v=24235570'),loadScriptOnce('catalog-data/agava-modules.js?v=f239de04')]);}
@@ -93,7 +99,7 @@ const topItems=Object.entries(itemViews).sort((a,b)=>b[1].count-a[1].count).slic
       </div>
     </div>
   `;document.body.appendChild(div);document.getElementById('adminClose').onclick=()=>{div.remove();};document.getElementById('adminClear').onclick=()=>{if(!confirm('Очистить всю локальную статистику этого браузера?'))return;localStorage.removeItem(STATS_KEY);div.remove();showToast('Статистика очищена');};document.getElementById('adminExport').onclick=()=>{const blob=new Blob([JSON.stringify(statsLoad(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mebel-favorit-stats-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);};}
-const PG=36;const CI={'Шкафы и буфеты':'🗄️','Комоды и тумбы':'🗃️','Стеллажи и этажерки':'📚','Полки':'📦','Столы':'🪑','Обеденные столы':'🍽️','Журнальные столики':'☕','Туалетные столики':'💄','Компьютерные столы':'💻','Гарнитуры и комплекты':'🏠','Тумбы под телевизор':'📺','Спальные гарнитуры':'🛏️','Кровати':'🛏️','Прихожие и обувницы':'🚪','Гардеробные системы и вешалки':'👔','Тумбы':'🗃️','Прикроватные тумбы':'🌙','Зеркала':'🪞','Кухни':'🍳','Кухонные модули':'🔧','Комплектующие':'⚙️','Диваны':'🛋️','Кресла':'💺','Подвесные кресла':'🪑','Матрасы':'🛌','Стулья':'🪑','Подставки':'📦'};const S={q:'',cat:'',fac:'',sort:'',pMin:'',pMax:'',wMin:'',wMax:'',hMin:'',hMax:'',dMin:'',dMax:'',tvLenMin:'',tvLenMax:'',op:false,od:false,os:false,oa:false,attrs:{},facetSearch:{}};function effPrice(it){if(it&&it.c==='Матрасы'&&typeof mattressMinPrice==='function'){try{const p=Number(mattressMinPrice(it))||0;if(p>0)return p;}catch(_){}}
+const PG=36;const CI={'Шкафы и буфеты':'🗄️','Комоды и тумбы':'🗃️','Стеллажи и этажерки':'📚','Полки':'📦','Столы':'🪑','Обеденные столы':'🍽️','Журнальные столики':'☕','Туалетные столики':'💄','Компьютерные столы':'💻','Гарнитуры и комплекты':'🏠','Тумбы под телевизор':'📺','Спальные гарнитуры':'🛏️','Кровати':'🛏️','Прихожие и обувницы':'🚪','Гардеробные системы и вешалки':'👔','Тумбы':'🗃️','Прикроватные тумбы':'🌙','Зеркала':'🪞','Кухни':'🍳','Кухонные модули':'🔧','Комплектующие':'⚙️','Диваны':'🛋️','Кресла':'💺','Подвесные кресла':'🪑','Матрасы':'🛌','Стулья':'🪑','Подставки':'📦'};setupBedRanges();const S={q:'',cat:'',fac:'',sort:'',pMin:'',pMax:'',wMin:'',wMax:'',kbBodyMin:'',kbBodyMax:'',kbLengthMin:'',kbLengthMax:'',hMin:'',hMax:'',dMin:'',dMax:'',tvLenMin:'',tvLenMax:'',op:false,od:false,os:false,oa:false,attrs:{},facetSearch:{}};function effPrice(it){const ctx=kbContext(it);if(ctx)return ctx.best.price;if(it&&it.c==='Матрасы'&&typeof mattressMinPrice==='function'){try{const p=Number(mattressMinPrice(it))||0;if(p>0)return p;}catch(_){}}
 if(it&&it.c==='Кровати'&&typeof gizFilterContext==='function'){try{const g=gizFilterContext(it);if(g&&g.price>0)return g.price;}catch(_){}}
 return(it&&it.p)||0;}
 let page=1,filtered=[],mPh=[],mPhI=0;window.showToast=function(text,ms){let t=document.getElementById('favToast');if(!t){t=document.createElement('div');t.id='favToast';t.className='fav-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t);}
@@ -148,8 +154,8 @@ return'';}
 function makeVkChatUrl(baseUrl){const cfg=window.SHOP_CONFIG||{};if(cfg.vkChatUrl)return cfg.vkChatUrl;const src=baseUrl||cfg.vkClubUrl||'';if(!src)return'#';const id=getVkDialogId(src);if(id){const num=id.replace(/^-/,'');return'https://vk.com/write-'+num;}
 return src;}
 function getProductVkMessage(it,avUrl){if(typeof hasMattressOptions==='function'&&hasMattressOptions(it)){try{const _r=getMattressOptions(it);const _c=getMattressChoice(it,_r);const _v=findMattressVariant(_r,_c.size,_c.ftype);if(_v)return mattressVkMessage(it,_v);}catch(_){}}
-const coupeMsg=(typeof getWardrobeCoupeMessageInfo==='function')?getWardrobeCoupeMessageInfo(it):null;const waMsg=(typeof getWardrobeAtticMessageInfo==='function')?getWardrobeAtticMessageInfo(it):null;const bedMsg=(typeof getBedOptionMessageInfo==='function')?getBedOptionMessageInfo(it):null;const gizMsg=(typeof getGizBedMessageInfo==='function')?getGizBedMessageInfo(it):null;const seatMsg=(typeof getSeatOptionMessageInfo==='function')?getSeatOptionMessageInfo(it):null;const optionMsg=coupeMsg||gizMsg||bedMsg||waMsg||seatMsg;const priceStr=optionMsg&&optionMsg.price?rub(optionMsg.price):(it&&it.p?(it.p.toLocaleString('ru-RU')+' ₽'):'цену уточнить');let title=(it&&it.t)?it.t:'товар';try{if(typeof getGizBeds==='function'&&typeof gizTitleFor==='function'){const _gtr=getGizBeds(it);if(_gtr){const _gtv=gizVariant(_gtr,gizStateOf(it,_gtr).key);if(_gtv)title=gizTitleFor(it,_gtv);}}}catch(_){}
-if(seatMsg&&seatMsg.titleSuffix)title+=seatMsg.titleSuffix;const art=(it&&it.art)||(it&&it.a&&(it.a['Артикул']||it.a['Артикул поставщика']))||'';const link=avUrl||'';const lines=[];lines.push('Здравствуйте! Интересует товар:');lines.push('• '+title);let _detailIt=it;try{if(typeof getGizBeds==='function'){const _gr=getGizBeds(it);if(_gr){const _gs=gizStateOf(it,_gr);const _gv=gizVariant(_gr,_gs.key);if(_gv)_detailIt=gizPatchedWithAddons(it,_gr,_gs);}}}catch(_){}
+const coupeMsg=(typeof getWardrobeCoupeMessageInfo==='function')?getWardrobeCoupeMessageInfo(it):null;const waMsg=(typeof getWardrobeAtticMessageInfo==='function')?getWardrobeAtticMessageInfo(it):null;const kbMsg=(window.koronaBed&&window.koronaBed.message)?window.koronaBed.message(it):null;const bedMsg=kbMsg||((typeof getBedOptionMessageInfo==='function')?getBedOptionMessageInfo(it):null);const gizMsg=(typeof getGizBedMessageInfo==='function')?getGizBedMessageInfo(it):null;const seatMsg=(typeof getSeatOptionMessageInfo==='function')?getSeatOptionMessageInfo(it):null;const optionMsg=coupeMsg||gizMsg||bedMsg||waMsg||seatMsg;const priceStr=optionMsg&&optionMsg.price?rub(optionMsg.price):(it&&it.p?(it.p.toLocaleString('ru-RU')+' ₽'):'цену уточнить');let title=(it&&it.t)?it.t:'товар';try{if(window.koronaBed&&window.koronaBed.has(it)){title=window.koronaBed.title(it)||title;}else if(typeof getGizBeds==='function'&&typeof gizTitleFor==='function'){const _gtr=getGizBeds(it);if(_gtr){const _gtv=gizVariant(_gtr,gizStateOf(it,_gtr).key);if(_gtv)title=gizTitleFor(it,_gtv);}}}catch(_){}
+if(seatMsg&&seatMsg.titleSuffix)title+=seatMsg.titleSuffix;const art=(it&&it.art)||(it&&it.a&&(it.a['Артикул']||it.a['Артикул поставщика']))||'';const link=avUrl||'';const lines=[];lines.push('Здравствуйте! Интересует товар:');lines.push('• '+title);let _detailIt=it;try{if(window.koronaBed&&window.koronaBed.has(it)){_detailIt=window.koronaBed.patchedItem(it)||it;}else if(typeof getGizBeds==='function'){const _gr=getGizBeds(it);if(_gr){const _gs=gizStateOf(it,_gr);const _gv=gizVariant(_gr,_gs.key);if(_gv)_detailIt=gizPatchedWithAddons(it,_gr,_gs);}}}catch(_){}
 const productDetailLines=(typeof getProductVkMessageDetailLines==='function')?getProductVkMessageDetailLines(_detailIt):[];if(productDetailLines&&productDetailLines.length)lines.push(...productDetailLines);if(art)lines.push('• Арт: '+art);lines.push('• Цена: '+priceStr);if(optionMsg&&optionMsg.lines&&optionMsg.lines.length)lines.push(...optionMsg.lines);if(link)lines.push('• Ссылка: '+link);lines.push('');lines.push('Подскажите как сделать заказ?');return lines.join('\n');}
 function getGenericVkMessage(){return'Здравствуйте! Пишу с сайта Мебель Фаворит. Подскажите по наличию и доставке.';}
 function getCalcVkMessage(){const items=(typeof BUILDER_CART==='object'&&BUILDER_CART)?Object.values(BUILDER_CART):[];const cur=window.__CUR_ITEM__;const lines=[];if(cur){const priceStr=cur.p?(cur.p.toLocaleString('ru-RU')+' ₽'):'цену уточнить';const avLink=cur.avito||'';lines.push('Здравствуйте! Интересует товар:');lines.push('• '+(cur.t||'товар'));const art=cur.art||(cur.a&&(cur.a['Артикул']||cur.a['Артикул поставщика']));if(art)lines.push('• Арт: '+art);lines.push('• Цена: '+priceStr);if(avLink)lines.push('• Ссылка: '+avLink);}else{lines.push('Здравствуйте! Интересует комплект:');}
@@ -170,7 +176,7 @@ const INTRA_RULES={"Шкафы и буфеты":{key:"Тип шкафов",order
 function initSelects(){const cats=orderCategories(uniq(CATALOG.map(i=>i.c).concat(Object.keys(FAV_CAT_HUBS).filter(h=>CATALOG.some(i=>favCatHas(h,i))))));const cs=document.getElementById('catSel');const GROUPS=[['Гостиная',['Диваны','Кресла','Подвесные кресла','Тумбы под телевизор','Гарнитуры и комплекты']],['Спальня',['Кровати','Матрасы','Прикроватные тумбы','Спальные гарнитуры']],['Хранение и прихожая',['Шкафы и буфеты','Комоды и тумбы','Тумбы','Прихожие и обувницы','Гардеробные системы и вешалки','Стеллажи и этажерки','Полки','Зеркала']],['Кухня',['Кухни','Кухонные модули','Комплектующие']],['Столы и рабочая зона',['Столы','Обеденные столы','Журнальные столики','Туалетные столики','Компьютерные столы','Стулья']],['Другое',['Подставки']]];const present=new Set(cats);const used=new Set();GROUPS.forEach(([label,items])=>{const available=items.filter(c=>present.has(c));if(!available.length)return;const grp=document.createElement('optgroup');grp.label=label;available.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=displayCategoryName(c);grp.appendChild(o);used.add(c);});cs.appendChild(grp);});const extras=cats.filter(c=>!used.has(c));if(extras.length){const grp=document.createElement('optgroup');grp.label='Остальное';extras.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=displayCategoryName(c);grp.appendChild(o);});cs.appendChild(grp);}
 updateFactoryOptions('');}
 function updateFactoryOptions(cat){const fs=document.getElementById('facSel');if(!fs)return;const current=S.fac||'';const pool=cat?CATALOG.filter(i=>i.c===cat):CATALOG;const facs=uniq(pool.map(i=>i.f).filter(Boolean)).sort((a,b)=>String(a).localeCompare(String(b),'ru'));fs.innerHTML='<option value="">Все</option>'+facs.map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join('');if(current&&facs.includes(current)){fs.value=current;}else{S.fac='';fs.value='';}}
-function setCat(cat){S.cat=cat;S.attrs={};S.facetSearch={};S.tvLenMin='';S.tvLenMax='';document.getElementById('catSel').value=cat;updateFactoryOptions(cat);page=1;buildFacets();apply();try{if(window.statsTrack&&cat)statsTrack('filter_used',{type:'category',value:cat});}catch(_){}}
+function setCat(cat){if(cat!=='Кровати')for(const k of ['kbBodyMin','kbBodyMax','kbLengthMin','kbLengthMax'])document.getElementById(k).value=S[k]='';S.cat=cat;S.attrs={};S.facetSearch={};S.tvLenMin='';S.tvLenMax='';document.getElementById('catSel').value=cat;updateFactoryOptions(cat);page=1;buildFacets();apply();try{if(window.statsTrack&&cat)statsTrack('filter_used',{type:'category',value:cat});}catch(_){}}
 function initHero(){const TILE_CATS=["Диваны","Кухни","Шкафы и буфеты","Кровати","Комоды и тумбы","Тумбы под телевизор",];const box=document.getElementById('heroImgs');if(!box)return;function pickPhotos(cat,max){const items=CATALOG.filter(i=>i.c===cat&&i.img);for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
 return items.slice(0,max).map(i=>i.img);}
 box.innerHTML='';TILE_CATS.forEach(cat=>{const items=CATALOG.filter(i=>i.c===cat);if(!items.length)return;const photos=pickPhotos(cat,4);if(!photos.length)return;const tile=document.createElement('a');tile.className='hi-c';tile.href=(typeof chpuCatPath==='function')?chpuCatPath(cat):'#';tile.style.textDecoration='none';tile.style.color='inherit';tile.onclick=(e)=>chpuTileNav(e,cat);const ph=document.createElement('div');ph.className='hi-ph';photos.forEach((src,i)=>{const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.alt=cat;img.dataset.orig=src;img.src=thumbU(src);if(i===0)img.classList.add('on');ph.appendChild(img);});tile.appendChild(ph);const tag=document.createElement('span');tag.className='hi-tag';tag.textContent=cat;tile.appendChild(tag);box.appendChild(tile);if(photos.length>1){let idx=0;const imgs=ph.querySelectorAll('img');setInterval(()=>{const next=(idx+1)%imgs.length;imgs[idx].classList.remove('on');imgs[next].classList.add('on');idx=next;},3500+Math.random()*1500);}});}
@@ -215,7 +221,10 @@ function attrsFlashApply(box,id,highlight){try{const tiles=box.querySelectorAll(
 const prev=__attrFlashSnap;if(__attrFlashPending&&String(id)!==__attrFlashPending.id)__attrFlashPending=null;if(highlight&&prev&&prev.id===String(id)){const changed=[];tiles.forEach(t=>{const ls=attrTileKey(t);if(prev.map[ls]!==t.textContent)changed.push(ls);});if(changed.length){if(attrsOptionPopupOpen()){if(!__attrFlashPending)__attrFlashPending={id:String(id||''),keys:new Set()};changed.forEach(k=>__attrFlashPending.keys.add(k));}else{tiles.forEach(t=>{if(changed.indexOf(attrTileKey(t))>=0)attrTileFlash(t);});}}}
 __attrFlashSnap={id:String(id||''),map};}catch(_){}}
 function attrsFlashReplay(){setTimeout(function(){try{const p=__attrFlashPending;if(!p)return;const it=window.__CUR_ITEM__;const ov=document.getElementById('mOv');if(!it||!ov||!ov.classList.contains('open')||String(it.id)!==p.id)return;if(attrsOptionPopupOpen())return;const box=document.getElementById('mAtt');if(box)box.querySelectorAll('.mA').forEach(t=>{if(p.keys.has(attrTileKey(t)))attrTileFlash(t);});__attrFlashPending=null;}catch(_){}},0);}
-function renderModalAttrs(it,opts){const box=document.getElementById('mAtt');if(!box||!it)return;const attrs=getUsefulAttrPairs(it,20);const DIMS_ROW_LABELS=['Ширина','Высота','Глубина','Длина'];const SLEEP_ROW_LABELS=['Ширина спального места','Длина спального места'];const dimPairs=attrs.filter(([l])=>DIMS_ROW_LABELS.includes(l));const sleepPairs=attrs.filter(([l])=>SLEEP_ROW_LABELS.includes(l));const restPairs=attrs.filter(([l])=>!DIMS_ROW_LABELS.includes(l)&&!SLEEP_ROW_LABELS.includes(l));const attTile=([l,v])=>`<div class="mA"><div class="mA-l">${esc(l)}</div><div class="mA-v">${esc(String(v))}</div></div>`;const dimsRowHtml=dimPairs.length>=2?`<div class="mA wide mA-dims">${dimPairs.map(([l,v])=>`<div class="mA-dim"><div class="mA-l">${esc(l)}</div><div class="mA-v">${esc(String(v))}</div></div>`).join('')}</div>`:dimPairs.map(attTile).join('');const sleepRowHtml=sleepPairs.length>=2?`<div class="mA wide mA-dims mA-sleep">${sleepPairs.map(([l,v])=>`<div class="mA-dim"><div class="mA-l">${esc(l)}</div><div class="mA-v">${esc(String(v))}</div></div>`).join('')}</div>`:sleepPairs.map(attTile).join('');box.innerHTML=dimsRowHtml+sleepRowHtml+restPairs.map(attTile).join('');attrsFlashApply(box,it.id,opts&&opts.flash);applyMobileAttrCollapse(box);}
+function renderModalAttrs(it,opts){const box=document.getElementById('mAtt');if(!box||!it)return;const attrs=getUsefulAttrPairs(it,20);
+if(it.kbHeights){const height=attrs.find(([k])=>k==='Высота');if(height)height[1]=it.kbHeights;}
+if(it.kbDimNote)attrs.unshift(['Габариты кровати',it.kbDimNote]);
+const DIMS_ROW_LABELS=['Ширина','Высота','Глубина','Длина'];const SLEEP_ROW_LABELS=['Ширина спального места','Длина спального места'];const dimPairs=attrs.filter(([l])=>DIMS_ROW_LABELS.includes(l));const sleepPairs=attrs.filter(([l])=>SLEEP_ROW_LABELS.includes(l));const restPairs=attrs.filter(([l])=>!DIMS_ROW_LABELS.includes(l)&&!SLEEP_ROW_LABELS.includes(l));const attTile=([l,v])=>`<div class="mA"><div class="mA-l">${esc(l)}</div><div class="mA-v">${esc(String(v))}</div></div>`;const dimsRowHtml=dimPairs.length>=2?`<div class="mA wide mA-dims">${dimPairs.map(([l,v])=>`<div class="mA-dim"><div class="mA-l">${esc(l)}</div><div class="mA-v">${esc(String(v))}</div></div>`).join('')}</div>`:dimPairs.map(attTile).join('');const sleepRowHtml=sleepPairs.length>=2?`<div class="mA wide mA-dims mA-sleep">${sleepPairs.map(([l,v])=>`<div class="mA-dim"><div class="mA-l">${esc(l)}</div><div class="mA-v">${esc(String(v))}</div></div>`).join('')}</div>`:sleepPairs.map(attTile).join('');box.innerHTML=dimsRowHtml+sleepRowHtml+restPairs.map(attTile).join('');attrsFlashApply(box,it.id,opts&&opts.flash);applyMobileAttrCollapse(box);}
 function applyMobileAttrCollapse(box){try{if(!box)return;var old=box.querySelector('.mAttMore');if(old)old.remove();var rows=Array.prototype.slice.call(box.querySelectorAll('.mA:not(.wide)'));rows.forEach(function(r){r.style.display='';});if(!(window.matchMedia&&window.matchMedia('(max-width:860px)').matches))return;var hidden=rows.slice(6);if(hidden.length<2)return;hidden.forEach(function(r){r.style.display='none';});var btn=document.createElement('button');btn.type='button';btn.className='mAttMore';btn.textContent='Все характеристики · '+rows.length+' ▾';btn.onclick=function(){hidden.forEach(function(r){r.style.display='';});btn.remove();};box.appendChild(btn);}catch(_){}}
 (function(){try{localStorage.removeItem('mf_mv');}catch(_){}
 document.body.dataset.mv='b';})();function syncMobileCardLayout(){try{var gal=document.querySelector('#mOv .mGal'),inf=document.querySelector('#mOv .mInf');if(!gal||!inf)return;var mob=window.matchMedia&&window.matchMedia('(max-width:860px)').matches;var multi=document.getElementById('mMulti');if(!multi)return;if(mob){if(multi.parentNode!==inf)inf.insertBefore(multi,document.getElementById('mAtt'));}else{if(multi.parentNode!==gal)gal.appendChild(multi);}}catch(_){}}
@@ -237,25 +246,103 @@ return sameFacetSet(actual,target);}
 function tvLengthValue(it){const raw=it&&it.a&&it.a['Длина под ТВ (см)'];const value=Number(String(raw===undefined||raw===null?'':raw).replace(',','.'));return Number.isFinite(value)&&value>0?value:NaN;}
 function inTvLengthRange(it,mn,mx){if(mn===''&&mx==='')return true;const value=tvLengthValue(it);if(!Number.isFinite(value))return false;return(mn===''||value>=+mn)&&(mx===''||value<=+mx);}
 const FACET_COLOR_SWATCH={'бежевый':'#d7c4a5','белый':'#f5f5f2','бирюзовый':'#36b8b2','голубой':'#71b7df','зеленый':'#3f7657','золотой':'linear-gradient(135deg,#f1d17a,#a87520)','коричневый':'#8a5a3b','серебристый':'linear-gradient(135deg,#f2f4f6,#929aa3)','серый':'#777d87','черный':'#20242b'};function facetColorSwatch(value){return FACET_COLOR_SWATCH[facetNorm(value)]||'#8a93a3';}
-function updateCategoryRangeLabels(){const widthLabel=document.getElementById('wFilterLabel');if(widthLabel)widthLabel.textContent='Ширина, см';}
+function kbData(it){return it&&it.c==='Кровати'&&window.__KORONA_BEDS__?.[it.id]}
+function kbKey(k){return ({'Ширина спального места':'w','Длина спального места':'sleepLength','Ширина':'bodyWidth','Длина':'d','Глубина':'d','Высота':'h','Тип кровати':'type'})[k]}
+function kbRows(it){
+ const rec=kbData(it);if(!rec)return [];
+ const cache=kbRows.cache||(kbRows.cache=new WeakMap());
+ if(cache.has(rec))return cache.get(rec);
+ const rows=[],c=rec.base.c;
+ for(const [h,hd] of Object.entries(rec.byH))for(const s of hd.sizes){
+   const price=Number(hd.prices[s]?.[c]),[w,l]=s.split('x').map(Number);
+   if(!(price>0))continue;
+   const [bodyWidth,d,height]=(hd.dims?.[s]||[]).map(n=>Math.round(n/10));
+   rows.push({ks:s,kh:h,kc:c,size:s.replace('x','×'),price,w,sleepLength:l,bodyWidth,d,h:height,type:w<120?'Односпальная':w<140?'Полуторная':'Двуспальная'});
+ }
+ cache.set(rec,rows);return rows;
+}
+function bedRange(v,k,opts){
+ if(opts?.excludeRange===k)return true;
+ const key=({price:'p',sleepLength:'kbLength',bodyWidth:'kbBody'})[k]||k;
+ return (!S[key+'Min']||v>=+S[key+'Min'])&&(!S[key+'Max']||v<=+S[key+'Max']);
+}
+function kbPool(it,opts={}){
+ const attrs=Object.entries(S.attrs).filter(([k,a])=>k!==opts.excludeAttr&&kbKey(k)&&a?.length);
+ return kbRows(it).filter(r=>['price','w','sleepLength','bodyWidth','h','d'].every(k=>bedRange(r[k],k,opts))&&attrs.every(([k,a])=>a.includes(String(r[kbKey(k)]))));
+}
+function kbContext(it){
+ if(!kbData(it))return null;
+ const dim=['w','h','d','kbLength','kbBody'].some(k=>S[k+'Min']||S[k+'Max'])||Object.keys(S.attrs).some(k=>kbKey(k)&&S.attrs[k]?.length);
+ const rows=kbPool(it).sort((a,b)=>a.w-b.w||a.sleepLength-b.sleepLength);
+ if(!rows.length)return null;
+ const best=rows.reduce((a,b)=>a.price<=b.price?a:b);
+ const sizes=[...new Set(rows.map(v=>v.size))].map(size=>({size}));
+ return {best,sizes,dim,approx:rows.some(r=>r.price!==best.price)};
+}
+function kbCardTitle(it,ctx){
+ if(!ctx)return it.t;
+ if(ctx.dim&&ctx.sizes.length===1)return window.koronaBed?.variantTitle(it,{s:ctx.best.ks})||it.t;
+ if(ctx.sizes.length>1)return it.t.replace(/\s*\d{2,3}\s*[×хx]\s*\d{2,3}/i,'').replace(/ (односпальная|полуторная|двуспальная) /i,' ');
+ return it.t;
+}
+function kbLink(it,ctx){
+ const path=chpuItemPath(it);if(!ctx)return path;
+ const {ks,kh,kc}=ctx.best;
+ return path+'?'+new URLSearchParams({ks,kh,kc});
+}
+function kbFacetValues(it,k,value,counts){
+ const key=kbKey(k);
+ if(!key||!kbData(it))return facetValueParts(value,k);
+ return [...new Set((counts?kbPool(it,{excludeAttr:k}):kbRows(it)).map(r=>r[key]).filter(Boolean).map(String))];
+}
+function setupBedRanges(){
+ const ref=document.getElementById('wMin')?.closest('.fg');if(!ref)return;
+ for(const id of ['kbBody','kbLength']){
+ const el=ref.cloneNode(true);el.querySelector('label').id=id+'Label';el.style.display='none';
+ el.querySelectorAll('input').forEach(n=>{n.id=id+n.id.slice(1);n.value='';});
+ ref.after(el);
+ }
+}
+function updateCategoryRangeLabels(){
+ const beds=S.cat==='Кровати';
+ for(const [key,name] of Object.entries({w:beds?'Ширина спального места':'Ширина',kbLength:'Длина спального места',kbBody:'Ширина корпуса',h:beds?'Высота корпуса':'Высота',d:beds?'Длина корпуса':'Глубина'})){
+ const el=document.getElementById(key+'Min')?.closest('.fg');if(!el)continue;
+ if(key.startsWith('kb'))el.style.display=beds?'':'none';
+ el.querySelector('.fl').textContent=name+', см';
+ el.querySelectorAll('input').forEach(n=>n.setAttribute('aria-label',name+(n.id.endsWith('Min')?' от':' до')+', см'));
+ }
+}
+
+
 function isDynamicFacetCategory(cat){return!!cat&&!FACET_DYNAMIC_EXCLUDE.has(cat);}
 function bedFilterWidth(it){if(it&&it.c==='Кровати'&&it.a){const sw=Number(it.a['Ширина спального места']);if(Number.isFinite(sw)&&sw>0)return sw;}
 return Number(it&&it.w);}
 const FACET_VALUE_ORDER={'Серия':['Эксклюзив','Элит','Карбон','Линум','Премиум','Анатомик','Джуниор','Кидс','Платинум','Титан','Тренд','Ультра','Эволюшн'],'Для кого':['Взрослым','Детям','Подросткам','Для дачи','Пожилым','Спортсменам','Тяжеловесам'],'Жёсткость':['Жёсткий','Мягкий','Средне-жёсткий','Средне-мягкий','Средний']};function sortFacetValues(key,values){if(key==='Размер спального места'||key==='Ширина спального места'||key==='Длина спального места')return values.slice().sort(function(a,b){return(parseFloat(a)||0)-(parseFloat(b)||0);});const ord=FACET_VALUE_ORDER[key];if(ord)return values.slice().sort(function(a,b){let ia=ord.indexOf(a),ib=ord.indexOf(b);if(ia<0)ia=999;if(ib<0)ib=999;return(ia-ib)||String(a).localeCompare(String(b),'ru');});return values.slice().sort(function(a,b){return String(a).localeCompare(String(b),'ru');});}
-function rangeFieldValues(it,dim){if(it&&it.c==='Матрасы'&&typeof hasMattressOptions==='function'&&hasMattressOptions(it)){const rec=getMattressOptions(it);const vs=(rec&&rec.variants)||[];if(dim==='w')return vs.map(function(v){return Number(v.w);});if(dim==='h')return vs.map(function(v){return Number(v.h);});if(dim==='d')return vs.map(function(v){return Number(v.l);});}
+function rangeFieldValues(it,dim){
+if(kbData(it))return kbPool(it,{excludeRange:dim}).map(r=>r[dim]);
+if(dim==='bodyWidth'||dim==='sleepLength'){
+const variants=gizSizeFilterMatchVariants(it,{excludeRange:dim});
+return (variants?variants.map(v=>gizPatchedItem(it,v)):[it]).map(x=>Number(dim==='bodyWidth'?x.w:x.a?.['Длина спального места']));
+}
+if(it&&it.c==='Матрасы'&&typeof hasMattressOptions==='function'&&hasMattressOptions(it)){const rec=getMattressOptions(it);const vs=(rec&&rec.variants)||[];if(dim==='w')return vs.map(function(v){return Number(v.w);});if(dim==='h')return vs.map(function(v){return Number(v.h);});if(dim==='d')return vs.map(function(v){return Number(v.l);});}
 if(dim==='w'&&it&&it.c==='Кровати'&&typeof gizSizeFilterMatchVariants==='function'){const _gvs=gizSizeFilterMatchVariants(it,{excludeRange:'w'});if(_gvs)return _gvs.map(function(v){return Number(v.w);});}
 if(dim==='w')return[bedFilterWidth(it)];if(dim==='h')return[Number(it&&it.h)];if(dim==='d')return[Number(it&&it.d)];return[];}
 function inRange(it,dim,mn,mx){if(mn===''&&mx==='')return true;const vals=rangeFieldValues(it,dim).filter(function(v){return Number.isFinite(v);});if(!vals.length)return false;return vals.some(function(v){return(mn===''||v>=+mn)&&(mx===''||v<=+mx);});}
-function matchesCurrentFilters(it,opts){opts=opts||{};if(S.cat&&!favCatHas(S.cat,it))return false;if(S.q&&!favItemMatchesQ(it,S.q))return false;if(S.fac&&it.f!==S.fac)return false;if(opts.excludeRange!=='price'&&(S.pMin!==''||S.pMax!=='')){const _ep=effPrice(it);if(S.pMin!==''&&!(_ep>=+S.pMin))return false;if(S.pMax!==''&&!(_ep<=+S.pMax))return false;}
+function matchesCurrentFilters(it,opts){opts=opts||{};if(S.cat&&!favCatHas(S.cat,it))return false;if(S.q&&!favItemMatchesQ(it,S.q))return false;if(S.fac&&it.f!==S.fac)return false;if(kbData(it)){if(!kbPool(it,opts).length)return false;}else{
+if(S.cat==='Кровати'&&(S.kbLengthMin||S.kbLengthMax||S.kbBodyMin||S.kbBodyMax)){
+ const vs=gizSizeFilterMatchVariants(it,opts);
+ if(vs?!vs.length:(!bedRange(it.w,'bodyWidth',opts)||!bedRange(it.a?.['Длина спального места'],'sleepLength',opts)))return false;
+}
+if(opts.excludeRange!=='price'&&(S.pMin!==''||S.pMax!=='')){const _ep=effPrice(it);if(S.pMin!==''&&!(_ep>=+S.pMin))return false;if(S.pMax!==''&&!(_ep<=+S.pMax))return false;}
 if(opts.excludeRange!=='w'){const _gvs=(it.c==='Кровати'&&typeof gizSizeFilterMatchVariants==='function')?gizSizeFilterMatchVariants(it,opts):null;if(_gvs){if((S.wMin!==''||S.wMax!=='')&&!_gvs.length)return false;}
 else if(!inRange(it,'w',S.wMin,S.wMax))return false;}
-if(opts.excludeRange!=='h'&&!inRange(it,'h',S.hMin,S.hMax))return false;if(opts.excludeRange!=='d'&&!inRange(it,'d',S.dMin,S.dMax))return false;if(!opts.excludeTvLength&&S.cat==='Тумбы под телевизор'&&!inTvLengthRange(it,S.tvLenMin,S.tvLenMax))return false;if(S.op&&!it.img)return false;if(S.od&&!(it.w||it.h||it.d))return false;if(S.os){const mctx=(it.c==='Матрасы'&&typeof mattressFilterContext==='function')?mattressFilterContext(it):null;if(mctx){if(!mctx.inStockCount)return false;}
+if(opts.excludeRange!=='h'&&!inRange(it,'h',S.hMin,S.hMax))return false;if(opts.excludeRange!=='d'&&!inRange(it,'d',S.dMin,S.dMax))return false;}if(!opts.excludeTvLength&&S.cat==='Тумбы под телевизор'&&!inTvLengthRange(it,S.tvLenMin,S.tvLenMax))return false;if(S.op&&!it.img)return false;if(S.od&&!(it.w||it.h||it.d))return false;if(S.os){const mctx=(it.c==='Матрасы'&&typeof mattressFilterContext==='function')?mattressFilterContext(it):null;if(mctx){if(!mctx.inStockCount)return false;}
 else if(!getCatalogAvailability(it).available)return false;}
-if(S.oa&&!it.avito)return false;if(Object.keys(S.attrs).length){for(const[k,vals]of Object.entries(S.attrs)){if(opts.excludeAttr&&opts.excludeAttr===k)continue;if(!vals||!vals.length)continue;if(isTvCombinationFacet(S.cat,k)){if(!tvCombinationMatches(it,k,vals))return false;continue;}
+if(S.oa&&!it.avito)return false;if(Object.keys(S.attrs).length){for(const[k,vals]of Object.entries(S.attrs)){if(kbData(it)&&kbKey(k))continue;if(opts.excludeAttr&&opts.excludeAttr===k)continue;if(!vals||!vals.length)continue;if(isTvCombinationFacet(S.cat,k)){if(!tvCombinationMatches(it,k,vals))return false;continue;}
 if(k==='Ширина спального места'&&it.c==='Кровати'&&typeof gizSizeFilterMatchVariants==='function'){const _gv2=gizSizeFilterMatchVariants(it,opts);if(_gv2){if(!_gv2.length)return false;continue;}}
 const pts=facetValueParts(it.a&&it.a[k],k);if(!pts.length)return false;if(!vals.some(v=>pts.includes(v)))return false;}}
 return true;}
-function updateRangeHints(){updateCategoryRangeLabels();const defs={price:['pMin','pMax','От','До'],w:['wMin','wMax','От','До'],h:['hMin','hMax','От','До'],d:['dMin','dMax','От','До']};Object.entries(defs).forEach(([rangeKey,[minId,maxId,defMin,defMax]])=>{const items=CATALOG.filter(it=>matchesCurrentFilters(it,{excludeRange:rangeKey}));const field=rangeKey==='price'?'p':rangeKey;let vals;if(field==='p'){vals=items.map(it=>Number(effPrice(it))).filter(v=>Number.isFinite(v)&&v>0);}else{vals=[];items.forEach(function(it){rangeFieldValues(it,field).forEach(function(v){if(Number.isFinite(v)&&v>0)vals.push(v);});});}
+function updateRangeHints(){updateCategoryRangeLabels();const defs={price:['pMin','pMax','От','До'],w:['wMin','wMax','От','До'],h:['hMin','hMax','От','До'],d:['dMin','dMax','От','До']};if(S.cat==='Кровати'){defs.bodyWidth=['kbBodyMin','kbBodyMax','От','До'];defs.sleepLength=['kbLengthMin','kbLengthMax','От','До'];}Object.entries(defs).forEach(([rangeKey,[minId,maxId,defMin,defMax]])=>{const items=CATALOG.filter(it=>matchesCurrentFilters(it,{excludeRange:rangeKey}));const field=rangeKey==='price'?'p':rangeKey;let vals;if(field==='p'){vals=items.flatMap(it=>kbData(it)?kbPool(it,{excludeRange:'price'}).map(r=>r.price):[Number(effPrice(it))]).filter(v=>Number.isFinite(v)&&v>0);}else{vals=[];items.forEach(function(it){rangeFieldValues(it,field).forEach(function(v){if(Number.isFinite(v)&&v>0)vals.push(v);});});}
 const minEl=document.getElementById(minId);const maxEl=document.getElementById(maxId);if(!minEl||!maxEl)return;if(vals.length){const min=Math.min(...vals);const max=Math.max(...vals);minEl.placeholder=`${defMin} ${Math.round(min)}`;maxEl.placeholder=`${defMax} ${Math.round(max)}`;minEl.min=String(Math.round(min));minEl.max=String(Math.round(max));maxEl.min=String(Math.round(min));maxEl.max=String(Math.round(max));minEl.title=`Доступный диапазон: ${Math.round(min)}–${Math.round(max)}`;maxEl.title=`Доступный диапазон: ${Math.round(min)}–${Math.round(max)}`;}else{minEl.placeholder=defMin;maxEl.placeholder=defMax;minEl.removeAttribute('min');minEl.removeAttribute('max');maxEl.removeAttribute('min');maxEl.removeAttribute('max');minEl.removeAttribute('title');maxEl.removeAttribute('title');}});}
 function buildTvLengthRangeFacet(){if(S.cat!=='Тумбы под телевизор')return null;const facetKey='Длина под ТВ, см';const sourceItems=CATALOG.filter(it=>matchesCurrentFilters(it,{excludeTvLength:true}));const values=sourceItems.map(tvLengthValue).filter(Number.isFinite);const availableMin=values.length?Math.min(...values):null;const availableMax=values.length?Math.max(...values):null;const active=S.tvLenMin!==''||S.tvLenMax!=='';const det=document.createElement('details');det.className='facet facet-range';det.open=(S.openFacets&&S.openFacets.has(facetKey))||active;det.addEventListener('toggle',function(){if(!S.openFacets)S.openFacets=new Set();if(det.open)S.openFacets.add(facetKey);else S.openFacets.delete(facetKey);});const sum=document.createElement('summary');const summaryRange=active?`${S.tvLenMin || (availableMin===null ? '…' : Math.round(availableMin))}–${S.tvLenMax || (availableMax===null ? '…' : Math.round(availableMax))}`:(availableMin===null?'—':`${Math.round(availableMin)}–${Math.round(availableMax)}`);sum.innerHTML=`<span>${facetKey}</span><span class="fhint">${summaryRange}</span>`;det.appendChild(sum);const body=document.createElement('div');body.className='fbody facet-range-body';const minValue=esc(S.tvLenMin);const maxValue=esc(S.tvLenMax);const minPlaceholder=availableMin===null?'От':`От ${Math.round(availableMin)}`;const maxPlaceholder=availableMax===null?'До':`До ${Math.round(availableMax)}`;const rangeAttrs=availableMin===null?'':` min="${Math.round(availableMin)}" max="${Math.round(availableMax)}"`;body.innerHTML=`
     <div class="frow facet-range-row">
@@ -276,9 +363,9 @@ function buildTvLengthRangeFacet(){if(S.cat!=='Тумбы под телевиз�
 function commitRange(){syncState();page=1;setTimeout(()=>apply(),0);}
 [minInput,maxInput].forEach(input=>{input.addEventListener('input',syncState);input.addEventListener('change',commitRange);input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();commitRange();input.blur();}});});det.appendChild(body);return det;}
 function buildFacets(){enrichMattressFacets();if(!S.openFacets)S.openFacets=new Set();const box=document.getElementById('attrBox');box.innerHTML='';if(!S.cat){box.innerHTML='<div class="fhints">Выберите категорию — появятся дополнительные фильтры по параметрам товара</div>';return;}
-const catItems=CATALOG.filter(i=>favCatHas(S.cat,i));const dynamic=isDynamicFacetCategory(S.cat);const km=new Map();catItems.forEach(it=>{if(!it.a)return;Object.entries(it.a).forEach(([k,v])=>{const keyNorm=String(k).toLowerCase().trim();if(!v||FACET_SKIP_KEYS.has(keyNorm)||isFacetExcluded(S.cat,k))return;if(!km.has(k))km.set(k,new Set());facetValueParts(v,k).forEach(p=>{if(p)km.get(k).add(p);});});});if(S.cat==='Кровати'&&typeof getGizBeds==='function'&&!isFacetExcluded(S.cat,'Ширина спального места')){catItems.forEach(it=>{const gz=getGizBeds(it);if(!gz)return;if(!km.has('Ширина спального места'))km.set('Ширина спального места',new Set());gz.variants.forEach(v=>{if(String(v.card)===String(it.id))km.get('Ширина спального места').add(String(v.w));});});}
+const catItems=CATALOG.filter(i=>favCatHas(S.cat,i));const dynamic=isDynamicFacetCategory(S.cat);const km=new Map();catItems.forEach(it=>{if(!it.a)return;Object.entries(it.a).forEach(([k,v])=>{const keyNorm=String(k).toLowerCase().trim();if(!v||FACET_SKIP_KEYS.has(keyNorm)||isFacetExcluded(S.cat,k))return;if(!km.has(k))km.set(k,new Set());kbFacetValues(it,k,v,false).forEach(p=>{if(p)km.get(k).add(p);});});});if(S.cat==='Кровати'&&typeof getGizBeds==='function'&&!isFacetExcluded(S.cat,'Ширина спального места')){catItems.forEach(it=>{const gz=getGizBeds(it);if(!gz)return;if(!km.has('Ширина спального места'))km.set('Ширина спального места',new Set());gz.variants.forEach(v=>{if(String(v.card)===String(it.id))km.get('Ширина спального места').add(String(v.w));});});}
 const priority=getCategoryUsefulAttrKeys(S.cat);const pIndex=new Map(priority.map((key,idx)=>[key,idx]));const keys=[...km.keys()].sort((a,b)=>{const ai=pIndex.has(a)?pIndex.get(a):Number.MAX_SAFE_INTEGER;const bi=pIndex.has(b)?pIndex.get(b):Number.MAX_SAFE_INTEGER;if(ai!==bi)return ai-bi;return a.localeCompare(b,'ru');});const nextAttrs={};let added=0;keys.forEach(key=>{const allValues=sortFacetValues(key,[...(km.get(key)||new Set())]);const selected=Array.isArray(S.attrs[key])?S.attrs[key].filter(v=>allValues.includes(v)):[];if(selected.length)nextAttrs[key]=selected.slice();if(allValues.length<2&&!selected.length)return;const keyNorm=facetNorm(key);const searchable=FACET_SEARCHABLE_KEYS.has(keyNorm);if(allValues.length>100&&!selected.length&&!searchable)return;const sourceItems=dynamic?CATALOG.filter(it=>matchesCurrentFilters(it,{excludeAttr:key})):catItems;const counts=new Map();const exactCombinationFacet=isTvCombinationFacet(S.cat,key);if(exactCombinationFacet){allValues.forEach(val=>{const candidate=selected.includes(val)?selected:selected.concat(val);const count=sourceItems.reduce((total,it)=>total+(tvCombinationMatches(it,key,candidate)?1:0),0);counts.set(val,count);});}else{sourceItems.forEach(it=>{if(key==='Ширина спального места'&&S.cat==='Кровати'&&typeof gizSizeFilterMatchVariants==='function'){const gvs=gizSizeFilterMatchVariants(it,dynamic?{excludeAttr:key}:{excludeAttr:key,excludeRange:'w'});if(gvs){const seen={};gvs.forEach(v=>{const w=String(v.w);if(!seen[w]){seen[w]=1;counts.set(w,(counts.get(w)||0)+1);}});return;}}
-facetValueParts(it.a&&it.a[key],key).forEach(val=>{counts.set(val,(counts.get(val)||0)+1);});});}
+kbFacetValues(it,key,it.a&&it.a[key],true).forEach(val=>{counts.set(val,(counts.get(val)||0)+1);});});}
 const enabledCount=allValues.reduce((acc,val)=>{const cnt=counts.get(val)||0;return acc+((cnt>0||selected.includes(val))?1:0);},0);const det=document.createElement('details');det.className='facet';det.open=(S.openFacets&&S.openFacets.has(key))||selected.length>0;det.addEventListener('toggle',function(){if(!S.openFacets)S.openFacets=new Set();if(det.open)S.openFacets.add(key);else S.openFacets.delete(key);});const sum=document.createElement('summary');const hintVal=dynamic?enabledCount:allValues.length;const facetLabel=S.cat==='Тумбы под телевизор'&&facetNorm(key)==='основной цвет'?'Основные цвета':key;sum.innerHTML=`<span>${esc(facetLabel)}</span><span class="fhint">${hintVal}</span>`;det.appendChild(sum);const isMainColorFacet=S.cat==='Тумбы под телевизор'&&facetNorm(key)==='основной цвет';const body=document.createElement('div');body.className='fbody'+(isMainColorFacet?' facet-color-body':'');let searchInput=null;if(searchable){const searchWrap=document.createElement('div');searchWrap.className='facet-search';searchWrap.innerHTML=`<input type="text" placeholder="Найти цвет..." value="${esc(S.facetSearch[key] || '')}">`;searchInput=searchWrap.querySelector('input');body.appendChild(searchWrap);}
 const list=document.createElement('div');if(isMainColorFacet)list.className='facet-color-grid';body.appendChild(list);const empty=document.createElement('div');empty.className='facet-empty';empty.textContent='Ничего не найдено';empty.style.display='none';body.appendChild(empty);allValues.forEach(v=>{const cnt=counts.get(v)||0;const checked=selected.includes(v);const disabled=dynamic&&!checked&&cnt===0;const compatible=exactCombinationFacet&&selected.length>0&&!checked&&cnt>0;const id='c'+Math.random().toString(36).slice(2);const lb=document.createElement('label');lb.className='optl'+(disabled?' off':'')+(compatible?' compatible':'');const isMainColor=isMainColorFacet;if(isMainColor)lb.className+=' facet-color-opt';lb.setAttribute('for',id);lb.dataset.text=facetNorm(formatFacetValue(S.cat,key,v));const displayValue=formatFacetValue(S.cat,key,v);if(isMainColor){lb.title=compatible?`Можно добавить: ${displayValue} — ${cnt} товаров`:`${checked ? 'Выбрано: ' : ''}${displayValue} — ${cnt} товаров`;}else if(compatible){lb.title=`Можно добавить: ${displayValue} — ${cnt} товаров`;}
 const colorDot=isMainColor?`<span class="facet-color-dot" style="background:${facetColorSwatch(displayValue)}" aria-hidden="true"><span class="facet-color-check"></span></span>`:'';const ariaLabel=isMainColor?` aria-label="${esc(displayValue)}: ${cnt} товаров${checked ? ', выбран' : compatible ? ', можно сочетать' : ''}"`:'';lb.innerHTML=`<input id="${id}" type="checkbox" data-attr="${esc(key)}" value="${esc(v)}"${ariaLabel}${checked?' checked':''}${disabled?' disabled':''}>${colorDot}<span class="optt">${esc(displayValue)}</span><span class="optc">${cnt}</span>`;list.appendChild(lb);});if(isMainColorFacet){const selection=document.createElement('div');selection.className='facet-color-selection';selection.setAttribute('aria-live','polite');selection.innerHTML=selected.length?`<span>Выбрано:</span> ${selected.map(value=>esc(formatFacetValue(S.cat,key,value))).join(', ')}`:'<span>Можно выбрать несколько сочетающихся цветов</span>';body.insertBefore(selection,empty);}
@@ -293,20 +380,20 @@ function adaptSingleCardImage(img){if(!img)return;img.classList.remove('fit-cove
 function adaptCardImages(scope){const root=scope||document;root.querySelectorAll('.pc-img img').forEach(img=>{if(img.complete&&img.naturalWidth){adaptSingleCardImage(img);}else{img.addEventListener('load',()=>adaptSingleCardImage(img),{once:true});}});}
 function renderGrid(){const g=document.getElementById('pgrid'),em=document.getElementById('empty'),lm=document.getElementById('lmW');const ri=document.getElementById('rInfo'),rt=document.getElementById('rTitle'),sc=document.getElementById('sbCnt');const shown=filtered.slice(0,page*PG);ri.textContent='Найдено: '+filtered.length+' товаров';sc.textContent=filtered.length+' товаров';if(typeof updateApplyBtnText==='function')updateApplyBtnText();if(typeof updateFilterBadges==='function')updateFilterBadges();rt.textContent=displayCategoryName(S.cat)||'Все товары';favRenderHub();if(!filtered.length){g.innerHTML='';em.style.display='block';lm.style.display='none';favEmptyExplain(em);return}
 em.style.display='none';lm.style.display=shown.length<filtered.length?'block':'none';g.innerHTML=shown.map(it=>{let _gv=null;try{const _gc=(typeof gizFilterContext==='function')?gizFilterContext(it):null;if(_gc)_gv=_gc.best;}catch(_){}
-const pr=getItemInitialPriceText(it);const dims=formatMainDimsShort(_gv?gizPatchedItem(it,_gv):it);const chips=[];const chipSeen=new Set();function addCardChip(v){const s=String(v||'').trim();if(!s)return;const key=s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');if(chipSeen.has(key))return;chipSeen.add(key);if(chips.length<3)chips.push(s);}
+const _kc=kbContext(it);const pr=getItemInitialPriceText(it);const dims=formatMainDimsShort(_kc?{...it,w:_kc.best.bodyWidth,h:_kc.best.h,d:_kc.best.d}:_gv?gizPatchedItem(it,_gv):it);const chips=[];const chipSeen=new Set();function addCardChip(v){const s=String(v||'').trim();if(!s)return;const key=s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');if(chipSeen.has(key))return;chipSeen.add(key);if(chips.length<3)chips.push(s);}
 const TILE_CHIP_SHORT={'Независимый пружинный блок':'НПБ','Пенополиуретан (ППУ)':'ППУ'};if(it.a){['Основной цвет','Цвет','Наполнение','Зеркало','Исполнение','Материал','Тип шкафов','Тип стола','Подвид товара'].forEach(k=>addCardChip(k==='Наполнение'&&TILE_CHIP_SHORT[it.a[k]]||it.a[k]))}
-return`<a class="pcard" href="${esc(chpuItemPath(it))}" onclick="return pcardNav(event,'${esc(it.id)}')">
+return`<a class="pcard" href="${esc(kbLink(it,_kc))}" onclick="return pcardNav(event,'${esc(it.id)}')">
 <div class="pc-img">${(()=>{ const stockState=getCatalogAvailability(it); return `${it.img?`<img ${imgAttrsThumb(it.img)} alt="${esc(it.t)}" data-cat="${esc(it.c)}">`:`<div class="pc-ph">${CI[it.c]||'📦'}</div>`}${stockState.available?'<span class="pc-stock">В наличии</span>':''}${(stockState.available&&typeof mattressTileGift==='function'&&mattressTileGift(it))?'<span class="pc-gift">Подарок</span>':''}${it.pn>1?`<span class="pc-phocount">${it.pn} фото</span>`:''}`; })()}</div>
 <div class="pc-body">
 <div class="pc-cat">${esc(it.c)}</div>
-<div class="pc-title">${esc(_gv?gizTitleFor(it,_gv):it.t)}</div>
-${(()=>{ const mts=(it.c==='Матрасы'&&typeof mattressTileSizes==='function')?mattressTileSizes(it):null;
+<div class="pc-title">${esc(_gv?gizTitleFor(it,_gv):kbCardTitle(it,_kc))}</div>
+${(()=>{ const mts=_kc?.dim?_kc:(it.c==='Матрасы'&&typeof mattressTileSizes==='function')?mattressTileSizes(it):null;
   if(mts) return `<div class="pc-meta pc-msizes">📐 ${mts.sizes.map(s=>`<span class="pcms${s.inStock?' in':''}">${mts.stockLoaded&&s.inStock?'✓ ':''}${esc(s.size)}</span>`).join('')}</div>`;
   return dims?`<div class="pc-meta">📐 ${esc(dims)}</div>`:''; })()}
 ${it.f?`<div class="pc-meta">🏭 ${esc(it.f)}</div>`:''}
 ${chips.length?`<div class="pc-chips">${chips.map(c=>`<span class="pch">${esc(c)}</span>`).join('')}</div>`:''}
 </div>
-<div class="pc-foot"><div class="pc-price">${mattressPricePairHtml(String(pr).replace(/^от\s/,'<span class="pc-from">от</span>'),it.c==='Матрасы'?mattressTileRegularPrice(it):0)}</div><button class="btn-ask" onclick="event.preventDefault();event.stopPropagation();openM('${esc(it.id)}')">Узнать</button></div>
+<div class="pc-foot"><div class="pc-price">${mattressPricePairHtml(String(pr).replace(/^от\s/,'<span class="pc-from">от</span>'),it.c==='Матрасы'?mattressTileRegularPrice(it):(it.f==='Корона' && it.c==='Кровати' ? window.koronaBed?.tileRegular(it) : 0))}</div><button class="btn-ask" onclick="event.preventDefault();event.stopPropagation();openM('${esc(it.id)}')">Узнать</button></div>
 </a>`;}).join('');adaptCardImages(g);}
 function favEmptyExplain(em){try{var h=em.querySelector('h3'),p=em.querySelector('p'),b=em.querySelector('.btn-prim');if(!em.__orig)em.__orig={h:h.textContent,p:p.textContent,b:b.textContent,on:b.getAttribute('onclick')};var qOnly=S.q?CATALOG.filter(function(it){return favItemMatchesQ(it,S.q);}).length:0;if(S.q&&qOnly){var why=[];if(S.cat)why.push('категория «'+displayCategoryName(S.cat)+'»');if(S.fac)why.push('фабрика «'+S.fac+'»');if(FAV_RANGE_KEYS.some(function(k){return S[k]!=='';}))why.push('размеры или цена');if(S.os)why.push('«Только в наличии»');if(S.op||S.od||S.oa)why.push('переключатели в фильтрах');if(Object.keys(S.attrs||{}).length)why.push('фильтры в списке слева');h.textContent='«'+S.q+'» есть в каталоге — '+qOnly+' шт., но не с этими фильтрами';p.textContent='Мешает: '+(why.join(', ')||'фильтры')+'.';b.textContent='Показать «'+S.q+'» без фильтров';b.setAttribute('onclick','favDropFiltersKeepQ()');}else{h.textContent=em.__orig.h;p.textContent=em.__orig.p;b.textContent=em.__orig.b;b.setAttribute('onclick',em.__orig.on);}}catch(_){}}
 function favRenderHub(){let box=document.getElementById('catHubTiles');const kids=(FAV_CAT_HUBS[S.cat]||[]).filter(c=>CATALOG.some(i=>i.c===c));if(!kids.length||S.q){if(box){box.style.display='none';box.innerHTML='';box.dataset.hub='';}return;}
@@ -315,7 +402,7 @@ if(box.dataset.hub!==S.cat||!box.children.length){box.innerHTML='';box.dataset.h
 box.style.display='';}
 function loadMore(){page++;renderGrid()}
 function tog(k){S[k]=!S[k];const map={op:'togPh',od:'togDm',os:'togSt',oa:'togAv'};const el=document.getElementById(map[k]);if(el)el.classList.toggle('on',S[k]);page=1;apply();}
-function resetAll(){['q','cat','fac','sort','pMin','pMax','wMin','wMax','hMin','hMax','dMin','dMax','tvLenMin','tvLenMax'].forEach(k=>S[k]='');S.op=false;S.od=false;S.os=false;S.oa=false;S.attrs={};S.facetSearch={};['hQ','sQ','catSel','facSel','sortSel','pMin','pMax','wMin','wMax','hMin','hMax','dMin','dMax','tvLenMin','tvLenMax'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});['togPh','togDm','togSt','togAv'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('on');});document.getElementById('attrBox').innerHTML='<div class="fhints">Выберите категорию — появятся дополнительные фильтры по параметрам товара</div>';updateFactoryOptions('');page=1;apply();}
+function resetAll(){['q','cat','fac','sort','pMin','pMax','wMin','wMax','kbBodyMin','kbBodyMax','kbLengthMin','kbLengthMax','hMin','hMax','dMin','dMax','tvLenMin','tvLenMax'].forEach(k=>S[k]='');S.op=false;S.od=false;S.os=false;S.oa=false;S.attrs={};S.facetSearch={};['hQ','sQ','catSel','facSel','sortSel','pMin','pMax','wMin','wMax','kbBodyMin','kbBodyMax','kbLengthMin','kbLengthMax','hMin','hMax','dMin','dMax','tvLenMin','tvLenMax'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});['togPh','togDm','togSt','togAv'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('on');});document.getElementById('attrBox').innerHTML='<div class="fhints">Выберите категорию — появятся дополнительные фильтры по параметрам товара</div>';updateFactoryOptions('');page=1;apply();}
 function getModalScrollEl(){return document.querySelector('#mOv .mBox');}
 let WARDROBE_ATTIC_CHOICE={};function rub(n){n=Number(n||0);return n?(n.toLocaleString('ru-RU')+' ₽'):'Цена по запросу';}
 function getWardrobeAttic(it){if(!it||!window.__WARDROBE_ATTIC__)return null;const rec=window.__WARDROBE_ATTIC__[String(it.id||'')];return(rec&&rec.attic&&rec.attic.atticId)?rec:null;}
@@ -576,7 +663,7 @@ function toggleMatSeries(){var box=document.getElementById('mSeriesTiles');if(!b
 function updateMattressSeriesTiles(){var box=document.getElementById('mSeriesTiles');if(!box)return;if(S.cat==='Матрасы'){renderMattressSeriesTiles();box.style.display='';var active=(S.attrs['Серия']&&S.attrs['Серия'].length===1)?S.attrs['Серия'][0]:'';box.querySelectorAll('.mst').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-series')===active);});}else{box.style.display='none';}}
 function selectMattressSeries(series){var cur=(S.attrs['Серия']&&S.attrs['Серия'].length===1)?S.attrs['Серия'][0]:'';S.cat='Матрасы';S.facetSearch={};S.attrs=(cur===series)?{}:{'Серия':[series]};var sel=document.getElementById('catSel');if(sel)sel.value='Матрасы';if(typeof updateFactoryOptions==='function')updateFactoryOptions('Матрасы');page=1;buildFacets();apply();if(!window.__ROUTING__){favWriteUrl(null,true);}
 goCat();}
-function getItemInitialPriceText(it){if(hasMattressOptions(it)){const ctx=(typeof mattressFilterContext==='function')?mattressFilterContext(it):null;if(ctx&&ctx.priceVariants&&ctx.priceVariants.every(v=>v.price===null))return 'Цена по запросу';if(ctx&&ctx.price)return(ctx.approx?'от ':'')+rub(ctx.price);return'от '+rub(mattressMinPrice(it));}
+function getItemInitialPriceText(it){const kc=kbContext(it);if(kc)return(kc.approx?'от ':'')+rub(kc.best.price);if(hasMattressOptions(it)){const ctx=(typeof mattressFilterContext==='function')?mattressFilterContext(it):null;if(ctx&&ctx.priceVariants&&ctx.priceVariants.every(v=>v.price===null))return 'Цена по запросу';if(ctx&&ctx.price)return(ctx.approx?'от ':'')+rub(ctx.price);return'от '+rub(mattressMinPrice(it));}
 try{const _gctx=(typeof gizFilterContext==='function')?gizFilterContext(it):null;if(_gctx&&_gctx.price)return(_gctx.approx?'от ':'')+rub(_gctx.price);}catch(_){}
 if(hasWardrobeCoupe(it))return rub(getWardrobeCoupePrice(it));if(hasWardrobeAtticOption(it))return'от '+rub((getWardrobeAttic(it).base&&getWardrobeAttic(it).base.price)||it.p);if(hasBedOptions(it))return getBedInitialPriceText(it);return rub(it&&it.p);}
 function getBedCardDisplayPrice(it,fallback){if(hasBedOptions(it)){const v=getBedSelectedVariant(it)||(getBedOptions(it)&&getBedOptions(it).choices&&getBedOptions(it).choices.base);const pv=Number(v&&v.price||0);if(pv>0)return pv;}
@@ -648,11 +735,17 @@ function renderBedOptionChoice(rec,key,id,it){const v=rec.choices[key];if(!v)ret
         ${v.hint ? `<div class="bedOpt-note">${esc(v.hint)}</div>` : ''}
       </span>
     </label>`;}
-function mountBedOptionToolsHost(){const tools=document.getElementById('mBedOptionTools');if(!tools)return;const _gcur=window.__CUR_ITEM__;if(_gcur&&typeof getGizBeds==='function'&&getGizBeds(_gcur)&&typeof placeGizTools==='function'){placeGizTools(document.getElementById('mBedOptions'),tools);return;}
+function mountBedOptionToolsHost(){const tools=document.getElementById('mBedOptionTools');if(!tools)return;const _gcur=window.__CUR_ITEM__;if(_gcur&&((window.koronaBed&&window.koronaBed.has(_gcur))||(typeof getGizBeds==='function'&&getGizBeds(_gcur)))&&typeof placeGizTools==='function'){placeGizTools(document.getElementById('mBedOptions'),tools);return;}
 const secW=document.getElementById('mMultiSizes');const inlineHost=document.querySelector('#mMultiSizes .mMulti-controls');if(inlineHost&&secW&&secW.style.display!=='none'){inlineHost.appendChild(tools);tools.classList.add('bedOptTools-inline');return;}
 const colors=document.getElementById('mMultiColors');if(colors&&colors.parentNode){colors.parentNode.insertBefore(tools,colors);tools.classList.add('bedOptTools-inline');return;}
 const fallbackHost=document.querySelector('.mGal');if(fallbackHost&&tools.parentNode!==fallbackHost)fallbackHost.appendChild(tools);tools.classList.remove('bedOptTools-inline');}
-function toggleBedOptionWindow(e,id){if(e)e.preventDefault();const pop=document.getElementById('bedOptPopup');const backdrop=document.getElementById('bedOptPopupBackdrop');if(!pop)return;const open=(pop.style.display==='none'||!pop.style.display);if(!open){closeBedOptionWindow();return;}
+function toggleBedOptionWindow(e,id){if(e)e.preventDefault();
+const item=findItemById(id);
+if(item && ['Велес','Микон','Миф'].includes(item.f) && getBedOptions(item)){
+  window.bedPreviewOptions.openStandard(item,e?.currentTarget);
+  return;
+}
+const pop=document.getElementById('bedOptPopup');const backdrop=document.getElementById('bedOptPopupBackdrop');if(!pop)return;const open=(pop.style.display==='none'||!pop.style.display);if(!open){closeBedOptionWindow();return;}
 pop.style.display='block';if(backdrop)backdrop.style.display='block';}
 function closeBedOptionWindow(){const pop=document.getElementById('bedOptPopup');const backdrop=document.getElementById('bedOptPopupBackdrop');if(pop)pop.style.display='none';if(backdrop)backdrop.style.display='none';if(typeof attrsFlashReplay==='function')attrsFlashReplay();}
 function renderBedOptionTools(it){const tools=document.getElementById('mBedOptionTools');if(!tools)return;const rec=getBedOptions(it);if(!rec||!rec.showOptions||isFixedPlankBed(rec,it)){tools.style.display='none';tools.innerHTML='';tools.classList.remove('bedOptTools-inline');return;}
@@ -674,7 +767,7 @@ const id=String(it.id||'');const baseKeys=getBedAllowedBaseKeys(rec);const baseH
         <div class="bedOpt-warn">Короб/дно можно добавить только при выбранном подъёмном механизме. Подъёмник можно выбрать и без дна.</div>
       </div>`;tools.style.display='block';tools.innerHTML=`
     <div class="bedOptTools-in">
-      <button type="button" class="bedOpt-open" onclick="toggleBedOptionWindow(event,'${esc(id)}')">⚙️ Выбрать опции</button>
+      <button type="button" class="bedOpt-open" onclick="toggleBedOptionWindow(event,'${esc(id)}')">Опции кровати ›</button>
       <div class="bedOpt-current" id="bedOptCurrentMini"></div>
     </div>
     <div class="bedOpt-pop-backdrop" id="bedOptPopupBackdrop" style="display:none" onclick="closeBedOptionWindow()"></div>
@@ -837,16 +930,17 @@ function gizStateOf(it,rec){const id=String(it.id);let st=GIZ_CHOICE[rec.mu];if(
 GIZ_CHOICE[rec.mu]=st;}
 if(window.__GIZ_PRESELECT__&&window.__GIZ_PRESELECT__.mu===rec.mu)window.__GIZ_PRESELECT__=null;const bk=rec.cards[id]&&rec.cards[id].baseKey;const fallbackKey=(bk&&gizVariant(rec,bk))?bk:((rec.variants.find(v=>String(v.card)===id)||rec.variants[0]).key);if(!gizVariant(rec,st.key))st.key=fallbackKey;const vv=gizVariant(rec,st.key);if(vv&&String(vv.card)!==id)st.key=fallbackKey;return st;}
 function gizSizeFilterMatchVariants(it,opts){const gz=(typeof getGizBeds==='function')?getGizBeds(it):null;if(!gz)return null;opts=opts||{};const useRange=opts.excludeRange!=='w';const useFacet=!(opts.excludeAttr&&opts.excludeAttr==='Ширина спального места');const vals=(S.attrs&&S.attrs['Ширина спального места'])||[];return gz.variants.filter(function(v){if(String(v.card)!==String(it.id))return false;if(useRange){if(S.wMin!==''&&!(Number(v.w)>=+S.wMin))return false;if(S.wMax!==''&&!(Number(v.w)<=+S.wMax))return false;}
-if(useFacet&&vals.length&&vals.indexOf(String(v.w))<0)return false;return true;});}
-function gizSizeFilterActive(){if(typeof S==='undefined'||!S||S.cat!=='Кровати')return false;return S.wMin!==''||S.wMax!==''||!!((S.attrs['Ширина спального места']||[]).length);}
+if(useFacet&&vals.length&&vals.indexOf(String(v.w))<0)return false;
+if(S.cat==='Кровати'&&(S.kbLengthMin||S.kbLengthMax||S.kbBodyMin||S.kbBodyMax)){const x=gizPatchedItem(it,v);if(!bedRange(x.w,'bodyWidth',opts)||!bedRange(x.a?.['Длина спального места'],'sleepLength',opts))return false;}return true;});}
+function gizSizeFilterActive(){if(typeof S==='undefined'||!S||S.cat!=='Кровати')return false;return !!(S.kbBodyMin||S.kbBodyMax||S.kbLengthMin||S.kbLengthMax)||S.wMin!==''||S.wMax!==''||!!((S.attrs['Ширина спального места']||[]).length);}
 function gizQuerySizes(){if(typeof S==='undefined'||!S||!S.q)return null;let q=String(S.q);const out=[];const add=function(v){if(Number.isFinite(v)&&v>=80&&v<=180&&out.indexOf(v)<0)out.push(v);};q=q.replace(/(\d{2,3})\s*[x\u00d7\u0445]\s*(\d{2,3})/gi,function(_m,w){add(Number(w));return' ';});q.split(/[^0-9]+/).forEach(function(t){add(Number(t));});return out.length?out:null;}
 function gizContextActive(){return gizSizeFilterActive()||!!gizQuerySizes();}
 function gizFilterContext(it){const filterOn=gizSizeFilterActive();const qSizes=gizQuerySizes();if(!filterOn&&!qSizes)return null;let matched=gizSizeFilterMatchVariants(it,null);if(!matched||!matched.length)return null;if(qSizes){const sub=matched.filter(function(v){return qSizes.indexOf(Number(v.w))>=0;});if(sub.length)matched=sub;else if(!filterOn)return null;}
-const ms=matched.slice().sort(function(x,y){return(y.w-x.w)||((Number(x.price)||0)-(Number(y.price)||0));});const best=ms[0];const approx=ms.some(function(v){return(Number(v.price)||0)!==(Number(best.price)||0);});return{matched:matched,best:best,price:Number(best.price)||0,approx:approx};}
+const ms=matched.slice().sort(function(x,y){return((Number(x.price)||0)-(Number(y.price)||0))||(x.w-y.w);});const best=ms[0];const approx=ms.some(function(v){return(Number(v.price)||0)!==(Number(best.price)||0);});return{matched:matched,best:best,price:Number(best.price)||0,approx:approx};}
 function gizPriceOf(rec,st){const v=gizVariant(rec,st.key);if(!v)return 0;let p=Number(v.price)||0;(rec.addons||[]).forEach(a=>{if(st.addons&&st.addons[a.key])p+=Number(a.price)||0;});return p;}
 function gizSummaryText(rec,st){const v=gizVariant(rec,st.key);if(!v)return'';let s=v.sum?v.sum:(v.size+', '+(v.pm?'с подъёмным механизмом':'без подъёмного механизма'));if(!v.sum&&v.exec)s+=', '+v.exec;(rec.addons||[]).forEach(a=>{if(st.addons&&st.addons[a.key]){const l=String(a.label);s+=' + '+(v.sum?l.charAt(0).toLowerCase()+l.slice(1):l.toLowerCase());}});return s;}
 function gizBedTypeWord(w){return w<120?'односпальная':(w<140?'полуторная':'двуспальная');}
-function gizTitleFor(it,v){let t=String((it&&it.t)||'');if(v&&v.title&&String(v.card)===String(it&&it.id))return v.title;if(!v||!v.size)return t;if(!/\d{2,3}\s*\u00d7\s*\d{2,3}/.test(t))return t;t=t.replace(/\d{2,3}\s*\u00d7\s*\d{2,3}/,v.size);const word=gizBedTypeWord(Number(v.w)||0);t=t.replace(/односпальная|полуторная|двуспальная/i,function(m){return m.charAt(0)===m.charAt(0).toUpperCase()?word.charAt(0).toUpperCase()+word.slice(1):word;});return t;}
+function gizTitleFor(it,v){let t=String((it&&it.t)||'');if(String(it&&it.id)==='8517009605'&&v&&v.size)return t.replace(/160[хx×]200/i,v.size);if(v&&v.title&&String(v.card)===String(it&&it.id))return v.title;if(!v||!v.size)return t;if(!/\d{2,3}\s*\u00d7\s*\d{2,3}/.test(t))return t;t=t.replace(/\d{2,3}\s*\u00d7\s*\d{2,3}/,v.size);const word=gizBedTypeWord(Number(v.w)||0);t=t.replace(/односпальная|полуторная|двуспальная/i,function(m){return m.charAt(0)===m.charAt(0).toUpperCase()?word.charAt(0).toUpperCase()+word.slice(1):word;});return t;}
 function gizPatchedItem(it,v){if(!it||!v)return it;const clone=Object.assign({},it,{a:Object.assign({},it.a||{})});clone.t=gizTitleFor(it,v);if(v.ta){Object.keys(v.ta).forEach(k=>{if(v.ta[k]===null)delete clone.a[k];else clone.a[k]=v.ta[k];});if(v.nodims){delete clone.w;delete clone.d;delete clone.a['Ширина'];delete clone.a['Глубина'];}
 if(v.nocw){delete clone.w;delete clone.a['Ширина'];}
 if(v.noh){delete clone.h;delete clone.a['Высота'];}
@@ -866,7 +960,7 @@ const gap=10,need=list.scrollHeight;const below=bottom-btn.bottom-gap,above=btn.
 function placeGizTools(box,tools,forIt){const _cur=forIt||window.__CUR_ITEM__;const _multi=document.getElementById('mMulti');const _secC=document.getElementById('mMultiColors');if(_cur&&(_cur.c==='Диваны'||_cur.sheet==='Диваны')&&_multi&&_secC&&_secC.parentElement===_multi){if(tools.nextElementSibling!==_secC)_multi.insertBefore(tools,_secC);if(tools.innerHTML.trim())_multi.style.display='';tools.classList.remove('bedOptTools-inline');tools.classList.add('gizTools');return;}
 const mob=window.matchMedia&&window.matchMedia('(max-width:860px)').matches;if(mob){if(box&&box.parentElement&&tools.nextElementSibling!==box){box.parentElement.insertBefore(tools,box);}}else{const multi=document.getElementById('mMulti');if(multi&&multi.parentElement&&tools.previousElementSibling!==multi){multi.insertAdjacentElement('afterend',tools);}}
 tools.classList.remove('bedOptTools-inline');tools.classList.add('gizTools');}
-function syncGizToolsPlacement(){try{const it=window.__CUR_ITEM__;const ov=document.getElementById('mOv');if(!it||!ov||!ov.classList.contains('open'))return;if(typeof getGizBeds!=='function'||!getGizBeds(it))return;const box=document.getElementById('mBedOptions');const tools=document.getElementById('mBedOptionTools');if(tools)placeGizTools(box,tools);}catch(_){}}
+function syncGizToolsPlacement(){try{const it=window.__CUR_ITEM__;const ov=document.getElementById('mOv');if(!it||!ov||!ov.classList.contains('open'))return;const _isKb=!!(window.koronaBed&&window.koronaBed.has(it));if(!_isKb&&(typeof getGizBeds!=='function'||!getGizBeds(it)))return;const box=document.getElementById('mBedOptions');const tools=document.getElementById('mBedOptionTools');if(tools)placeGizTools(box,tools);}catch(_){}}
 function gizSz(v){return String(v&&v.sz!=null?v.sz:(v?v.w:''));}
 function renderGizBedOptions(it){const box=document.getElementById('mBedOptions');if(!box)return false;const rec=getGizBeds(it);if(!rec)return false;const tools=document.getElementById('mBedOptionTools');const st=gizStateOf(it,rec);const cur=gizVariant(rec,st.key);if(!cur){box.style.display='none';box.innerHTML='';if(tools){tools.style.display='none';tools.innerHTML='';}return true;}
 if(rec.variants.length<2&&!(rec.addons||[]).length&&!gizLinkRows(rec).length){box.style.display='none';box.innerHTML='';if(tools){tools.style.display='none';tools.innerHTML='';}return true;}
@@ -894,10 +988,14 @@ grpOrder.filter(g=>grpAddons[g][0].ui!=='plate').forEach(g=>{const list=grpAddon
 +'<span class="gizAddL"><span class="gizAddBox"></span></span><span class="gizAddTxt"><b>'+esc(a.on||a.label)+'</b>'
 +(a.note?(a.info?'<button type="button" class="gizNote" data-gi="'+esc(a.key)+'" title="'+esc(a.info)+'">'+esc(a.note)+'</button>':'<span>'+esc(a.note)+'</span>'):'')+'</span>'
 +'<em>+'+Number(a.price).toLocaleString('ru-RU')+' \u20bd</em></label>').join('')+'</div></div>');}
-(rec.addons||[]).filter(a=>!a.grp&&a.ui!=='check').forEach(a=>{const on=!!(st.addons&&st.addons[a.key]);html.push('<label class="bedOpt-check"><input type="checkbox" '+(on?'checked':'')+' data-ga="'+esc(a.key)+'"> <span class="bedOpt-check-body"><span class="bedOpt-check-line">'+esc(a.label)+' <b>+'+Number(a.price).toLocaleString('ru-RU')+' \u20bd</b></span></span></label>');});if(tools){tools.innerHTML=html.join('');tools.style.display='flex';tools.onclick=function(e){const more=e.target.closest('[data-gmore]');if(more){const row=more.closest('.gizRow');if(row)row.classList.remove('gizFold');more.remove();return;}
+(rec.addons||[]).filter(a=>!a.grp&&a.ui!=='check').forEach(a=>{const on=!!(st.addons&&st.addons[a.key]);html.push('<label class="bedOpt-check"><input type="checkbox" '+(on?'checked':'')+' data-ga="'+esc(a.key)+'"> <span class="bedOpt-check-body"><span class="bedOpt-check-line">'+esc(a.label)+' <b>+'+Number(a.price).toLocaleString('ru-RU')+' \u20bd</b></span></span></label>');});if(tools){tools.innerHTML=html.join('');tools.style.display='flex';
+if(it.c==='Кровати' && ['Гизмаркет','Османи'].includes(it.f)){
+  window.bedPreviewOptions.renderVariantOptions(it,rec,tools,st,cur);
+}
+tools.onclick=function(e){const more=e.target.closest('[data-gmore]');if(more){const row=more.closest('.gizRow');if(row)row.classList.remove('gizFold');more.remove();return;}
 const inf=e.target.closest('[data-gi]');if(inf){e.preventDefault();e.stopPropagation();const a=(rec.addons||[]).find(x=>x.key===inf.dataset.gi);if(a&&typeof favOpenInfo==='function')favOpenInfo(a.on||a.label,'<div>'+esc(a.info||'')+'</div>');return;}
 const b=e.target.closest('[data-gw]');if(!b||b.disabled)return;gizPick(String(it.id),b.dataset.gw,b.dataset.gv);};tools.onchange=function(e){const c=e.target.closest('[data-ga]');if(c)gizPick(String(it.id),'addon',c.dataset.ga);};}
-box.style.display='none';box.innerHTML='';box.onclick=null;box.onchange=null;const pri=document.getElementById('mPri');if(pri)pri.textContent=gizPriceOf(rec,st).toLocaleString('ru-RU')+' \u20bd';try{const tEl=document.getElementById('mTit');if(tEl)tEl.textContent=gizTitleFor(it,cur);}catch(_){}
+box.style.display='none';box.innerHTML='';box.onclick=null;box.onchange=null;const pri=document.getElementById('mPri');if(pri)pri.textContent=gizPriceOf(rec,st).toLocaleString('ru-RU')+' \u20bd';try{const tEl=document.getElementById('mTit');if(tEl)tEl.textContent=gizTitleFor(it,cur);if(String(it.id)==='8517009605'&&tEl&&document.getElementById('mOv').classList.contains('open'))document.title=seoItemTitle(gizPatchedItem(it,cur));}catch(_){}
 try{renderModalAttrs(gizPatchedWithAddons(it,rec,st));}catch(_){}
 return true;}
 function gizPlateRow(label,items){const rubF=n=>Number(n).toLocaleString('ru-RU')+' ₽';const many=items.length>5,hideFrom=4,onIdx=items.findIndex(x=>x.on),open=!many||onIdx>=hideFrom;return'<div class="gizRow'+(many&&!open?' gizFold':'')+'"><div class="gizLbl">'+esc(label)+'</div><div class="gizPlates">'
@@ -911,11 +1009,11 @@ window.gizPick=function(id,what,val){window.__attrFlashOnce=true;const it=findIt
 const tg=gizLinkTarget(rec,st,li);if(!tg.trec||!tg.key)return;GIZ_CHOICE[tg.trec.mu]={key:tg.key,addons:tg.addons};window.__TAB_REPLACE__=true;navOpen(String(li.card));return;}
 if(what==='addon'){st.addons=st.addons||{};const ad=(rec.addons||[]).find(a=>a.key===val);if(ad&&ad.grp){(rec.addons||[]).forEach(a=>{if(a.grp===ad.grp&&a.key!==val)delete st.addons[a.key];});st.addons[val]=true;}else st.addons[val]=!st.addons[val];target=cur;}else if(what==='addon-off'){st.addons=st.addons||{};(rec.addons||[]).forEach(a=>{if(a.grp===String(val))delete st.addons[a.key];});target=cur;}else if(what==='size'){const w=String(val);const co=cur.opt||'';target=rec.variants.find(v=>gizSz(v)===w&&v.pm===cur.pm&&(v.opt||'')===co&&v.exec===cur.exec)||rec.variants.find(v=>gizSz(v)===w&&v.pm===cur.pm&&(v.opt||'')===co)||rec.variants.find(v=>gizSz(v)===w&&v.pm===cur.pm&&v.exec===cur.exec)||rec.variants.find(v=>gizSz(v)===w&&v.pm===cur.pm)||rec.variants.find(v=>gizSz(v)===w);}else if(what==='opt'){const o=String(val);target=rec.variants.find(v=>gizSz(v)===gizSz(cur)&&v.pm===cur.pm&&v.opt===o&&v.exec===cur.exec)||rec.variants.find(v=>gizSz(v)===gizSz(cur)&&v.pm===cur.pm&&v.opt===o)||rec.variants.find(v=>v.opt===o);}else if(what==='pm'){const pm=!!Number(val);target=rec.variants.find(v=>gizSz(v)===gizSz(cur)&&v.pm===pm&&(v.opt||'')===(cur.opt||'')&&v.exec===cur.exec)||rec.variants.find(v=>gizSz(v)===gizSz(cur)&&v.pm===pm&&v.exec===cur.exec)||rec.variants.find(v=>gizSz(v)===gizSz(cur)&&v.pm===pm)||rec.variants.find(v=>v.pm===pm);}else if(what==='key'){target=gizVariant(rec,String(val));}
 if(!target)return;st.key=target.key;if(String(target.card)!==String(it.id)){window.__GIZ_PRESELECT__={mu:rec.mu,targetId:String(target.card),key:target.key,addons:Object.assign({},st.addons||{})};navOpen(String(target.card));return;}
-renderGizBedOptions(it);favSyncVariantUrl(it.id);};function renderBedOptions(it){if(typeof getGizBeds==='function'&&getGizBeds(it)){renderGizBedOptions(it);return;}
+renderGizBedOptions(it);favSyncVariantUrl(it.id);};function renderBedOptions(it){if(window.koronaBed&&window.koronaBed.render(it))return;if(typeof getGizBeds==='function'&&getGizBeds(it)){renderGizBedOptions(it);return;}
 const box=document.getElementById('mBedOptions');const tools=document.getElementById('mBedOptionTools');if(tools)tools.classList.remove('gizTools');if(!box)return;const rec=getBedOptions(it);if(!rec||!rec.showOptions||isFixedPlankBed(rec,it)){box.style.display='none';box.innerHTML='';if(tools){tools.style.display='none';tools.innerHTML='';}
 return;}
 renderBedOptionTools(it);box.style.display='none';box.innerHTML='';updateBedOptionSelection(it);}
-function getBedOptionMessageInfo(it){const rec=getBedOptions(it);if(!rec)return null;const variant=getBedSelectedVariant(it)||(rec.choices&&rec.choices.base);if(!variant)return null;const label=bedOptionCustomerLabel(rec,variant);return{price:Number(variant.price||rec.basePrice||it.p||0),lines:['• Размер спального места: '+(rec.sleepLabel||(rec.size?(rec.size+'×200'):'—')),'• Комплектация: '+label].filter(Boolean)};}
+function getBedOptionMessageInfo(it){const kb=window.koronaBed&&window.koronaBed.message(it);if(kb)return kb;const rec=getBedOptions(it);if(!rec)return null;const variant=getBedSelectedVariant(it)||(rec.choices&&rec.choices.base);if(!variant)return null;const label=bedOptionCustomerLabel(rec,variant);return{price:Number(variant.price||rec.basePrice||it.p||0),lines:['• Размер спального места: '+(rec.sleepLabel||(rec.size?(rec.size+'×200'):'—')),'• Комплектация: '+label].filter(Boolean)};}
 function refreshBedMiniOptionViews(){try{if(window.__CUR_ITEM__)renderKitComposition(window.__CUR_ITEM__);}catch(_){}
 try{if(BUILDER&&BUILDER.ownerId)renderBuilderGrid();}catch(_){}
 try{renderCalcPanel();}catch(_){}}
@@ -1001,7 +1099,7 @@ function openM(id,opts){const it=findItemById(id);if(!it)return;chpuDropSeoBlock
 try{if(window.statsTrack)statsTrack('view_item',{id:it.id,t:it.t,c:it.c});}catch(_){}
 hideCalcPanel();const backBtn=document.getElementById('mBack');if(backBtn){backBtn.style.display=NAV_STACK.length?'':'none';}
 const needsKitchen=itemNeedsKitchenData(it);const _ext=(it.img&&/\.webp$/i.test(it.img))?'webp':'jpg';const base=it.img?it.img.replace(/\/\d+\.(?:jpe?g|png|webp)$/i,'/'):null;mPh=it.img?[it.img]:[];const maxN=it.pn||14;if(base)for(let n=2;n<=maxN;n++)mPh.push(base+String(n).padStart(2,'0')+'.'+_ext);mPhI=0;document.getElementById('mCat').textContent=it.c||'';document.getElementById('mTit').textContent=it.t;const tit=document.getElementById('mTit');let stockEl=document.getElementById('mStock');if(!stockEl){stockEl=document.createElement('div');stockEl.id='mStock';tit.parentNode.insertBefore(stockEl,tit.nextSibling);}
-updateModalStockBadge(it,stockEl);document.getElementById('mPri').textContent=getItemInitialPriceText(it);renderModalAttrs(it);syncMobileCardLayout();setupMobileKitFold();if(opts&&(opts.gv||opts.ga)){window.__GIZ_URL_PRE__={id:String(it.id),gv:String(opts.gv||''),ga:String(opts.ga||'')};try{applyGizUrlPreselect(it);}catch(_){}}
+updateModalStockBadge(it,stockEl);document.getElementById('mPri').textContent=getItemInitialPriceText(it);renderModalAttrs(it);syncMobileCardLayout();setupMobileKitFold();if(window.koronaBed&&window.koronaBed.applyUrl&&opts){try{window.koronaBed.applyUrl(it,opts);}catch(_){}}if(opts&&(opts.gv||opts.ga)){window.__GIZ_URL_PRE__={id:String(it.id),gv:String(opts.gv||''),ga:String(opts.ga||'')};try{applyGizUrlPreselect(it);}catch(_){}}
 if(opts&&(opts.bb||opts.ba)){window.__BED_PRESELECT__={id:String(it.id),bb:String(opts.bb||''),ba:String(opts.ba||'')};try{applyBedPreselect(it);}catch(_){}}
 if(opts&&(opts.wa||opts.wl)){try{const _war=getWardrobeAttic(it);if(_war){WARDROBE_ATTIC_CHOICE[String(it.id)]='base';WARDROBE_LED_CHOICE[String(it.id)]=false;if(opts.wa&&getWardrobeAtticRadioVariants(_war).some(v=>v.key===String(opts.wa)))WARDROBE_ATTIC_CHOICE[String(it.id)]=String(opts.wa);if(opts.wl&&wardrobeRecHasLed(_war))WARDROBE_LED_CHOICE[String(it.id)]=true;}}catch(_){}}
 if(opts&&opts.seat){try{if(shouldShowSeatOption(it)){SEAT_OPTION_CHOICE[String(it.id)]=true;const _svs=getSeatVariants(getSeatOption(it.id));const _svi=Number(opts.seatv)||0;if(_svs&&_svi>0&&_svi<_svs.length)SEAT_OPTION_VARIANT[String(it.id)]=_svi;}}catch(_){}}
@@ -1465,7 +1563,7 @@ var pvZoom={on:false,scale:2,x:0,y:0};function pvApplyTransform(){var img=docume
 function pvClampPan(){var img=document.getElementById('pvImg');if(!img)return;var r=img.getBoundingClientRect();var stage=img.parentElement.getBoundingClientRect();var maxX=Math.max(0,(r.width-stage.width)/2);var maxY=Math.max(0,(r.height-stage.height)/2);if(pvZoom.x>maxX)pvZoom.x=maxX;if(pvZoom.x<-maxX)pvZoom.x=-maxX;if(pvZoom.y>maxY)pvZoom.y=maxY;if(pvZoom.y<-maxY)pvZoom.y=-maxY;}
 function pvSetZoom(on){var img=document.getElementById('pvImg');if(!img)return;pvZoom.on=on;pvZoom.x=0;pvZoom.y=0;img.classList.toggle('zoomed',on);pvApplyTransform();}
 function pvToggleZoom(){pvSetZoom(!pvZoom.on);}
-function countActiveFilters(){let n=0;if(S.cat)n++;if(S.fac)n++;if(S.q)n++;if(S.pMin||S.pMax)n++;if(S.wMin||S.wMax)n++;if(S.hMin||S.hMax)n++;if(S.dMin||S.dMax)n++;if(S.tvLenMin||S.tvLenMax)n++;if(S.os)n++;if(S.op)n++;if(S.od)n++;if(S.oa)n++;if(S.attrs){for(const k in S.attrs){const arr=S.attrs[k];if(Array.isArray(arr)&&arr.length)n++;}}
+function countActiveFilters(){let n=0;if(S.cat)n++;if(S.fac)n++;if(S.q)n++;if(S.pMin||S.pMax)n++;if(S.wMin||S.wMax)n++;if(S.kbBodyMin||S.kbBodyMax)n++;if(S.kbLengthMin||S.kbLengthMax)n++;if(S.hMin||S.hMax)n++;if(S.dMin||S.dMax)n++;if(S.tvLenMin||S.tvLenMax)n++;if(S.os)n++;if(S.op)n++;if(S.od)n++;if(S.oa)n++;if(S.attrs){for(const k in S.attrs){const arr=S.attrs[k];if(Array.isArray(arr)&&arr.length)n++;}}
 return n;}
 function updateFilterBadges(){const n=countActiveFilters();const badge=document.getElementById('mssFilterCount');if(badge){if(n>0){badge.style.display='flex';badge.textContent=String(n);}
 else{badge.style.display='none';}}}
@@ -1546,7 +1644,7 @@ function chpuApplyFilter(fkey){var f=window.CHPU_FILTERS&&window.CHPU_FILTERS[fk
 return true;}
 function chpuFilterPathForState(){try{if(!S.cat||S.q)return'';var keys=Object.keys(S.attrs||{});if(keys.length!==1)return'';var k=keys[0],vs=S.attrs[k];if(!Array.isArray(vs)||vs.length!==1)return'';var F=window.CHPU_FILTERS||{};for(var p in F){var f=F[p];if(f.c===S.cat&&f.k===k&&String(f.v)===String(vs[0]))return'/'+p+'/';}}catch(_){}
 return'';}
-function pcardNav(e,id){if(e&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return true;if(e)e.preventDefault();try{openM(id);}catch(_){}
+function pcardNav(e,id){if(e&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return true;if(e)e.preventDefault();try{openM(id,{fromBedTile:true});}catch(_){}
 return false;}
 function chpuTileNav(e,cat){if(e&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return true;if(e)e.preventDefault();try{setCat(cat);goCat();}catch(_){}
 return false;}
@@ -1558,12 +1656,12 @@ function chpuItemPathById(id){try{var it=(window.CATALOG||[]).find(function(x){r
 function chpuParsePath(pathname){var segs=String(pathname||'/').split('/').filter(Boolean);if(!segs.length)return{};var last=segs[segs.length-1];var m=last.match(/-(\d{5,})$/);if(m)return{item:m[1],cat:chpuSlugToCat(segs[0])};if(segs.length>=2&&window.CHPU_FILTERS){var fkey=segs[0]+'/'+segs[1];if(window.CHPU_FILTERS[fkey])return{cat:chpuSlugToCat(segs[0]),filter:fkey};}
 return{cat:chpuSlugToCat(segs[0])};}
 function chpuParseLocation(){var out={q:'',series:'',cart:'',item:'',cat:'',filter:'',msize:'',mfab:'',admin:'',legacy:false};var sp;try{sp=new URLSearchParams(location.search);}catch(_){sp=new URLSearchParams();}
-out.q=(sp.get('q')||'').trim();out.series=sp.get('series')||'';out.cart=sp.get('cart')||'';out.msize=sp.get('msize')||'';out.mfab=sp.get('mfab')||'';out.admin=sp.get('admin')||'';out.gv=sp.get('gv')||'';out.ga=sp.get('ga')||'';out.bb=sp.get('bb')||'';out.ba=sp.get('ba')||'';out.wa=sp.get('wa')||'';out.wl=sp.get('wl')||'';out.seat=sp.get('seat')||'';out.seatv=sp.get('seatv')||'';var p=chpuParsePath(location.pathname);if(p.item){out.item=p.item;out.cat=p.cat||'';}
+out.q=(sp.get('q')||'').trim();out.series=sp.get('series')||'';out.cart=sp.get('cart')||'';out.msize=sp.get('msize')||'';out.mfab=sp.get('mfab')||'';out.admin=sp.get('admin')||'';out.gv=sp.get('gv')||'';out.ga=sp.get('ga')||'';out.bb=sp.get('bb')||'';out.ba=sp.get('ba')||'';out.wa=sp.get('wa')||'';out.wl=sp.get('wl')||'';out.seat=sp.get('seat')||'';out.seatv=sp.get('seatv')||'';out.kh=sp.get('kh')||'';out.ks=sp.get('ks')||'';out.kc=sp.get('kc')||'';out.kb=sp.get('kb')||'';out.kp=sp.get('kp')||'';out.kn=sp.get('kn')||'';out.ke=sp.get('ke')||'';out.kd=sp.get('kd')||'';var p=chpuParsePath(location.pathname);if(p.item){out.item=p.item;out.cat=p.cat||'';}
 else if(p.cat){out.cat=p.cat;out.filter=p.filter||'';}
 var legItem=sp.get('item'),legCat=sp.get('cat');if(legItem){out.item=legItem;out.legacy=true;}
 if(legCat){out.cat=legCat;out.legacy=true;}
 return out;}
-function variantUrlParams(it){const p=[];if(!it)return p;try{if(typeof hasMattressOptions==='function'&&hasMattressOptions(it)){const r=getMattressOptions(it),c=getMattressChoice(it,r);if(c&&c.size)p.push('msize='+encodeURIComponent(c.size));if(c&&c.ftype)p.push('mfab='+encodeURIComponent(c.ftype));return p;}
+function variantUrlParams(it){const p=[];if(!it)return p;try{if(window.koronaBed&&window.koronaBed.has(it))return window.koronaBed.urlParams(it);}catch(_){}try{if(typeof hasMattressOptions==='function'&&hasMattressOptions(it)){const r=getMattressOptions(it),c=getMattressChoice(it,r);if(c&&c.size)p.push('msize='+encodeURIComponent(c.size));if(c&&c.ftype)p.push('mfab='+encodeURIComponent(c.ftype));return p;}
 const gz=(typeof getGizBeds==='function')?getGizBeds(it):null;if(gz){const gst=gizStateOf(it,gz);const baseKey=gz.cards[String(it.id)]&&gz.cards[String(it.id)].baseKey;if(gst&&gst.key&&gst.key!==baseKey)p.push('gv='+encodeURIComponent(gst.key));const ad=Object.keys((gst&&gst.addons)||{}).filter(k=>gst.addons[k]);if(ad.length)p.push('ga='+encodeURIComponent(ad.join(',')));return p;}
 if(typeof shouldShowBedOptions==='function'&&shouldShowBedOptions(it)){const bst=getBedChoiceState(it)||{};if(bst.baseKey&&bst.baseKey!=='base')p.push('bb='+encodeURIComponent(bst.baseKey));const flags=['pm','led','box'].filter(f=>bst[f]);if(flags.length)p.push('ba='+flags.join(','));}
 if(typeof hasWardrobeAtticOption==='function'&&hasWardrobeAtticOption(it)){const wk=getWardrobeAtticChoice(it);if(wk&&wk!=='base')p.push('wa='+encodeURIComponent(wk));}
@@ -1574,7 +1672,7 @@ function cartVariantOpts(vp){const o={};try{new URLSearchParams(String(vp||'')).
 return o;}
 function favSyncVariantUrl(id){try{if(window.__ROUTING__)return;const ov=document.getElementById('mOv');const cur=window.__CUR_ITEM__;if(!ov||!ov.classList.contains('open')||!cur)return;if(String(cur.id)!==String(id))return;favWriteUrl({item:cur.id},false);}catch(_){}}
 function favWriteUrl(overlay,push){try{var ctx=favCurrentCtx();var path='/';var qs;try{qs=new URLSearchParams(location.search);}catch(_){qs=new URLSearchParams();}
-['cat','item','q','series','cart','msize','mfab','gv','ga','bb','ba','wa','wl','seat','seatv'].forEach(function(k){qs.delete(k);});var curItem=(overlay&&overlay.item)?(window.CATALOG||[]).find(function(x){return String(x.id)===String(overlay.item);}):null;if(curItem){path=chpuItemPath(curItem);}
+['cat','item','q','series','cart','msize','mfab','gv','ga','bb','ba','wa','wl','seat','seatv','kh','ks','kc','kb','kp','kn','ke','kd'].forEach(function(k){qs.delete(k);});var curItem=(overlay&&overlay.item)?(window.CATALOG||[]).find(function(x){return String(x.id)===String(overlay.item);}):null;if(curItem){path=chpuItemPath(curItem);}
 else if(ctx.cat){path=chpuFilterPathForState()||chpuCatPath(ctx.cat);}
 if(ctx.q)qs.set('q',ctx.q);if(ctx.series)qs.set('series',ctx.series);if(overlay){if(overlay.cart&&!curItem)qs.set('cart','1');if(overlay.msize)qs.set('msize',String(overlay.msize));if(overlay.mfab)qs.set('mfab',String(overlay.mfab));}
 if(curItem&&typeof variantUrlParams==='function'){variantUrlParams(curItem).forEach(function(kv){const i=kv.indexOf('=');if(i>0)qs.set(kv.slice(0,i),decodeURIComponent(kv.slice(i+1)));});}
@@ -1583,8 +1681,8 @@ if(push)window.history.pushState(null,'',url);else window.history.replaceState(n
 function favApplyUrl(){if(window.__ROUTING__)return;window.__ROUTING__=true;var __startHref=location.href;function __finish(){window.__ROUTING__=false;if(location.href!==__startHref){setTimeout(favApplyUrl,0);}}
 try{var L=chpuParseLocation();var item=L.item,cart=L.cart,series=L.series;var cat=L.cat,q=L.q;var __snap=(window.history.state&&window.history.state.f)||null;if(__snap&&(__snap.q||'')!==(q||''))__snap=null;if(__snap){favRestoreSnap(__snap);}else if(q){['hQ','mssQ','sQ'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=q;});if(typeof smartQ==='function')smartQ(q);}else if(series&&typeof selectMattressSeries==='function'){if(!(S.attrs&&S.attrs['Серия']&&S.attrs['Серия'][0]===series))selectMattressSeries(series);}else if(cat){if(S.q){if(typeof smartQ==='function')smartQ('');}
 if(L.filter){chpuApplyFilter(L.filter);}else if(S.cat!==cat){var sel=document.getElementById('catSel');if(sel){var opt=Array.from(sel.options).find(function(o){return o.value===cat;});if(opt&&typeof setCat==='function')setCat(cat);}}else if(S.attrs&&Object.keys(S.attrs).length){S.attrs={};if(typeof buildFacets==='function')buildFacets();page=1;if(typeof apply==='function')apply();}}else{if(S.q&&typeof smartQ==='function')smartQ('');if(S.cat&&typeof setCat==='function')setCat('');}
-var mOv=document.getElementById('mOv');var cardOpen=mOv&&mOv.classList.contains('open');var dlg=document.getElementById('favInfoDlg');if(item){var it=(window.CATALOG||[]).find(function(x){return String(x.id)===String(item);});if(it){if(dlg&&typeof favCloseInfo==='function')favCloseInfo();setTimeout(function(){try{openM(it.id,{msize:L.msize,mfab:L.mfab,gv:L.gv,ga:L.ga,bb:L.bb,ba:L.ba,wa:L.wa,wl:L.wl,seat:L.seat,seatv:L.seatv});}catch(_){}__finish();},40);}else{__finish();}}else if(cart){if(cardOpen&&typeof closeM==='function')closeM();setTimeout(function(){try{if(typeof favCartOpen==='function')favCartOpen();}catch(_){}__finish();},40);}else{if(cardOpen&&typeof closeM==='function')closeM();if(dlg&&typeof favCloseInfo==='function')favCloseInfo();__finish();}}catch(_){__finish();}}
-window.addEventListener('popstate',function(){favApplyUrl();});var FAV_RANGE_KEYS=['pMin','pMax','wMin','wMax','hMin','hMax','dMin','dMax','tvLenMin','tvLenMax'];function favSnap(){var r={};FAV_RANGE_KEYS.forEach(function(k){r[k]=S[k]||'';});return{q:S.q||'',cat:S.cat||'',fac:S.fac||'',sort:S.sort||'',r:r,attrs:JSON.parse(JSON.stringify(S.attrs||{}))};}
+var mOv=document.getElementById('mOv');var cardOpen=mOv&&mOv.classList.contains('open');var dlg=document.getElementById('favInfoDlg');if(item){var it=(window.CATALOG||[]).find(function(x){return String(x.id)===String(item);});if(it){if(dlg&&typeof favCloseInfo==='function')favCloseInfo();setTimeout(function(){try{openM(it.id,{msize:L.msize,mfab:L.mfab,gv:L.gv,ga:L.ga,bb:L.bb,ba:L.ba,wa:L.wa,wl:L.wl,seat:L.seat,seatv:L.seatv,kh:L.kh,ks:L.ks,kc:L.kc,kb:L.kb,kp:L.kp,kn:L.kn,ke:L.ke,kd:L.kd});}catch(_){}__finish();},40);}else{__finish();}}else if(cart){if(cardOpen&&typeof closeM==='function')closeM();setTimeout(function(){try{if(typeof favCartOpen==='function')favCartOpen();}catch(_){}__finish();},40);}else{if(cardOpen&&typeof closeM==='function')closeM();if(dlg&&typeof favCloseInfo==='function')favCloseInfo();__finish();}}catch(_){__finish();}}
+window.addEventListener('popstate',function(){favApplyUrl();});var FAV_RANGE_KEYS=['pMin','pMax','wMin','wMax','kbBodyMin','kbBodyMax','kbLengthMin','kbLengthMax','hMin','hMax','dMin','dMax','tvLenMin','tvLenMax'];function favSnap(){var r={};FAV_RANGE_KEYS.forEach(function(k){r[k]=S[k]||'';});return{q:S.q||'',cat:S.cat||'',fac:S.fac||'',sort:S.sort||'',r:r,attrs:JSON.parse(JSON.stringify(S.attrs||{}))};}
 function favHasFilters(){return!!(S.fac||FAV_RANGE_KEYS.some(function(k){return S[k]!==''&&S[k]!=null;})||Object.keys(S.attrs||{}).length);}
 function favClearFilters(keepCat){FAV_RANGE_KEYS.forEach(function(k){S[k]='';var el=document.getElementById(k);if(el)el.value='';});S.fac='';var fs=document.getElementById('facSel');if(fs)fs.value='';S.attrs={};S.facetSearch={};if(!keepCat){S.cat='';var cs=document.getElementById('catSel');if(cs)cs.value='';try{updateFactoryOptions('');}catch(_){}}}
 function favSetQInputs(q){['hQ','mssQ','sQ'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=q;});try{favSearchXSync();}catch(_){}}
@@ -1631,7 +1729,7 @@ return true;}catch(_){return false;}}
 async function tryLoadStock(){if(await tryLoadStockJson())return true;let lastErr=null;for(const path of STOCK_AUTO_PATHS){try{const res=await fetch(path+'?t='+Math.floor(Date.now()/18e5));if(!res.ok)continue;const buf=await res.arrayBuffer();await ensureXLSX();parseAndApplyStockBuffer(buf);const el=document.getElementById('ftStock');if(el)el.textContent='остатки обновляются автоматически';return true;}catch(e){lastErr=e;}}
 if(lastErr)console.warn('[stock] auto load failed',lastErr);return false;}
 function parseAndApplyStockBuffer(buf){const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});const d=extractStockDate(rows);const p=parseStockRows(rows);STOCK.loaded=true;STOCK.date=d;STOCK.map=p.map;applyStock();const el=document.getElementById('ftStock');if(el)el.textContent=d?('остатки от '+d):'остатки загружены';}
-const dApply=deb(()=>{page=1;apply()},260);document.addEventListener('DOMContentLoaded',()=>{const __swLocal=location.hostname==='localhost';const __swWanted=!__swLocal||(function(){try{return new URLSearchParams(location.search).has('sw')||localStorage.getItem('mfSwDev')==='1';}catch(_){return false;}})();if('serviceWorker'in navigator&&__swLocal&&!__swWanted){try{navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));if(window.caches&&caches.delete)caches.delete('mf-data-v1').catch(()=>{});}catch(_){}}
+const dApply=deb(()=>{page=1;apply()},260);document.addEventListener('DOMContentLoaded',()=>{const __swLocal=location.hostname==='localhost';const __swWanted=location.port!=='8845'&&(!__swLocal||(function(){try{return new URLSearchParams(location.search).has('sw')||localStorage.getItem('mfSwDev')==='1';}catch(_){return false;}})());if('serviceWorker'in navigator&&__swLocal&&!__swWanted){try{navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));if(window.caches&&caches.delete)caches.delete('mf-data-v1').catch(()=>{});}catch(_){}}
 if('serviceWorker'in navigator&&(location.protocol==='https:'||__swLocal)&&__swWanted){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').then(reg=>{window.__SW_REG__=reg;window.favApplyUpdate=function(){if(window.__SW_APPLYING__)return;var waiting=reg.waiting;if(waiting){window.__SW_APPLYING__=true;waiting.postMessage({type:'SKIP_WAITING'});}};function onWaiting(){if(!reg.waiting||!navigator.serviceWorker.controller)return;window.__SW_UPDATE_READY__=true;armSoftUpdateOnAction();}
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(nw){nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){onWaiting();}});}});if(reg.waiting&&navigator.serviceWorker.controller){onWaiting();}
 var refreshed=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshed)return;refreshed=true;if(document.visibilityState==='visible'){window.location.reload();}
@@ -1667,7 +1765,7 @@ if(qParam){['hQ','mssQ','sQ'].forEach(id=>{const el=document.getElementById(id);
 if(typeof favSearchXSync==='function')favSearchXSync();setTimeout(()=>{const a=document.getElementById('catAnchor');if(a)a.scrollIntoView({behavior:'smooth'});},150);}
 if(seriesParam&&typeof selectMattressSeries==='function'){window.__ROUTING__=true;try{selectMattressSeries(seriesParam);}catch(_){}
 window.__ROUTING__=false;}
-if(itemParam){const it=window.CATALOG.find(x=>String(x.id)===String(itemParam));if(it){window.__ROUTING__=true;setTimeout(()=>{try{openM(it.id,{msize:params.get('msize'),mfab:params.get('mfab'),gv:params.get('gv'),ga:params.get('ga'),bb:params.get('bb'),ba:params.get('ba'),wa:params.get('wa'),wl:params.get('wl'),seat:params.get('seat'),seatv:params.get('seatv')});}catch(_){}window.__ROUTING__=false;},200);}else{console.warn('[router] товар не найден:',itemParam);}}
+if(itemParam){const it=window.CATALOG.find(x=>String(x.id)===String(itemParam));if(it){window.__ROUTING__=true;setTimeout(()=>{try{openM(it.id,{msize:params.get('msize'),mfab:params.get('mfab'),gv:params.get('gv'),ga:params.get('ga'),bb:params.get('bb'),ba:params.get('ba'),wa:params.get('wa'),wl:params.get('wl'),seat:params.get('seat'),seatv:params.get('seatv'),kh:params.get('kh'),ks:params.get('ks'),kc:params.get('kc'),kb:params.get('kb'),kp:params.get('kp'),kn:params.get('kn'),ke:params.get('ke'),kd:params.get('kd')});}catch(_){}window.__ROUTING__=false;},200);}else{console.warn('[router] товар не найден:',itemParam);}}
 if(cartParam&&typeof favCartOpen==='function'){window.__ROUTING__=true;setTimeout(()=>{try{favCartOpen();}catch(_){}window.__ROUTING__=false;},250);}
 if(window.__CHPU_LEGACY__){setTimeout(function(){try{if(window.__ROUTING__)return;if(itemParam){const _ov=document.getElementById('mOv');const _cur=window.__CUR_ITEM__;if(!_ov||!_ov.classList.contains('open')||!_cur||String(_cur.id)!==String(itemParam))return;}
 favWriteUrl(itemParam?{item:itemParam}:null,false);}catch(_){}},350);}}catch(err){console.warn('[router] ошибка применения URL-параметров:',err);}};tryApply();})();let userPickedCat=S.cat||'';const _origSetCat=setCat;setCat=function(cat){var user=!window.__ROUTING__,before=user?(window.__FAV_BEFORE_NAV__||favSnap()):null;window.__FAV_BEFORE_NAV__=null;if(user&&S.q){var has=!cat||CATALOG.some(function(it){return favCatHas(cat,it)&&favItemMatchesQ(it,S.q);});if(!has){S.q='';favSetQInputs('');favClearFilters(true);}}else if(user&&(cat||'')!==(S.cat||'')){favClearFilters(true);}
@@ -1690,7 +1788,7 @@ else if(cat)goToCatFromSug(cat.getAttribute('data-cat'));else if(prod){favHistAd
 else if(all){var av=inp?inp.value.trim():'';favHistAdd(av);favFreshSearch(av);favSyncQUrl(av);hideSearchSug();goCat();}});}}
 bindSearch('hQ','searchSug');bindSearch('mssQ','searchSugM');var x1=document.getElementById('hQx');if(x1)x1.addEventListener('click',function(e){e.stopPropagation();favSearchClear('hQ');});var x2=document.getElementById('mssQx');if(x2)x2.addEventListener('click',function(e){e.stopPropagation();favSearchClear('mssQ');});(function(){var inSug=function(t){return!!(t&&t.closest&&t.closest('.ssug, #hQ, #mssQ, .sclr'));};function sugOpen(){return['searchSug','searchSugM'].some(function(id){var b=document.getElementById(id);return!!(b&&b.style.display!=='none'&&b.innerHTML);});}
 function closeSearch(){clearTimeout(window.__SUG_HIDE_T__);hideSearchSug();['hQ','mssQ'].forEach(function(id){var el=document.getElementById(id);if(el&&document.activeElement===el)el.blur();});favSearchXSync();}
-window.favCloseSearch=closeSearch;var gest=null;document.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];gest=(t&&sugOpen())?{inside:inSug(e.target),y:t.clientY}:null;},{passive:true,capture:true});document.addEventListener('touchmove',function(e){if(!gest||gest.inside)return;var t=e.touches&&e.touches[0];if(t&&Math.abs(t.clientY-gest.y)>10){gest=null;closeSearch();}},{passive:true,capture:true});document.addEventListener('pointerdown',function(e){if(sugOpen()&&!inSug(e.target))closeSearch();},true);document.addEventListener('wheel',function(e){if(sugOpen()&&!inSug(e.target))closeSearch();},{passive:true,capture:true});})();var x3=document.getElementById('sQx');if(x3)x3.addEventListener('click',function(){favSearchClear('sQ');});var sq=document.getElementById('sQ');if(sq){sq.addEventListener('input',favSearchXSync);sq.addEventListener('keydown',function(e){if(e.key==='Enter'){var v=sq.value.trim();favHistAdd(v);favSyncQUrl(v.length>=2?v:'');sq.blur();goCat();}});}})();document.getElementById('sQ').addEventListener('input',e=>smartQ(e.target.value.trim()));document.getElementById('catSel').addEventListener('change',e=>{setCat(e.target.value);if(window.matchMedia&&!window.matchMedia('(max-width:991px)').matches)goCat();});document.getElementById('facSel').addEventListener('change',e=>{S.fac=e.target.value;page=1;apply()});document.getElementById('sortSel').addEventListener('change',e=>{S.sort=e.target.value;page=1;apply()});['pMin','pMax','wMin','wMax','hMin','hMax','dMin','dMax'].forEach(id=>{document.getElementById(id).addEventListener('input',e=>{S[id]=e.target.value;page=1;dApply()});});document.addEventListener('keydown',e=>{const pvOpen=document.getElementById('pvOv').classList.contains('open');if(pvOpen){if(e.key==='Escape')pvClose();else if(e.key==='ArrowRight')pvNext();else if(e.key==='ArrowLeft')pvPrev();return;}
+window.favCloseSearch=closeSearch;var gest=null;document.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];gest=(t&&sugOpen())?{inside:inSug(e.target),y:t.clientY}:null;},{passive:true,capture:true});document.addEventListener('touchmove',function(e){if(!gest||gest.inside)return;var t=e.touches&&e.touches[0];if(t&&Math.abs(t.clientY-gest.y)>10){gest=null;closeSearch();}},{passive:true,capture:true});document.addEventListener('pointerdown',function(e){if(sugOpen()&&!inSug(e.target))closeSearch();},true);document.addEventListener('wheel',function(e){if(sugOpen()&&!inSug(e.target))closeSearch();},{passive:true,capture:true});})();var x3=document.getElementById('sQx');if(x3)x3.addEventListener('click',function(){favSearchClear('sQ');});var sq=document.getElementById('sQ');if(sq){sq.addEventListener('input',favSearchXSync);sq.addEventListener('keydown',function(e){if(e.key==='Enter'){var v=sq.value.trim();favHistAdd(v);favSyncQUrl(v.length>=2?v:'');sq.blur();goCat();}});}})();document.getElementById('sQ').addEventListener('input',e=>smartQ(e.target.value.trim()));document.getElementById('catSel').addEventListener('change',e=>{setCat(e.target.value);if(window.matchMedia&&!window.matchMedia('(max-width:991px)').matches)goCat();});document.getElementById('facSel').addEventListener('change',e=>{S.fac=e.target.value;page=1;apply()});document.getElementById('sortSel').addEventListener('change',e=>{S.sort=e.target.value;page=1;apply()});['pMin','pMax','wMin','wMax','kbBodyMin','kbBodyMax','kbLengthMin','kbLengthMax','hMin','hMax','dMin','dMax'].forEach(id=>{document.getElementById(id).addEventListener('input',e=>{S[id]=e.target.value;page=1;dApply()});});document.addEventListener('keydown',e=>{const pvOpen=document.getElementById('pvOv').classList.contains('open');if(pvOpen){if(e.key==='Escape')pvClose();else if(e.key==='ArrowRight')pvNext();else if(e.key==='ArrowLeft')pvPrev();return;}
 const mOpen=document.getElementById('mOv').classList.contains('open');if(!mOpen)return;if(e.key==='Escape')closeM();else if(e.key==='ArrowRight')photoNext();else if(e.key==='ArrowLeft')photoPrev();});const mMain=document.getElementById('mMain');if(mMain){mMain.addEventListener('click',function(ev){const t=ev.target;const isMobile=window.matchMedia('(max-width:780px)').matches;if(t.closest('.mGal-zoom')){pvOpen(mPhI);return;}
 if(t.closest('.mGal-ar.left span')){photoPrev();return;}
 if(t.closest('.mGal-ar.right span')){photoNext();return;}
@@ -1722,3 +1820,1412 @@ else{var topEl=pool.querySelector('.builderTop');if(topEl&&acts.parentNode!==top
 var btn=pool.querySelector('.builderFiltersToggle');if(mob){if(!btn){btn=document.createElement('button');btn.type='button';btn.className='builderFiltersToggle';grid.parentNode.insertBefore(btn,grid);grid.classList.add('m-hide');}
 var upd=function(){btn.textContent=grid.classList.contains('m-hide')?'Фильтры ▸':'Фильтры ▾';};btn.onclick=function(){grid.classList.toggle('m-hide');upd();};upd();}else{if(btn)btn.remove();grid.classList.remove('m-hide');}}catch(_){}}
 (function(){try{var box=document.querySelector('.mBox'),btn=document.getElementById('mToTop');if(!box||!btn)return;box.addEventListener('scroll',function(){btn.classList.toggle('on',box.scrollTop>600);var bar=document.getElementById('mSticky');document.body.classList.toggle('m-stickyon',!!(bar&&bar.classList.contains('on')&&document.getElementById('mOv').classList.contains('open')));},{passive:true});btn.onclick=function(){try{box.scrollTo({top:0,behavior:'smooth'});}catch(_){}setTimeout(function(){if(box.scrollTop>50)box.scrollTop=0;},350);};}catch(_){}})();
+/* Конфигуратор кроватей Короны (100% живые цены и опции ufa.matras-korona.ru 12.12.2026) */
+(function(){
+  const KB_STATE = {};
+  const KB_NOTICE = {};
+  const KB_PRE = { value: null };
+
+  function kbEscape(v){
+    return (typeof esc === 'function')
+      ? esc(String(v == null ? '' : v))
+      : String(v == null ? '' : v).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+  function kbRub(n){ return Number(n || 0).toLocaleString('ru-RU') + ' \u20bd'; }
+  function kbPlus(n){ return '+' + kbRub(n); }
+  function kbRec(it){
+    if (!it || !window.__KORONA_BEDS__) return null;
+    const rec = window.__KORONA_BEDS__[String(it.id)];
+    return (rec && rec.byH && rec.base) ? rec : null;
+  }
+  function kbHas(it){ return !!kbRec(it); }
+
+  function kbSizeText(s){
+    return String(s || '').replace(/x/i, '\u00d7');
+  }
+  function kbSizeDims(s){
+    const m = String(s || '').match(/^(\d{2,3})x(\d{2,3})$/i);
+    return m ? { w: Number(m[1]), l: Number(m[2]) } : { w: 0, l: 0 };
+  }
+  function kbBedTypeWord(w){
+    return w < 120 ? '\u043e\u0434\u043d\u043e\u0441\u043f\u0430\u043b\u044c\u043d\u0430\u044f' : (w < 140 ? '\u043f\u043e\u043b\u0443\u0442\u043e\u0440\u043d\u0430\u044f' : '\u0434\u0432\u0443\u0441\u043f\u0430\u043b\u044c\u043d\u0430\u044f');
+  }
+  function kbTitleFor(it, st){
+    const raw = String((it && it.t) || '');
+    if (!st || !st.s) return raw;
+    const szTxt = kbSizeText(st.s);
+    let t = raw;
+    if (/\d{2,3}\s*[\u00d7x\u0445]\s*\d{2,3}/.test(t)) {
+      t = t.replace(/\d{2,3}\s*[\u00d7x\u0445]\s*\d{2,3}/, szTxt);
+    }
+    const d = kbSizeDims(st.s);
+    if (d.w > 0) {
+      const word = kbBedTypeWord(d.w);
+      t = t.replace(/\u043e\u0434\u043d\u043e\u0441\u043f\u0430\u043b\u044c\u043d\u0430\u044f|\u043f\u043e\u043b\u0443\u0442\u043e\u0440\u043d\u0430\u044f|\u0434\u0432\u0443\u0441\u043f\u0430\u043b\u044c\u043d\u0430\u044f/i, function(m){
+        return m.charAt(0) === m.charAt(0).toUpperCase()
+          ? word.charAt(0).toUpperCase() + word.slice(1)
+          : word;
+      });
+    }
+    return t;
+  }
+
+  function kbDefaultState(rec){
+    const b = rec.base;
+    const hd = rec.byH[b.h] || Object.values(rec.byH)[0];
+    const ch = {};
+    (hd.choices || []).forEach(g => {
+      if (g.items && g.items.length) ch[g.k] = g.def || g.items[0].k;
+    });
+    return {
+      h: b.h,
+      s: b.s,
+      c: b.c,
+      base: '',
+      pm: false,
+      nastil: '',
+      ch: ch,
+      addons: {}
+    };
+  }
+
+  function kbEnsureState(it, rec){
+    const id = String(it.id);
+    if (!KB_STATE[id]) {
+      KB_STATE[id] = kbDefaultState(rec);
+    }
+    if (KB_PRE.value && String(KB_PRE.value.id) === id) {
+      const p = KB_PRE.value;
+      KB_PRE.value = null;
+      const st = KB_STATE[id];
+      if (p.kh && rec.byH[p.kh]) st.h = p.kh;
+      if (p.ks) st.s = p.ks;
+      if (p.kc) st.c = p.kc;
+      if (p.kb != null) st.base = p.kb;
+      if (p.kp != null) st.pm = (p.kp === '1');
+      if (p.kn != null) st.nastil = p.kn;
+      if (p.ke) {
+        String(p.ke).split(',').forEach(pair => {
+          const idx = pair.indexOf(':');
+          if (idx > 0) st.ch[pair.slice(0, idx)] = pair.slice(idx + 1);
+        });
+      }
+      if (p.kd) {
+        st.addons = {};
+        String(p.kd).split(',').filter(Boolean).forEach(k => { st.addons[k] = true; });
+      }
+    }
+    return kbNormalize(id, rec, KB_STATE[id]);
+  }
+
+  function kbNormalize(id, rec, st, prevNotice){
+    const notices = prevNotice ? [prevNotice] : [];
+    if (!rec.byH[st.h]) st.h = rec.base.h;
+    const hd = rec.byH[st.h];
+    const sizes = hd.sizes || Object.keys(hd.prices || {});
+    if (!sizes.includes(st.s)) {
+      st.s = sizes.includes(rec.base.s) ? rec.base.s : sizes[0];
+    }
+    const sizePrices = (hd.prices && hd.prices[st.s]) || {};
+    const availCats = Object.keys(sizePrices).sort((a, b) => Number(a) - Number(b));
+    if (!sizePrices[st.c]) {
+      const fallbackCat = sizePrices[rec.base.c] ? rec.base.c : availCats[0];
+      if (st.c !== fallbackCat) {
+        notices.push('\u0414\u043b\u044f \u0440\u0430\u0437\u043c\u0435\u0440\u0430 ' + kbSizeText(st.s) + ' \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f \u0442\u043a\u0430\u043d\u0438 ' + st.c + ' \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430 \u2014 \u0432\u044b\u0431\u0440\u0430\u043d\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f ' + fallbackCat + '.');
+        st.c = fallbackCat;
+      }
+    }
+    const bases = (hd.bases && hd.bases[st.s]) || [];
+    if (st.base && !bases.some(b => b.k === st.base)) {
+      if (st.base === 'razbornoe') {
+        notices.push('\u0420\u0430\u0437\u0431\u043e\u0440\u043d\u043e\u0435 \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e \u0434\u043b\u044f \u0440\u0430\u0437\u043c\u0435\u0440\u0430 ' + kbSizeText(st.s) + ' \u2014 \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u0441\u0431\u0440\u043e\u0448\u0435\u043d\u043e.');
+      }
+      st.base = '';
+    }
+    if (!hd.pm || !bases.some(b => b.k === st.base && b.kind === 'ortho')) st.pm = false;
+    if (!st.pm) st.nastil = '';
+    const nastils = (hd.nastils && hd.nastils[st.s]) || [];
+    if (st.nastil && !nastils.some(n => n.k === st.nastil)) {
+      st.nastil = '';
+    }
+    const validCh = {};
+    (hd.choices || []).forEach(g => {
+      if (!g.items || !g.items.length) return;
+      const curK = st.ch && st.ch[g.k];
+      validCh[g.k] = g.items.some(x => x.k === curK) ? curK : (g.def || g.items[0].k);
+    });
+    st.ch = validCh;
+    const validAddons = {};
+    (hd.addons || []).forEach(a => {
+      if (!st.addons || !st.addons[a.k]) return;
+      const p = kbAddonPrice(a, st.c);
+      if (p != null) validAddons[a.k] = true;
+    });
+    if (!validAddons.usb) delete validAddons.lamp;
+    st.addons = validAddons;
+    if (notices.length) KB_NOTICE[id] = notices.join(' ');
+    return st;
+  }
+
+  function kbAddonPrice(a, cat){
+    if (!a) return null;
+    if (a.byCat) {
+      return Object.prototype.hasOwnProperty.call(a.byCat, String(cat)) ? Number(a.byCat[String(cat)]) : null;
+    }
+    return Number(a.p || 0);
+  }
+
+  function kbRegular(hd, size, cat) {
+    return mattressRegularPrice({price:hd.prices[size]?.[cat], regularPrice:hd.regularPrices?.[size]?.[cat]});
+  }
+  function kbTileRegular(it) {const ctx=kbContext(it);if(ctx){const {ks,kh,kc}=ctx.best;return kbRegular(kbRec(it).byH[kh],ks,kc);}
+    const rec = kbRec(it);
+    if (!rec) return 0;
+    const {h,s,c} = rec.base;
+    const hd = rec.byH[h];
+    return hd.prices[s][c] === Number(it.p) ? kbRegular(hd,s,c) : 0;
+  }
+  function kbCalc(rec, st){
+    const hd = rec.byH[st.h];
+    const corpus = Number((hd.prices && hd.prices[st.s] && hd.prices[st.s][st.c]) || 0);
+    const bases = (hd.bases && hd.bases[st.s]) || [];
+    const baseObj = bases.find(b => b.k === st.base) || null;
+    const pmPrice = (st.pm && hd.pm) ? Number(hd.pm) : 0;
+    const nastils = (hd.nastils && hd.nastils[st.s]) || [];
+    const nastilObj = nastils.find(n => n.k === st.nastil) || null;
+    const chosen = [];
+    let chSum = 0;
+    (hd.choices || []).forEach(g => {
+      const k = st.ch && st.ch[g.k];
+      const item = (g.items || []).find(x => x.k === k) || (g.items && g.items[0]);
+      if (item) {
+        chosen.push({ g, item });
+        chSum += Number(item.p || 0);
+      }
+    });
+    const addonsOn = [];
+    let addSum = 0;
+    (hd.addons || []).forEach(a => {
+      if (st.addons && st.addons[a.k]) {
+        const ap = kbAddonPrice(a, st.c);
+        if (ap != null) {
+          addonsOn.push({ a, p: ap });
+          addSum += ap;
+        }
+      }
+    });
+    const total = corpus + (baseObj ? Number(baseObj.p) : 0) + pmPrice + (nastilObj ? Number(nastilObj.p) : 0) + chSum + addSum;
+    const regular = kbRegular(hd,st.s,st.c);
+    return { hd, regularTotal:regular ? regular + total - corpus : 0, corpus, baseObj, pmPrice, nastilObj, chosen, addonsOn, total };
+  }
+
+  function kbIsDefault(rec, st){
+    const d = kbDefaultState(rec);
+    if (st.h !== d.h || st.s !== d.s || st.c !== d.c) return false;
+    if (st.base || st.pm || st.nastil) return false;
+    if (Object.keys(st.addons || {}).some(k => st.addons[k])) return false;
+    const keys = Object.keys(d.ch || {});
+    for (let i = 0; i < keys.length; i++) {
+      if ((st.ch || {})[keys[i]] !== d.ch[keys[i]]) return false;
+    }
+    return true;
+  }
+
+  function kbSummaryParts(rec, st, info){
+    const parts = [];
+    if (rec.heights && rec.heights.length > 1) {
+      const hObj = rec.heights.find(x => x.k === st.h);
+      if (hObj && hObj.label) parts.push('\u0441\u043f\u0438\u043d\u043a\u0430 ' + hObj.label);
+    }
+    parts.push(kbSizeText(st.s));
+    parts.push(st.c + ' \u043a\u0430\u0442. \u0442\u043a\u0430\u043d\u0438');
+    if (info.baseObj) parts.push(info.baseObj.n);
+    else if ((info.hd.bases && info.hd.bases[st.s] || []).length) parts.push('\u0431\u0435\u0437 \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f');
+    if (info.pmPrice > 0) parts.push('\u043f\u043e\u0434\u044a\u0451\u043c\u043d\u044b\u0439 \u043c\u0435\u0445\u0430\u043d\u0438\u0437\u043c');
+    if (info.nastilObj) parts.push('\u043d\u0430\u0441\u0442\u0438\u043b: ' + info.nastilObj.n);
+    info.chosen.forEach(({ g, item }) => {
+      if (item.k === 'std' && Number(item.p || 0) === 0) return;
+      parts.push((g.short || g.label) + ': ' + item.n);
+    });
+    info.addonsOn.forEach(({ a }) => { parts.push(a.n); });
+    return parts;
+  }
+
+  function kbPatchedItem(it, rec, st, info){
+    const clone = Object.assign({}, it, { a: Object.assign({}, it.a || {}) });
+    clone.t = kbTitleFor(it, st);
+    const sd = kbSizeDims(st.s);
+    if (sd.w) clone.a['\u0428\u0438\u0440\u0438\u043d\u0430 \u0441\u043f\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043c\u0435\u0441\u0442\u0430'] = String(sd.w);
+    if (sd.l) clone.a['\u0414\u043b\u0438\u043d\u0430 \u0441\u043f\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043c\u0435\u0441\u0442\u0430'] = String(sd.l);
+    const dims = info.hd.dims?.[st.s];
+    for (const label of ['Ширина','Длина','Высота','Глубина','Длина, см']) delete clone.a[label];
+    for (const [i,key,label] of [[0,'w','Ширина'],[1,'d','Длина'],[2,'h','Высота']]) {
+      const mm = dims?.[i];
+      if (!(mm > 0)) { delete clone[key]; continue; }
+      clone[key] = Math.round(mm / 10);
+      clone.a[label] = String(clone[key]);
+    }
+    if (info.hd.heightChoicesMm) clone.kbHeights = info.hd.heightChoicesMm.map(v=>Math.round(v/10)).join(' / ') + ' см';
+    clone.kbDimNote = !dims ? 'Габариты кровати для этого спального места уточним у фабрики.' : info.hd.dimNotes?.[st.s];
+
+    clone.a['\u041d\u0430\u043b\u0438\u0447\u0438\u0435 \u043f\u043e\u0434\u044a\u0435\u043c\u043d\u043e\u0433\u043e \u043c\u0435\u0445\u0430\u043d\u0438\u0437\u043c\u0430'] = info.pmPrice > 0 ? '\u0415\u0441\u0442\u044c (\u043e\u043f\u0446\u0438\u044f)' : '\u041d\u0435\u0442';
+    const hasBases = ((info.hd.bases && info.hd.bases[st.s]) || []).length > 0;
+    if (info.baseObj) {
+      clone.a['\u041e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u0435'] = info.baseObj.n + ' (\u043e\u043f\u0446\u0438\u044f)';
+    } else if (hasBases) {
+      clone.a['\u041e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u0435'] = '\u0411\u0435\u0437 \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f (\u0434\u043e\u043f. \u043e\u043f\u0446\u0438\u044f)';
+    }
+    if (info.nastilObj) {
+      clone.a['\u041d\u0430\u0441\u0442\u0438\u043b \u0434\u043b\u044f \u0431\u0435\u043b\u044c\u0435\u0432\u043e\u0433\u043e \u043e\u0442\u0434\u0435\u043b\u0430'] = info.nastilObj.n;
+    }
+    clone.a['\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f \u0442\u043a\u0430\u043d\u0438'] = '\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f ' + st.c;
+    if (rec.heights && rec.heights.length > 1) {
+      const hObj = rec.heights.find(x => x.k === st.h);
+      if (hObj && hObj.label) clone.a['\u0412\u044b\u0441\u043e\u0442\u0430 \u0438\u0437\u0433\u043e\u043b\u043e\u0432\u044c\u044f'] = hObj.label;
+    }
+    info.chosen.forEach(({g, item}) => { clone.a[g.label] = item.n; });
+    if (info.addonsOn.length) clone.a['Дополнительные опции'] = info.addonsOn.map(x => x.a.n).join(', ');
+    return clone;
+  }
+
+  function kbFormatFabrics(list){
+    if (!Array.isArray(list) || !list.length) return '';
+    const cleaned = list.map(s => String(s)
+      .replace(/\s*-\s*\u042d\u043a\u0441\u043a\u043b\u044e\u0437\u0438\u0432\u043d\u043e\s*\u0434\u043b\u044f\s*\u0424\u0422\u0422/gi, '')
+      .replace(/\s*-\s*\u0410\u043a\u0446\u0438\u044f!?/gi, '')
+      .replace(/^i\u0411\u0443\u043a\u043b\u0435/i, '\u0411\u0443\u043a\u043b\u0435')
+      .trim()
+    ).filter(Boolean);
+    if (cleaned.length <= 3) return cleaned.join(', ');
+    return cleaned.slice(0, 3).join(', ') + ' \u0438 \u0435\u0449\u0451 ' + (cleaned.length - 3);
+  }
+
+  function optionButton(key, value, title, active, detail = '', visual = '', group = '') {
+    return `<button type="button" class="kf-item" data-kbw="${key}" data-kbv="${kbEscape(value)}"
+      data-kbg="${kbEscape(group)}" aria-pressed="${active}">${visual}
+      <span>${kbEscape(title)}</span>${detail}</button>`;
+  }
+
+  const componentPhotos = {
+  "krovat_bella:0": {
+    "lg_1": "72nahpay2egpnat3u1m4a6eum6p6w7td.jpg",
+    "lg_2": "1gc74r5oskstvhqlbfh953moy81club6.png",
+    "lg_3": "k94mgyf0zyun8hyiutl3knanydbef6re.png",
+    "lg_4": "i6gnuhe5v3bbda4ydogctj1iosdx9hna.png",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg"
+  },
+  "krovat_camelia:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_carolina:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg",
+    "wenge": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "oak": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "white": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg"
+  },
+  "krovat_emily:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_jenifer:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_jessica_2:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_jessica:0": {
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_linda:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_marta_wood:0": {
+    "tsarga_1": "gtkh5ghhtj5kpmr1r6fnnyvytmb3lg7j.jpg",
+    "tsarga_2": "scv3zhoq18ux1tvc87m8t68ftw6qhvmv.jpg",
+    "tsarga_3": "nev12xmkq21k0irf83f1leljvbrxzx3k.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_lhdf": "vt45zkkc3mvewuy3ylbgehw3ngkducqi.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_marta:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_mia:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_lhdf": "vt45zkkc3mvewuy3ylbgehw3ngkducqi.jpg",
+    "big_lhdf": "8pzy6rjlfpzbw8r0q1pewi7xiueuo1ec.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_milena:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "usb": "3etoii9ou823qlvn2kap912okcbm2l61.jpg",
+    "lamp": "ilnmu6xdnqhluqwqs0qih5h87kxbfdyu.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_monro:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_nicole:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_sandra:0": {
+    "tsarga_1": "gtkh5ghhtj5kpmr1r6fnnyvytmb3lg7j.jpg",
+    "tsarga_2": "scv3zhoq18ux1tvc87m8t68ftw6qhvmv.jpg",
+    "tsarga_3": "nev12xmkq21k0irf83f1leljvbrxzx3k.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_lhdf": "vt45zkkc3mvewuy3ylbgehw3ngkducqi.jpg",
+    "big_lhdf": "8pzy6rjlfpzbw8r0q1pewi7xiueuo1ec.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_scarlett:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_silvia:0": {
+    "lg_1": "4h85f01umlwft7croi9d076hdaw3smjo.jpg",
+    "lg_2": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_3": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_4": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_silvia_2:0": {
+    "lg_1": "4h85f01umlwft7croi9d076hdaw3smjo.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_lhdf": "vt45zkkc3mvewuy3ylbgehw3ngkducqi.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_sindy:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "cover": "jfs47da3guv1td1fmu8f2dud570whqia.png",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_sindy_2:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_skandy:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_vanessa_3:0": {
+    "molding_1": "lhzq4p0bpbxofmz3g897vvtvhjb8kuvv.jpg",
+    "molding_2": "kki849rvd4wqizb9ul42b24ase9bpjos.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_vanessa_2:0": {
+    "molding_1": "lhzq4p0bpbxofmz3g897vvtvhjb8kuvv.jpg",
+    "molding_2": "kki849rvd4wqizb9ul42b24ase9bpjos.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_vanessa:0": {
+    "molding_1": "lhzq4p0bpbxofmz3g897vvtvhjb8kuvv.jpg",
+    "molding_2": "kki849rvd4wqizb9ul42b24ase9bpjos.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_viola:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_lhdf": "vt45zkkc3mvewuy3ylbgehw3ngkducqi.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_vivien:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "buckle_1": "rbmrdp835s68d6hw030rcbh2e2e7fbyu.jpg",
+    "buckle_2": "jqhyld5l11lhi11d37p2kufiiga4hygq.jpg",
+    "ortego_23": "axpep31sr7xu8ut1574y421y9ks2fkon.jpg",
+    "ortego_82": "3v5oktrct51tv5n4drj2kggcnhjfcuol.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_adriana:0": {
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_vella_beys:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_lhdf": "vt45zkkc3mvewuy3ylbgehw3ngkducqi.jpg",
+    "big_lhdf": "8pzy6rjlfpzbw8r0q1pewi7xiueuo1ec.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_vella_beys_soft:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_lhdf": "vt45zkkc3mvewuy3ylbgehw3ngkducqi.jpg",
+    "big_lhdf": "8pzy6rjlfpzbw8r0q1pewi7xiueuo1ec.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_vella_eyr:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg",
+    "small_lhdf": "vt45zkkc3mvewuy3ylbgehw3ngkducqi.jpg"
+  },
+  "krovat_vella_eyr_soft:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg",
+    "small_lhdf": "vt45zkkc3mvewuy3ylbgehw3ngkducqi.jpg"
+  },
+  "krovat_quadra:0": {
+    "lg_1": "97oslduce9psyfwviy4lz4x8o8bdw8uf.jpg",
+    "lg_2": "2wjke35wiir0bje2djqxpimrr4jan444.jpg",
+    "lg_3": "cub3je4j1glf9fgjvpjv4j5fer8dc1o2.jpg",
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_quadra_2:0": {
+    "lg_1": "97oslduce9psyfwviy4lz4x8o8bdw8uf.jpg",
+    "lg_2": "2wjke35wiir0bje2djqxpimrr4jan444.jpg",
+    "lg_3": "cub3je4j1glf9fgjvpjv4j5fer8dc1o2.jpg",
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_milena_2:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "usb": "3etoii9ou823qlvn2kap912okcbm2l61.jpg",
+    "lamp": "ilnmu6xdnqhluqwqs0qih5h87kxbfdyu.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_miranda:0": {
+    "lg_1": "72nahpay2egpnat3u1m4a6eum6p6w7td.jpg",
+    "lg_2": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_3": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_4": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_miranda_2:0": {
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_lhdf": "vt45zkkc3mvewuy3ylbgehw3ngkducqi.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_michele:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "4h85f01umlwft7croi9d076hdaw3smjo.jpg",
+    "lg_3": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_4": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_mono_2:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_madison:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_olivia_100_sm_:100": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_olivia_100_sm_:120": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_olivia_2_100_sm_:100": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_olivia_2_100_sm_:120": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "oliviya_siml_1:0": {
+    "op_1": "cub3je4j1glf9fgjvpjv4j5fer8dc1o2.jpg",
+    "op_2": "97oslduce9psyfwviy4lz4x8o8bdw8uf.jpg",
+    "op_3": "2wjke35wiir0bje2djqxpimrr4jan444.jpg",
+    "lg_1": "97oslduce9psyfwviy4lz4x8o8bdw8uf.jpg",
+    "lg_2": "2wjke35wiir0bje2djqxpimrr4jan444.jpg",
+    "lg_3": "cub3je4j1glf9fgjvpjv4j5fer8dc1o2.jpg",
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "detskaya_krovat_oliviya_simpl_2:0": {
+    "lg_1": "cub3je4j1glf9fgjvpjv4j5fer8dc1o2.jpg",
+    "lg_2": "97oslduce9psyfwviy4lz4x8o8bdw8uf.jpg",
+    "lg_3": "2wjke35wiir0bje2djqxpimrr4jan444.jpg",
+    "op_1": "cub3je4j1glf9fgjvpjv4j5fer8dc1o2.jpg",
+    "op_2": "97oslduce9psyfwviy4lz4x8o8bdw8uf.jpg",
+    "op_3": "2wjke35wiir0bje2djqxpimrr4jan444.jpg",
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "detskaya_krovat_oliviya_simpl_3:0": {
+    "lg_1": "cub3je4j1glf9fgjvpjv4j5fer8dc1o2.jpg",
+    "lg_2": "97oslduce9psyfwviy4lz4x8o8bdw8uf.jpg",
+    "lg_3": "2wjke35wiir0bje2djqxpimrr4jan444.jpg",
+    "op_1": "cub3je4j1glf9fgjvpjv4j5fer8dc1o2.jpg",
+    "op_2": "97oslduce9psyfwviy4lz4x8o8bdw8uf.jpg",
+    "op_3": "2wjke35wiir0bje2djqxpimrr4jan444.jpg",
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_olivia_twin_80_sm_:80": {
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg"
+  },
+  "krovat_olivia_twin_80_sm_:100": {
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg"
+  },
+  "krovat_olivia_twin_2_80_sm_:80": {
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg"
+  },
+  "krovat_olivia_twin_2_80_sm_:100": {
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg"
+  },
+  "krovat_sabrina:0": {
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg"
+  },
+  "krovat_selena:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "72nahpay2egpnat3u1m4a6eum6p6w7td.jpg",
+    "lg_3": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_4": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_simba:0": {
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_skandy_2:0": {
+    "lg_1": "usvhrjclmr1ml4yj2de13wawi82jf8df.jpg",
+    "lg_2": "ttxm0rqh2unox8adw3rmoezitf0xsb4x.jpg",
+    "lg_3": "p2xb381zlm4a3nd4e66pccep45wyz3qk.jpg",
+    "pocket": "6syaiv5hc2okjawgksjfulzu0lfhvgba.jpg",
+    "sbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "razbornoe": "avyh41s31tlbkbjkkegojxdtktk83840.jpg",
+    "usilennoe": "35cqmand8geyz9m5n9v1if0nhzz1n84g.jpg",
+    "ldsp": "t8daetst3mkxzmk4n0tsnc64i05x8r3f.jpg",
+    "small_mdf": "k5geqi5s80a7n5odsq39kr9tspdousuc.jpg",
+    "small_ldsp": "i086srju8dsssmg3775xi1tggw91gpvr.jpg",
+    "big_mdf": "31agiubt93rakfj8b9dzpe3jocys2cwu.jpg",
+    "big_ldsp": "3ckh1wrfo43fluv9e6gpgjcoozv6ku9i.jpg",
+    "pm": "e45v800q43dtk9dh8gku366hdvoxabzi.jpg"
+  },
+  "krovat_ella:0": {
+    "side_1": "vuha83i31v3adigmbzngo0rai0wcqgb1.jpg",
+    "side_2": "v2ffdvo6j5yek9jtkqy31e2exm8a266i.jpg",
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg"
+  },
+  "krovat_ella_2:0": {
+    "bortik": "8u55a7yh8heapba8nklnkt7lca31kjfa.jpg"
+  }
+};
+
+  function adjustment(price) {
+    return '<small>' + (price ? '+ ' + kbRub(price) : 'Без доплаты') + '</small>';
+  }
+
+  function section(title, content, layout = '') {
+    if (!content) return '';
+    return `<section><h4>${kbEscape(title)}</h4><div class="kf-grid ${layout}">${content}</div></section>`;
+  }
+
+  function fabricNames(rec, cat) {
+    return (rec.fabrics[cat] || []).map(name => kbFormatFabrics([name])).filter(Boolean);
+  }
+
+  function fabricPanel(rec, st, info) {
+    const prices = info.hd.prices[st.s];
+    return section('Категория обивки', Object.keys(prices).map(cat => {
+      const names = fabricNames(rec, cat);
+      const promo = kbRegular(info.hd,st.s,cat);
+      const detail = `<small>${mattressPricePairHtml(kbRub(prices[cat]),promo)}</small><em>${kbEscape(names.join(', '))}</em>`;
+      return optionButton('c', cat, 'Категория ' + cat + (promo ? ' · Акция' : ''), cat === st.c, detail);
+    }).join(''), 'kf-fabrics') + '<p>В каждой категории указана цена кровати без дополнительных опций.</p>';
+  }
+
+  function optionPanel(rec, st, info) {
+    const photos = componentPhotos[rec.slug + ':' + st.h];
+    function picture(key) {
+      const file = photos?.[key];
+      if (!file) return '';
+      return `<img class="kf-photo" src="/assets/korona-options/${kbEscape(file)}" alt="" width="140" height="110">`;
+    }
+    const hd = info.hd;
+    const bases = hd.bases[st.s] || [];
+    const decks = hd.nastils[st.s] || [];
+    let html = '';
+    if (bases.length) {
+      const none = optionButton('base', '', 'Без основания', !st.base, adjustment(0), '');
+      html += section('Основание', none + bases.map(b =>
+        optionButton('base', b.k, b.kind === 'ldsp' ? 'Сплошное ЛДСП' : b.n,
+          st.base === b.k, adjustment(b.p), picture(b.k))).join(''), 'kf-bases');
+      if (hd.pm && info.baseObj?.kind === 'ortho') {
+        html += section('Подъёмный механизм', optionButton('pm', '1', 'Добавить подъёмный механизм',
+          st.pm, adjustment(hd.pm), picture('pm')), 'kf-extra');
+      }
+      if (st.pm && decks.length) {
+        html += section('Настил бельевого отдела', decks.map(n =>
+          optionButton('nastil', n.k, n.n, st.nastil === n.k, adjustment(n.p), picture(n.k))).join(''), 'kf-decks');
+      }
+    }
+    for (const g of hd.choices) {
+      html += section(g.label, g.items.map(x =>
+        optionButton('ch', x.k, x.n, st.ch[g.k] === x.k, adjustment(x.p), picture(x.k), g.k)).join(''));
+    }
+    html += section('Дополнительно', hd.addons.map(a => {
+      const price = kbAddonPrice(a, st.c);
+      if (price == null || (a.k === 'lamp' && !st.addons.usb)) return '';
+      return optionButton('addon', a.k, a.n, !!st.addons[a.k], adjustment(price), picture(a.k));
+    }).join(''), 'kf-extra');
+    return html;
+  }
+
+  function showChooser(title, heading, opener, content, choose, apply) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'kf-dialog';
+    dialog.setAttribute('aria-labelledby', 'kf-title');
+    const photo = document.getElementById('mImg')?.src;
+    dialog.innerHTML = `<div class="kf-head">${photo ? '<img alt="" src="' + kbEscape(photo) + '">' : ''}
+      <div><h3 id="kf-title">${heading}</h3>
+      <p>${kbEscape(title)}</p></div>
+      <button type="button" aria-label="Закрыть без сохранения" class="kf-x">×</button></div>
+      <div class="kf-body"></div><footer><div><span>Итого за кровать</span>
+      <output aria-live="polite"></output></div><button type="button" class="kf-apply">Применить</button></footer>`;
+    document.body.append(dialog);
+    const body = dialog.querySelector('.kf-body');
+    function refresh() {
+      const result = content();
+      body.innerHTML = result.html;
+      dialog.querySelector('output').innerHTML = mattressPricePairHtml(kbRub(result.total),result.regular);
+    }
+    body.onclick = event => {
+      const btn = event.target.closest('[data-kbw]');
+      if (!btn) return;
+      const {kbw: key, kbv: value, kbg: group} = btn.dataset;
+      const scroll = body.scrollTop;
+      choose(key, value, group);
+      refresh();
+      body.scrollTop = scroll;
+      const next = [...body.querySelectorAll('button')].find(b =>
+        b.dataset.kbw === key && b.dataset.kbv === value && b.dataset.kbg === group);
+      next?.focus({preventScroll:true});
+    };
+    dialog.querySelector('.kf-x').onclick = () => dialog.close();
+    dialog.onkeydown = event => { if (event.key === 'Escape') event.stopPropagation(); };
+    dialog.onclick = event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    };
+    dialog.onclose = () => {
+      dialog.remove();
+      if (opener.isConnected) opener.focus({preventScroll:true});
+    };
+    dialog.querySelector('.kf-apply').onclick = () => {
+      dialog.close();
+      apply();
+    };
+    refresh();
+    dialog.showModal();
+  }
+
+  function configure(it, rec, current, mode, opener) {
+    const fabric = mode === 'fabric';
+    const draft = structuredClone(current);
+    function content() {
+      const info = kbCalc(rec, draft);
+      return {html:fabric ? fabricPanel(rec,draft,info) : optionPanel(rec,draft,info), total:info.total, regular:info.regularTotal};
+    }
+    showChooser(kbTitleFor(it,current), fabric ? 'Ткань обивки' : 'Опции кровати', opener, content, (key,value,group) => {
+      if (key === 'pm') draft.pm = !draft.pm;
+      else if (key === 'ch') draft.ch[group] = value;
+      else if (key === 'addon') draft.addons[value] = !draft.addons[value];
+      else if (key === 'nastil' && draft.nastil === value) draft.nastil = '';
+      else draft[key] = value;
+      kbNormalize(it.id, rec, draft);
+    }, () => {
+      KB_STATE[String(it.id)] = draft;
+      delete KB_NOTICE[String(it.id)];
+      window.__attrFlashOnce = true;
+      render(it);
+      favSyncVariantUrl(it.id);
+      document.querySelector('.kf-config [data-mode="' + mode + '"]')?.focus({preventScroll:true});
+    });
+  }
+
+  // Illustrations only. Each factory's own record supplies prices and availability.
+  const exampleNote = '<p class="kf-example">Изображения для примера. Внешний вид деталей может отличаться.</p>';
+  function bedIllustration(key,it) {
+    if (key === 'base') return '';
+    if (it.f === 'Миф' && ['wood','metal','pm','led'].includes(key)) {
+      const file = key === 'wood' || key === 'metal' ? 'bases' : 'extras';
+      return `<span class="kf-photo kf-part kf-mif" aria-hidden="true"><span class="mif-${key}"><img src="/assets/bed-parts/mif-${file}.png" alt=""></span></span>`;
+    }
+    if (it.f === 'Микон') {
+      const tile = {plankDsp2:'dsp', plankLdsp:'ldsp', ortho:'legs', orthoPmBox:'lift'}[key];
+      if (tile) return `<span class="kf-photo kf-part kf-mikon" aria-hidden="true"><span class="mi-${tile}"><img src="/assets/bed-parts/mikon-options-1.png" width="1536" height="1024" alt=""></span></span>`;
+    }
+    if (it.f !== 'Гизмаркет') {
+      const veles = it.f === 'Велес';
+      if (veles && key === 'plank') {
+        const panel = componentPhotos['krovat_camelia:0'].ldsp;
+        return `<img class="kf-photo kf-part" src="/assets/korona-options/${kbEscape(panel)}" alt="" width="140" height="90">`;
+      }
+      const file = {
+        plank:'deck.jpg', plankLdsp:'deck.jpg', plankDsp2:'dsp.jpg',
+        orthoSplit:veles?'veles-split.png':'blackSplit.png', orthoWeld:veles?'veles-weld.png':'blackFrame.jpg', ortho:'weld.jpg',
+        metal:'split.jpg', wood:'wood.jpg', orthoPmBox:'lift.webp',
+        led:'led.webp', spring:'spring.jpg'
+      }[key];
+      const shared = componentPhotos['krovat_camelia:0'];
+      const src = file ? '/assets/bed-parts/'+file :
+        key === 'box' ? '/assets/korona-options/'+shared.big_ldsp :
+        key === 'pm' ? '/assets/korona-options/'+shared.pm : it.img;
+      if (src) return `<img class="kf-photo kf-part" src="${kbEscape(src)}" alt="" width="140" height="90">`;
+    }
+    return `<span aria-hidden="true" class="kf-sketch sk-${kbEscape(key)}"><i></i></span>`;
+  }
+
+  function openStandard(it, opener) {
+    const rec = getBedOptions(it);
+    const draft = {...getBedChoiceState(it)};
+    const combo = isComboBedRec(rec);
+    function variant(state) {
+      const key = bedVariantKeyFromState(rec, state);
+      if (combo || (state.pm && state.box && rec.choices[key])) return rec.choices[key];
+      return buildCustomBedVariant(rec, state);
+    }
+    function content() {
+      const bases = getBedAllowedBaseKeys(rec).map(key => {
+        const v = rec.choices[key];
+        const available = bedOptionAvailabilityHtml(getBedVariantAvailabilityShort(it, v));
+        const label = it.f === 'Велес' && key === 'plank' ? 'Сплошной настил ЛДСП' : v.label;
+        return optionButton('base', key, label, draft.baseKey === key,
+          adjustment(bedOptionExtraPrice(rec, v.price)) + available, bedIllustration(key,it));
+      });
+      const extras = [];
+      const components = findBedAddonComponents(rec, draft.baseKey);
+      function add(key, title) {
+        const next = bedApplyAddon(rec, {...draft}, key, true);
+        const off = bedApplyAddon(rec, {...draft}, key, false);
+        const price = combo ? variant(next).price - variant(off).price : components[key].price;
+        const stock = combo ? getBedVariantAvailabilityShort(it, variant(next)) :
+          getBedComponentAvailabilityShort(it, components[key]);
+        extras.push(optionButton('extra', key, title, !!draft[key],
+          adjustment(price) + bedOptionAvailabilityHtml(stock), bedIllustration(key,it)));
+      }
+      if (combo) {
+        if (draft.baseKey === 'metal') add('pm', 'Подъёмный механизм');
+        add('led', 'Подсветка');
+      } else if (canBedBaseHaveAddons(rec, draft.baseKey)) {
+        add('pm','Подъёмный механизм');
+        if (draft.pm && components.box) add('box','Короб для белья');
+      }
+      const grid = combo ? 'kf-pair' : 'kf-bases kf-count-' + bases.length;
+      return {
+        html: section('Основание', bases.join(''), grid) + section('Дополнительно', extras.join(''), 'kf-accessories') + exampleNote,
+        total: variant(draft).price
+      };
+    }
+    showChooser(it.t, 'Опции кровати', opener, content, (key, value) => {
+      if (key === 'base') bedApplyBaseChoice(rec, draft, value);
+      else bedApplyAddon(rec, draft, value, !draft[value]);
+    }, () => {
+      saveBedChoiceState(it.id, draft);
+      updateBedOptionSelection(it);
+      renderModalAttrs(it, {flash:true});
+      favSyncVariantUrl(it.id);
+    });
+  }
+
+  function gizPartImage(it, v, rail=false) {
+    const child = /тедди/i.test(it.t);
+    const u = /тедди[ -]п/i.test(it.t);
+    const second = child ? u : /парящ/i.test(v.exec);
+    const right = child ? rail : v.pm;
+    const file = child ? 'teddy' : 'sara-half';
+    const pos = (second ? ' bottom' : '') + (right ? ' right' : '');
+    const finish = child && !rail && /спинк/i.test(v.exec) ?
+      `<i class="gz-trim${u?' gz-u':''}${/больш|все три/i.test(v.exec)?' gz-full':''}"></i>` : '';
+    return `<span class="kf-photo kf-part gz-photo" aria-hidden="true"><span class="gz-crop${pos}"><img src="/assets/bed-parts/giz-${file}.png" alt=""></span>${finish}</span>`;
+  }
+
+  function renderVariantOptions(it, rec, tools, st, cur) {
+    const variants = rec.variants.filter(v => gizSz(v) === gizSz(cur));
+    const addons = rec.addons || [];
+    if (variants.length < 2 && !addons.length) return;
+    const sizes = tools.querySelector('[data-gw="size"]')?.closest('.gizRow');
+    tools.replaceChildren();
+    if (sizes) tools.append(sizes);
+    const opener = document.createElement('button');
+    opener.type = 'button';
+    opener.className = 'kf-launch';
+    opener.setAttribute('aria-haspopup','dialog');
+    opener.innerHTML = '<span>Опции кровати<small>' + kbEscape(gizSummaryText(rec, st)) + '</small></span><b>Изменить ›</b>';
+    tools.append(opener);
+    opener.onclick = () => {
+      const draft = structuredClone(st);
+      const osmani = it.f === 'Османи';
+      const filling = osmani && String(it.id)==='8316131205';
+      function osmImage(v) {
+        const kid = /микки/i.test(it.t);
+        const tile = filling ? (/пружин/i.test(v.exec) ? 'spring' : 'foam') :
+          kid ? (v.pm ? 'side' : 'kid') : (v.pm ? 'lift' : 'flat');
+        const file = filling ? 'oanew' : tile==='side' ? 'omnew' : 'render';
+        return `<span class="kf-photo kf-part osm-photo" aria-hidden="true"><span class="osm-${tile}"><img src="/assets/bed-parts/osm-${file}.png" alt=""></span></span>`;
+      }
+      function content() {
+        const selected = gizVariant(rec, draft.key);
+        const prices = variants.map(v => gizPriceOf(rec, {key:v.key, addons:draft.addons}));
+        const hasLift = new Set(variants.map(v => v.pm)).size > 1;
+        const types = new Set(variants.map(v => v.exec)).size > 1;
+        const items = variants.map((v, i) => {
+          const label = [];
+          if (filling) label.push(/пружин/i.test(v.exec) ? 'Независимый пружинный блок' : 'Стандарт · ППУ');
+          else if (types) label.push(v.execShort || v.exec || 'Стандарт');
+          if (hasLift) label.push(v.pm ? 'С подъёмником' : 'Без подъёмника');
+          const picture = hasLift ? (v.pm ? 'pm' : 'flat') :
+            /пружин/i.test(v.exec) ? 'spring' : /спинк/i.test(v.exec) ? 'back' : 'flat';
+          return optionButton('variant', v.key, label.join(' · '), selected.key === v.key,
+            '<small>' + kbRub(prices[i]) + '</small>', it.f==='Гизмаркет' ? gizPartImage(it,v) : osmani ? osmImage(v) : bedIllustration(picture,it));
+        });
+        const extra = addons.map(a => optionButton('extra', a.key, a.label,
+          !!draft.addons[a.key], adjustment(a.price), it.f==='Гизмаркет' ? gizPartImage(it,selected,true) : bedIllustration('rail',it)));
+        return {
+          html: (items.length > 1 ? section(filling ? 'Наполнение спального места' : 'Исполнение', items.join(''), 'kf-pair') : '') +
+            section('Дополнительно',extra.join(''),'kf-accessories') + (it.f==='Гизмаркет' && hasLift ? '<p class="kf-example">Ортопедическое основание в обоих вариантах. С подъёмником — бельевой короб на половину длины кровати.</p>' : '') + (filling ? '<p class="kf-example">ППУ — пенополиуретан. Подъёмный механизм входит в оба варианта. Разрезы показаны схематично.</p>' : exampleNote),
+          total:gizPriceOf(rec,draft)
+        };
+      }
+      showChooser(gizTitleFor(it,cur), 'Опции кровати', opener, content, (key, value) => {
+        if (key === 'variant') draft.key = value;
+        else draft.addons[value] = !draft.addons[value];
+      }, () => {
+        st.addons = draft.addons;
+        gizPick(String(it.id),'key',draft.key);
+        tools.querySelector('.kf-launch')?.focus({preventScroll:true});
+      });
+    };
+  }
+  window.bedPreviewOptions = {openStandard, renderVariantOptions};
+
+
+  function render(it){
+    const rec = kbRec(it);
+    if (!rec) return false;
+    const box = document.getElementById('mBedOptions');
+    const tools = document.getElementById('mBedOptionTools');
+    if (!box || !tools) return false;
+    tools.replaceChildren();
+    tools.style.display = 'none';
+    tools.classList.remove('gizTools', 'kbTools');
+    const st = kbEnsureState(it, rec);
+    const info = kbCalc(rec, st);
+    const hd = info.hd;
+    const sizes = hd.sizes.map(s => optionButton('s', s, kbSizeText(s), s === st.s)).join('');
+    const heights = rec.heights.length > 1 ? rec.heights.map(h =>
+      optionButton('h', h.k, h.label, h.k === st.h)).join('') : '';
+    const chosen = [info.baseObj?.n, st.pm ? 'Подъёмный механизм' : '', info.nastilObj?.n,
+      ...info.chosen.map(x => x.item.n), ...info.addonsOn.map(x => x.a.n)].filter(Boolean);
+    const hasOptions = hd.bases[st.s]?.length || hd.choices.length || hd.addons.length;
+    const fabric = fabricNames(rec, st.c).map(n => n.replace(/^.*?«(.+?)».*$/, '$1')).join(', ') || 'Обивка';
+    const row = (mode, title, detail, action) => `<button type="button" data-mode="${mode}" aria-haspopup="dialog">
+      <span><b>${title}</b><small>${kbEscape(detail)}</small></span><strong>${action} <i aria-hidden="true">›</i></strong></button>`;
+    box.style.display = 'block';
+    box.innerHTML = `<div class="kf-config">
+      ${section('Спальное место, см', sizes, 'kf-sizes')}
+      ${section('Высота изголовья', heights, 'kf-height')}
+      ${row('fabric', 'Ткань обивки', fabric + ' · ' + st.c + ' кат.', 'Изменить')}
+      ${hasOptions ? row('options', 'Опции кровати', chosen.join(' · ') || (hd.bases[st.s]?.length ? 'Без основания' : 'Базовая комплектация'), chosen.length ? 'Изменить' : 'Выбрать') : ''}
+      ${KB_NOTICE[it.id] ? '<p role="status">' + kbEscape(KB_NOTICE[it.id]) + '</p>' : ''}
+      ${kbIsDefault(rec, st) ? '' : '<button type="button" class="kf-reset" data-kbw="reset">Сбросить выбор</button>'}
+      </div>`;
+    box.onclick = event => {
+      const btn = event.target.closest('button');
+      if (!btn) return;
+      if (btn.dataset.mode) configure(it, rec, st, btn.dataset.mode, btn);
+      else {
+        pick(it.id, btn.dataset.kbw, btn.dataset.kbv);
+        box.querySelector('[data-kbw="' + btn.dataset.kbw + '"][aria-pressed="true"]')?.focus({preventScroll:true});
+      }
+    };
+    box.onchange = null;
+    document.getElementById('mPri').innerHTML = mattressPricePairHtml(kbRub(info.total),info.regularTotal);
+    document.getElementById('mTit').textContent = kbTitleFor(it, st);
+    renderModalAttrs(kbPatchedItem(it, rec, st, info));
+    return true;
+  }
+
+  function pick(id, what, val, grp){
+    const it = (typeof findItemById === 'function') ? findItemById(id) : null;
+    const rec = kbRec(it);
+    if (!it || !rec) return;
+    const key = String(it.id);
+    const st = kbEnsureState(it, rec);
+    delete KB_NOTICE[key];
+    window.__attrFlashOnce = true;
+
+    if (what === 'reset') {
+      KB_STATE[key] = kbDefaultState(rec);
+    } else if (what === 'h') {
+      st.h = String(val);
+    } else if (what === 's') {
+      st.s = String(val);
+    } else if (what === 'c') {
+      st.c = String(val);
+    } else if (what === 'base') {
+      st.base = String(val || '');
+    } else if (what === 'pm') {
+      st.pm = (val === '1' || val === true);
+    } else if (what === 'nastil') {
+      st.nastil = String(val || '');
+    } else if (what === 'ch') {
+      st.ch = st.ch || {};
+      st.ch[String(grp)] = String(val);
+    } else if (what === 'addon') {
+      st.addons = st.addons || {};
+      if (st.addons[String(val)]) delete st.addons[String(val)];
+      else st.addons[String(val)] = true;
+    }
+
+    kbNormalize(key, rec, KB_STATE[key]);
+    render(it);
+    try { if (typeof favSyncVariantUrl === 'function') favSyncVariantUrl(it.id); } catch (_) {}
+  }
+
+  function message(it){
+    const rec = kbRec(it);
+    if (!rec) return null;
+    const st = kbEnsureState(it, rec);
+    const info = kbCalc(rec, st);
+    const parts = kbSummaryParts(rec, st, info);
+    return {
+      price: info.total,
+      lines: ['\u2022 \u041a\u043e\u043c\u043f\u043b\u0435\u043a\u0442\u0430\u0446\u0438\u044f: ' + parts.join(', ')]
+    };
+  }
+
+  function patchedItem(it){
+    const rec = kbRec(it);
+    if (!rec) return null;
+    const st = kbEnsureState(it, rec);
+    const info = kbCalc(rec, st);
+    return kbPatchedItem(it, rec, st, info);
+  }
+
+  function title(it){
+    const rec = kbRec(it);
+    if (!rec) return '';
+    const st = kbEnsureState(it, rec);
+    return kbTitleFor(it, st);
+  }
+
+  function urlParams(it){
+    const rec = kbRec(it);
+    if (!rec) return [];
+    const st = kbEnsureState(it, rec);
+    const d = kbDefaultState(rec);
+    const p = [];
+    if (st.h !== d.h) p.push('kh=' + encodeURIComponent(st.h));
+    if (st.s !== d.s) p.push('ks=' + encodeURIComponent(st.s));
+    if (st.c !== d.c) p.push('kc=' + encodeURIComponent(st.c));
+    if (st.base) p.push('kb=' + encodeURIComponent(st.base));
+    if (st.pm) p.push('kp=1');
+    if (st.nastil) p.push('kn=' + encodeURIComponent(st.nastil));
+    const chDiff = [];
+    Object.keys(st.ch || {}).forEach(k => {
+      if (st.ch[k] !== d.ch[k]) chDiff.push(k + ':' + st.ch[k]);
+    });
+    if (chDiff.length) p.push('ke=' + encodeURIComponent(chDiff.join(',')));
+    const ad = Object.keys(st.addons || {}).filter(k => st.addons[k]);
+    if (ad.length) p.push('kd=' + encodeURIComponent(ad.join(',')));
+    return p;
+  }
+
+  function applyUrlFromOpts(it, opts){
+    if (!it || !opts) return;
+    if (opts.kh || opts.ks || opts.kc || opts.kb || opts.kp || opts.kn || opts.ke || opts.kd) {
+      KB_PRE.value = {
+        id: String(it.id),
+        kh: opts.kh || '',
+        ks: opts.ks || '',
+        kc: opts.kc || '',
+        kb: opts.kb || '',
+        kp: opts.kp || '',
+        kn: opts.kn || '',
+        ke: opts.ke || '',
+        kd: opts.kd || ''
+      };
+    }else if(kbHas(it)&&(opts.fromBedTile||kbContext(it)?.dim||S.pMin||S.pMax)){
+      const ctx=kbContext(it);
+      if(ctx){const {ks,kh,kc}=ctx.best;KB_STATE[String(it.id)]={...kbDefaultState(kbRec(it)),s:ks,h:kh,c:kc};}
+    }
+  }
+
+  window.koronaBed = {pool:kbPool,variantTitle:kbTitleFor,
+    has: kbHas, tileRegular:kbTileRegular,
+    render: render,
+    pick: pick,
+    message: message,
+    title: title,
+    patchedItem: patchedItem,
+    urlParams: urlParams,
+    applyUrl: applyUrlFromOpts
+  };
+})();

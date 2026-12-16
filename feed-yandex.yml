@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-11-06 16:07">
+<yml_catalog date="2026-12-16 10:37">
   <shop>
     <name>Мебель Фаворит</name>
     <company>Мебель Фаворит</company>
@@ -4886,32 +4886,6 @@
       <param name="Особенности">Подушки | Съёмный чехол</param>
       <param name="Спальное место">Нет</param>
       <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4411789049" available="true">
-      <url>https://мебель-фаворит.рф/divany/divan-pryamoy-evro-dekor-raskladnoy-4411789049/</url>
-      <price>21900</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>3</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/09.webp</picture>
-      <vendor>Уфа</vendor>
-      <name>Диван прямой Евро-Декор раскладной</name>
-      <description>Диван прямой Евро-Декор раскладной. Фабрика Уфа. Размер 210х90х80 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">210 см</param>
-      <param name="Глубина">90 см</param>
-      <param name="Высота">80 см</param>
-      <param name="Материал обивки">Велюр</param>
-      <param name="Форма">Прямой</param>
-      <param name="Особенности">Ящик для белья | Подлокотники | Подушки</param>
-      <param name="Спальное место">Есть</param>
-      <param name="Цвет">Бежевый / Коричневый</param>
     </offer>
     <offer id="4124063626" available="true">
       <url>https://мебель-фаворит.рф/divany/divan-pryamoy-evro-tik-raskladnoy-4124063626/</url>
@@ -11585,636 +11559,6 @@
       <param name="Ширина">90 см</param>
       <param name="Высота">85 см</param>
       <param name="Цвет">Коричневый / Бежевый</param>
-    </offer>
-    <offer id="4572064712" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-bella-140x200-4572064712/</url>
-      <price>22500</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/09.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Бэлла 140×200</name>
-      <description>Кровать двуспальная Бэлла 140×200. Фабрика Корона. Размер 140х89 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">89 см</param>
-      <param name="Цвет">Серый</param>
-    </offer>
-    <offer id="4604144788" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-kameliya-140x200-4604144788/</url>
-      <price>36500</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kameliya/140x200/4604144788/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kameliya/140x200/4604144788/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kameliya/140x200/4604144788/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kameliya/140x200/4604144788/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Камелия 140×200</name>
-      <description>Кровать двуспальная Камелия 140×200. Фабрика Корона. Размер 140х100 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">100 см</param>
-      <param name="Цвет">Серый</param>
-    </offer>
-    <offer id="4603497409" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-karolina-2-140x200-4603497409/</url>
-      <price>34600</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Karolina%202/140x200/4603497409/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Karolina%202/140x200/4603497409/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Karolina%202/140x200/4603497409/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Karolina%202/140x200/4603497409/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Каролина 2 140×200</name>
-      <description>Кровать двуспальная Каролина 2 140×200. Фабрика Корона. Размер 140х126 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">126 см</param>
-      <param name="Цвет">Белый</param>
-    </offer>
-    <offer id="4603607027" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-dakota-2-140x200-4603607027/</url>
-      <price>27300</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dakota%202/140x200/4603607027/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dakota%202/140x200/4603607027/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dakota%202/140x200/4603607027/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dakota%202/140x200/4603607027/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Дакота 2 140×200</name>
-      <description>Кровать двуспальная Дакота 2 140×200. Фабрика Корона. Размер 140х112 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">112 см</param>
-      <param name="Цвет">Серый</param>
-    </offer>
-    <offer id="4571718135" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-emili-140x200-4571718135/</url>
-      <price>25200</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/09.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/10.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Эмили 140×200</name>
-      <description>Кровать двуспальная Эмили 140×200. Фабрика Корона. Размер 140х91 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">91 см</param>
-      <param name="Цвет">Фиолетовый</param>
-    </offer>
-    <offer id="4635819783" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-dzhenifer-140x200-4635819783/</url>
-      <price>50800</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhenifer/140x200/4635819783/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhenifer/140x200/4635819783/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhenifer/140x200/4635819783/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhenifer/140x200/4635819783/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Дженифер 140×200</name>
-      <description>Кровать двуспальная Дженифер 140×200. Фабрика Корона. Размер 140х109 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">109 см</param>
-      <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4604074371" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-dzhessika-2-140x200-4604074371/</url>
-      <price>29000</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/08.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Джессика 2 140×200</name>
-      <description>Кровать двуспальная Джессика 2 140×200. Фабрика Корона. Размер 140х110 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">110 см</param>
-      <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4572241598" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-dzhessika-140x200-4572241598/</url>
-      <price>27500</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/08.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Джессика 140×200</name>
-      <description>Кровать двуспальная Джессика 140×200. Фабрика Корона. Размер 140х110 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">110 см</param>
-      <param name="Цвет">Бирюзовый</param>
-    </offer>
-    <offer id="4572063419" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-dzhessika-2-vud-140x200-4572063419/</url>
-      <price>25300</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202%20Vud/140x200/4572063419/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202%20Vud/140x200/4572063419/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202%20Vud/140x200/4572063419/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202%20Vud/140x200/4572063419/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202%20Vud/140x200/4572063419/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202%20Vud/140x200/4572063419/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202%20Vud/140x200/4572063419/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202%20Vud/140x200/4572063419/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202%20Vud/140x200/4572063419/09.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202%20Vud/140x200/4572063419/10.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Джессика 2 Вуд 140×200</name>
-      <description>Кровать двуспальная Джессика 2 Вуд 140×200. Фабрика Корона. Размер 140х110 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">110 см</param>
-      <param name="Цвет">Синий</param>
-    </offer>
-    <offer id="4572194416" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-dzhessika-vud-140x200-4572194416/</url>
-      <price>24300</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%20Vud/140x200/4572194416/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%20Vud/140x200/4572194416/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%20Vud/140x200/4572194416/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%20Vud/140x200/4572194416/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%20Vud/140x200/4572194416/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%20Vud/140x200/4572194416/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%20Vud/140x200/4572194416/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%20Vud/140x200/4572194416/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%20Vud/140x200/4572194416/09.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Джессика Вуд 140×200</name>
-      <description>Кровать двуспальная Джессика Вуд 140×200. Фабрика Корона. Размер 140х110 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">110 см</param>
-      <param name="Цвет">Голубой</param>
-    </offer>
-    <offer id="4603839408" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-linda-140x200-4603839408/</url>
-      <price>32900</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/09.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/10.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Линда 140×200</name>
-      <description>Кровать двуспальная Линда 140×200. Фабрика Корона. Размер 140х110 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">110 см</param>
-      <param name="Цвет">Голубой</param>
-    </offer>
-    <offer id="4572405153" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-marta-vud-140x200-4572405153/</url>
-      <price>23700</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/06.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Марта Вуд 140×200</name>
-      <description>Кровать двуспальная Марта Вуд 140×200. Фабрика Корона. Размер 140х109 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">109 см</param>
-      <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4572144582" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-marta-2-140x200-4572144582/</url>
-      <price>27500</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%202/140x200/4572144582/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%202/140x200/4572144582/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%202/140x200/4572144582/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%202/140x200/4572144582/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Марта 2 140×200</name>
-      <description>Кровать двуспальная Марта 2 140×200. Фабрика Корона. Размер 140х109 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">109 см</param>
-      <param name="Цвет">Зелёный</param>
-    </offer>
-    <offer id="4571738794" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-marta-140x200-4571738794/</url>
-      <price>27500</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/09.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Марта 140×200</name>
-      <description>Кровать двуспальная Марта 140×200. Фабрика Корона. Размер 140х109 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">109 см</param>
-      <param name="Цвет">Голубой</param>
-    </offer>
-    <offer id="4572169375" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-polutornaya-mia-120x200-4572169375/</url>
-      <price>21900</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mia/120x200/4572169375/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mia/120x200/4572169375/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mia/120x200/4572169375/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mia/120x200/4572169375/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать полуторная Миа 120×200</name>
-      <description>Кровать полуторная Миа 120×200. Фабрика Корона. Размер 120х102 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">120 см</param>
-      <param name="Высота">102 см</param>
-      <param name="Цвет">Белый</param>
-    </offer>
-    <offer id="4635919548" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-milena-140x200-4635919548/</url>
-      <price>47600</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena/140x200/4635919548/01.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Милена 140×200</name>
-      <description>Кровать двуспальная Милена 140×200. Фабрика Корона. Размер 140х132 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">132 см</param>
-      <param name="Цвет">Белый</param>
-    </offer>
-    <offer id="4572102580" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-odnospalnaya-mono-90x200-4572102580/</url>
-      <price>22100</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono/90x200/4572102580/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono/90x200/4572102580/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono/90x200/4572102580/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono/90x200/4572102580/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать односпальная Моно 90×200</name>
-      <description>Кровать односпальная Моно 90×200. Фабрика Корона. Размер 90х104 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">90 см</param>
-      <param name="Высота">104 см</param>
-      <param name="Цвет">Синий</param>
-    </offer>
-    <offer id="4603774110" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-monro-140x200-4603774110/</url>
-      <price>36300</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Monro/140x200/4603774110/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Monro/140x200/4603774110/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Monro/140x200/4603774110/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Monro/140x200/4603774110/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Монро 140×200</name>
-      <description>Кровать двуспальная Монро 140×200. Фабрика Корона. Размер 140х106 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">106 см</param>
-      <param name="Цвет">Серый</param>
-    </offer>
-    <offer id="4603971775" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-naomi-3-140x200-4603971775/</url>
-      <price>37100</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi%203/140x200/4603971775/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi%203/140x200/4603971775/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi%203/140x200/4603971775/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi%203/140x200/4603971775/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi%203/140x200/4603971775/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi%203/140x200/4603971775/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi%203/140x200/4603971775/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi%203/140x200/4603971775/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi%203/140x200/4603971775/09.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Наоми 3 140×200</name>
-      <description>Кровать двуспальная Наоми 3 140×200. Фабрика Корона. Размер 140х133 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">133 см</param>
-      <param name="Цвет">Синий</param>
-    </offer>
-    <offer id="4635572300" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-naomi-140x200-4635572300/</url>
-      <price>40000</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi/140x200/4635572300/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi/140x200/4635572300/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi/140x200/4635572300/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Naomi/140x200/4635572300/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Наоми 140×200</name>
-      <description>Кровать двуспальная Наоми 140×200. Фабрика Корона. Размер 140х133 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">133 см</param>
-      <param name="Цвет">Синий</param>
-    </offer>
-    <offer id="4604144440" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-nikol-140x200-4604144440/</url>
-      <price>35500</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/09.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Николь 140×200</name>
-      <description>Кровать двуспальная Николь 140×200. Фабрика Корона. Размер 140х133 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">133 см</param>
-      <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4572455984" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-polutornaya-sandra-120x200-4572455984/</url>
-      <price>20900</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/09.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать полуторная Сандра 120×200</name>
-      <description>Кровать полуторная Сандра 120×200. Фабрика Корона. Размер 120х102 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">120 см</param>
-      <param name="Высота">102 см</param>
-      <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4604153258" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-skarlett-140x200-4604153258/</url>
-      <price>36100</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/09.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/10.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Скарлетт 140×200</name>
-      <description>Кровать двуспальная Скарлетт 140×200. Фабрика Корона. Размер 140х112 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">112 см</param>
-      <param name="Цвет">Серебристый</param>
-    </offer>
-    <offer id="4635499858" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-sheron-140x200-4635499858/</url>
-      <price>57300</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sheron/140x200/4635499858/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sheron/140x200/4635499858/02.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Шерон 140×200</name>
-      <description>Кровать двуспальная Шерон 140×200. Фабрика Корона. Размер 140х130 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">130 см</param>
-      <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4604267158" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-silviya-140x200-4604267158/</url>
-      <price>30800</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/06.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Сильвия 140×200</name>
-      <description>Кровать двуспальная Сильвия 140×200. Фабрика Корона. Размер 140х112 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">112 см</param>
-      <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4603723307" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-silviya-2-140x200-4603723307/</url>
-      <price>34300</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya%202/140x200/4603723307/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya%202/140x200/4603723307/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya%202/140x200/4603723307/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya%202/140x200/4603723307/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya%202/140x200/4603723307/05.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Сильвия 2 140×200</name>
-      <description>Кровать двуспальная Сильвия 2 140×200. Фабрика Корона. Размер 140х112 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">112 см</param>
-      <param name="Цвет">Бирюзовый</param>
-    </offer>
-    <offer id="4603506938" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-sindi-140x200-4603506938/</url>
-      <price>31000</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/09.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Синди 140×200</name>
-      <description>Кровать двуспальная Синди 140×200. Фабрика Корона. Размер 140х122 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">122 см</param>
-      <param name="Цвет">Белый</param>
-    </offer>
-    <offer id="4603637060" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-sindi-2-140x200-4603637060/</url>
-      <price>28300</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi%202/140x200/4603637060/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi%202/140x200/4603637060/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi%202/140x200/4603637060/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi%202/140x200/4603637060/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Синди 2 140×200</name>
-      <description>Кровать двуспальная Синди 2 140×200. Фабрика Корона. Размер 140х120 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">120 см</param>
-      <param name="Цвет">Голубой</param>
-    </offer>
-    <offer id="4604164896" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-skendi-140x200-4604164896/</url>
-      <price>30700</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/09.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/10.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Скэнди 140×200</name>
-      <description>Кровать двуспальная Скэнди 140×200. Фабрика Корона. Размер 140х121 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">121 см</param>
-      <param name="Цвет">Серебристый</param>
-    </offer>
-    <offer id="4635813697" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-vanessa-3-140x200-4635813697/</url>
-      <price>39800</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%203/140x200/4635813697/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%203/140x200/4635813697/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%203/140x200/4635813697/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%203/140x200/4635813697/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Ванесса 3 140×200</name>
-      <description>Кровать двуспальная Ванесса 3 140×200. Фабрика Корона. Размер 140х116 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">116 см</param>
-      <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4635989624" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-vanessa-2-140x200-4635989624/</url>
-      <price>39800</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%202/140x200/4635989624/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%202/140x200/4635989624/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%202/140x200/4635989624/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%202/140x200/4635989624/04.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Ванесса 2 140×200</name>
-      <description>Кровать двуспальная Ванесса 2 140×200. Фабрика Корона. Размер 140х116 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">116 см</param>
-      <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4636271155" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-vanessa-140x200-4636271155/</url>
-      <price>39800</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/09.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/10.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Ванесса 140×200</name>
-      <description>Кровать двуспальная Ванесса 140×200. Фабрика Корона. Размер 140х116 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">140 см</param>
-      <param name="Высота">116 см</param>
-      <param name="Цвет">Бежевый</param>
-    </offer>
-    <offer id="4571869580" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-viola-160x200-4571869580/</url>
-      <price>28900</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/05.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/06.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/07.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/08.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/09.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/10.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Виола 160×200</name>
-      <description>Кровать двуспальная Виола 160×200. Фабрика Корона. Размер 160х102 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">160 см</param>
-      <param name="Высота">102 см</param>
-      <param name="Цвет">Бирюзовый</param>
-    </offer>
-    <offer id="4635942265" available="true">
-      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-viven-140x200-4635942265/</url>
-      <price>44000</price>
-      <currencyId>RUB</currencyId>
-      <categoryId>10</categoryId>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viven/140x200/4635942265/01.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viven/140x200/4635942265/02.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viven/140x200/4635942265/03.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viven/140x200/4635942265/04.webp</picture>
-      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viven/140x200/4635942265/05.webp</picture>
-      <vendor>Корона</vendor>
-      <name>Кровать двуспальная Вивьен 140×200</name>
-      <description>Кровать двуспальная Вивьен 140×200. Фабрика Корона. Размер 160х130 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
-      <param name="Ширина">160 см</param>
-      <param name="Высота">130 см</param>
-      <param name="Цвет">Бежевый</param>
     </offer>
     <offer id="8123696438" available="true">
       <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-adel-8123696438/</url>
@@ -65926,6 +65270,1179 @@
       <vendor>Корона</vendor>
       <name>Матрас Тренд Ривьера 2.0</name>
       <description>Матрас Тренд Ривьера 2.0. Фабрика Корона. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
+    </offer>
+    <offer id="4411789049" available="true">
+      <url>https://мебель-фаворит.рф/divany/divan-pryamoy-evro-dekor-raskladnoy-4411789049/</url>
+      <price>21900</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>3</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Divany/Ufa/Evro-dekor/4411789049/09.webp</picture>
+      <vendor>Уфа</vendor>
+      <name>Диван прямой Евро-Декор раскладной</name>
+      <description>Диван прямой Евро-Декор раскладной. Фабрика Уфа. Размер 210х90х80 см. В наличии и на заказ, доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">210 см</param>
+      <param name="Глубина">90 см</param>
+      <param name="Высота">80 см</param>
+      <param name="Материал обивки">Велюр</param>
+      <param name="Форма">Прямой</param>
+      <param name="Особенности">Ящик для белья | Подлокотники | Подушки</param>
+      <param name="Спальное место">Есть</param>
+      <param name="Цвет">Бежевый / Коричневый</param>
+    </offer>
+    <offer id="8588835978" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-adriana-160x200-8588835978/</url>
+      <price>51100</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Adriana/160x200/8588835978/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Adriana/160x200/8588835978/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Adriana/160x200/8588835978/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Adriana/160x200/8588835978/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Adriana/160x200/8588835978/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Adriana/160x200/8588835978/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Adriana/160x200/8588835978/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Adriana/160x200/8588835978/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Adriana/160x200/8588835978/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Adriana/160x200/8588835978/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Адриана 160×200</name>
+      <description>Кровать двуспальная Адриана 160×200. Фабрика Корона. Габариты 196×228×121 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">196 см</param>
+      <param name="Высота">121 см</param>
+      <param name="Длина">228 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Белый</param>
+    </offer>
+    <offer id="4572064712" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-bella-140x200-4572064712/</url>
+      <price>24500</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Bella/140x200/4572064712/09.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Белла 160×200</name>
+      <description>Кровать двуспальная Белла 160×200. Фабрика Корона. Габариты 169×207×89 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">169 см</param>
+      <param name="Высота">89 см</param>
+      <param name="Длина">207 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Серый</param>
+    </offer>
+    <offer id="8607202771" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-vella-beys-160x200-8607202771/</url>
+      <price>19600</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys/160x200/8607202771/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys/160x200/8607202771/02.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Велла Бейс 160×200</name>
+      <description>Кровать двуспальная Велла Бейс 160×200. Фабрика Корона. Габариты 171×208×98 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">171 см</param>
+      <param name="Высота">98 см</param>
+      <param name="Длина">208 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Розовый</param>
+    </offer>
+    <offer id="8607056967" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-vella-beys-soft-160x200-8607056967/</url>
+      <price>23000</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys%20Soft/160x200/8607056967/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys%20Soft/160x200/8607056967/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys%20Soft/160x200/8607056967/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys%20Soft/160x200/8607056967/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys%20Soft/160x200/8607056967/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys%20Soft/160x200/8607056967/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys%20Soft/160x200/8607056967/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys%20Soft/160x200/8607056967/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys%20Soft/160x200/8607056967/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Beys%20Soft/160x200/8607056967/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Велла Бейс Софт 160×200</name>
+      <description>Кровать двуспальная Велла Бейс Софт 160×200. Фабрика Корона. Габариты 171×214×99 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">171 см</param>
+      <param name="Высота">99 см</param>
+      <param name="Длина">214 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Розовый</param>
+    </offer>
+    <offer id="8437019113" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-vella-eyr-160x200-8437019113/</url>
+      <price>25100</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Eyr/160x200/8437019113/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Eyr/160x200/8437019113/02.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Велла Эйр 160×200</name>
+      <description>Кровать двуспальная Велла Эйр 160×200. Фабрика Корона. Габариты 171×208×111 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">171 см</param>
+      <param name="Высота">111 см</param>
+      <param name="Длина">208 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Розовый</param>
+    </offer>
+    <offer id="8463286569" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-vella-eyr-soft-160x200-8463286569/</url>
+      <price>29600</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vella%20Eyr%20Soft/160x200/8463286569/01.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Велла Эйр Софт 160×200</name>
+      <description>Кровать двуспальная Велла Эйр Софт 160×200. Фабрика Корона. Габариты 171×214×113 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">171 см</param>
+      <param name="Высота">113 см</param>
+      <param name="Длина">214 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Розовый</param>
+    </offer>
+    <offer id="4604144788" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-kameliya-140x200-4604144788/</url>
+      <price>38100</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kameliya/140x200/4604144788/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kameliya/140x200/4604144788/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kameliya/140x200/4604144788/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kameliya/140x200/4604144788/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kameliya/140x200/4604144788/05.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Камелиа 160×200</name>
+      <description>Кровать двуспальная Камелиа 160×200. Фабрика Корона. Габариты 189×219×100 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">189 см</param>
+      <param name="Высота">100 см</param>
+      <param name="Длина">219 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Серый</param>
+    </offer>
+    <offer id="4603497409" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-karolina-2-140x200-4603497409/</url>
+      <price>35500</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Karolina%202/140x200/4603497409/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Karolina%202/140x200/4603497409/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Karolina%202/140x200/4603497409/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Karolina%202/140x200/4603497409/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Karolina%202/140x200/4603497409/05.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Каролина 2 160×200</name>
+      <description>Кровать двуспальная Каролина 2 160×200. Фабрика Корона. Габариты 193×215×126 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">193 см</param>
+      <param name="Высота">126 см</param>
+      <param name="Длина">215 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Белый</param>
+    </offer>
+    <offer id="8576225304" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-kvadra-90x200-8576225304/</url>
+      <price>24200</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra/90x200/8576225304/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra/90x200/8576225304/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra/90x200/8576225304/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra/90x200/8576225304/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra/90x200/8576225304/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra/90x200/8576225304/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra/90x200/8576225304/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra/90x200/8576225304/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra/90x200/8576225304/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra/90x200/8576225304/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Квадра 90×200</name>
+      <description>Детская кровать односпальная Квадра 90×200. Фабрика Корона. Габариты 103×213×94 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">103 см</param>
+      <param name="Высота">94 см</param>
+      <param name="Длина">213 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Голубой</param>
+    </offer>
+    <offer id="8473361293" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-kvadra-2-90x200-8473361293/</url>
+      <price>31400</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra%202/90x200/8473361293/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra%202/90x200/8473361293/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra%202/90x200/8473361293/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra%202/90x200/8473361293/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra%202/90x200/8473361293/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra%202/90x200/8473361293/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra%202/90x200/8473361293/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra%202/90x200/8473361293/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra%202/90x200/8473361293/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Kvadra%202/90x200/8473361293/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Квадра 2 90×200</name>
+      <description>Детская кровать односпальная Квадра 2 90×200. Фабрика Корона. Габариты 103×213×94 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">103 см</param>
+      <param name="Высота">94 см</param>
+      <param name="Длина">213 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Голубой</param>
+    </offer>
+    <offer id="8360372690" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-milena-2-160x200-8360372690/</url>
+      <price>47900</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena%202/160x200/8360372690/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena%202/160x200/8360372690/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena%202/160x200/8360372690/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena%202/160x200/8360372690/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena%202/160x200/8360372690/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena%202/160x200/8360372690/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena%202/160x200/8360372690/07.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Милена 2 160×200</name>
+      <description>Кровать двуспальная Милена 2 160×200. Фабрика Корона. Габариты 182×219×132 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">182 см</param>
+      <param name="Высота">132 см</param>
+      <param name="Длина">219 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="8520966135" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-miranda-160x200-8520966135/</url>
+      <price>27400</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda/160x200/8520966135/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda/160x200/8520966135/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda/160x200/8520966135/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda/160x200/8520966135/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda/160x200/8520966135/05.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Миранда 160×200</name>
+      <description>Кровать двуспальная Миранда 160×200. Фабрика Корона. Габариты 178×215×102 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">178 см</param>
+      <param name="Высота">102 см</param>
+      <param name="Длина">215 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="8398164124" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-miranda-2-160x200-8398164124/</url>
+      <price>27400</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda%202/160x200/8398164124/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda%202/160x200/8398164124/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda%202/160x200/8398164124/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda%202/160x200/8398164124/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda%202/160x200/8398164124/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda%202/160x200/8398164124/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda%202/160x200/8398164124/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Miranda%202/160x200/8398164124/08.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Миранда 2 160×200</name>
+      <description>Кровать двуспальная Миранда 2 160×200. Фабрика Корона. Габариты 178×215×102 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">178 см</param>
+      <param name="Высота">102 см</param>
+      <param name="Длина">215 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Голубой</param>
+    </offer>
+    <offer id="8462990710" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-mishel-160x200-8462990710/</url>
+      <price>52700</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mishel/160x200/8462990710/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mishel/160x200/8462990710/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mishel/160x200/8462990710/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mishel/160x200/8462990710/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mishel/160x200/8462990710/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mishel/160x200/8462990710/06.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Мишель 160×200</name>
+      <description>Кровать двуспальная Мишель 160×200. Фабрика Корона. Габариты 181×218×110 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">181 см</param>
+      <param name="Высота">110 см</param>
+      <param name="Длина">218 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Оранжевый</param>
+    </offer>
+    <offer id="8372232917" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-odnospalnaya-mono-2-90x200-8372232917/</url>
+      <price>21000</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono%202/90x200/8372232917/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono%202/90x200/8372232917/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono%202/90x200/8372232917/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono%202/90x200/8372232917/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono%202/90x200/8372232917/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono%202/90x200/8372232917/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono%202/90x200/8372232917/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono%202/90x200/8372232917/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono%202/90x200/8372232917/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mono%202/90x200/8372232917/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать односпальная Моно 2 90×200</name>
+      <description>Кровать односпальная Моно 2 90×200. Фабрика Корона. Габариты 103×214×110 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">103 см</param>
+      <param name="Высота">110 см</param>
+      <param name="Длина">214 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Розовый</param>
+    </offer>
+    <offer id="8514824985" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-medison-160x200-8514824985/</url>
+      <price>40100</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Medison/160x200/8514824985/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Medison/160x200/8514824985/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Medison/160x200/8514824985/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Medison/160x200/8514824985/04.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Мэдисон 160×200</name>
+      <description>Кровать двуспальная Мэдисон 160×200. Фабрика Корона. Габариты 184×222×112 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">184 см</param>
+      <param name="Высота">112 см</param>
+      <param name="Длина">222 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Зелёный</param>
+    </offer>
+    <offer id="8515192595" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-oliviya-160x200-8515192595/</url>
+      <price>27100</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya/160x200/8515192595/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya/160x200/8515192595/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya/160x200/8515192595/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya/160x200/8515192595/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya/160x200/8515192595/05.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Оливия 160×200</name>
+      <description>Кровать двуспальная Оливия 160×200. Фабрика Корона. Габариты 175×216×101 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">175 см</param>
+      <param name="Высота">101 см</param>
+      <param name="Длина">216 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Серый</param>
+    </offer>
+    <offer id="8402005386" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-oliviya-2-160x200-8402005386/</url>
+      <price>28900</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%202/160x200/8402005386/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%202/160x200/8402005386/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%202/160x200/8402005386/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%202/160x200/8402005386/04.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Оливия 2 160×200</name>
+      <description>Кровать двуспальная Оливия 2 160×200. Фабрика Корона. Габариты 175×216×101 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">175 см</param>
+      <param name="Высота">101 см</param>
+      <param name="Длина">216 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Серый</param>
+    </offer>
+    <offer id="8400400335" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-oliviya-simpl-1-90x200-8400400335/</url>
+      <price>21900</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%201/90x200/8400400335/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%201/90x200/8400400335/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%201/90x200/8400400335/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%201/90x200/8400400335/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%201/90x200/8400400335/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%201/90x200/8400400335/06.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Оливия Симпл 1 90×200</name>
+      <description>Детская кровать односпальная Оливия Симпл 1 90×200. Фабрика Корона. Габариты 103×211×84 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">103 см</param>
+      <param name="Высота">84 см</param>
+      <param name="Длина">211 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Зелёный</param>
+    </offer>
+    <offer id="8491740931" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-oliviya-simpl-2-90x200-8491740931/</url>
+      <price>23900</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%202/90x200/8491740931/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%202/90x200/8491740931/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%202/90x200/8491740931/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%202/90x200/8491740931/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%202/90x200/8491740931/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%202/90x200/8491740931/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%202/90x200/8491740931/07.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Оливия Симпл 2 90×200</name>
+      <description>Детская кровать односпальная Оливия Симпл 2 90×200. Фабрика Корона. Габариты 103×211×84 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">103 см</param>
+      <param name="Высота">84 см</param>
+      <param name="Длина">211 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Зелёный</param>
+    </offer>
+    <offer id="8452440941" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-oliviya-simpl-3-90x200-8452440941/</url>
+      <price>25200</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%203/90x200/8452440941/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%203/90x200/8452440941/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%203/90x200/8452440941/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%203/90x200/8452440941/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%203/90x200/8452440941/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%203/90x200/8452440941/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%203/90x200/8452440941/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Simpl%203/90x200/8452440941/08.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Оливия Симпл 3 90×200</name>
+      <description>Детская кровать односпальная Оливия Симпл 3 90×200. Фабрика Корона. Габариты 103×211×84 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">103 см</param>
+      <param name="Высота">84 см</param>
+      <param name="Длина">211 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Зелёный</param>
+    </offer>
+    <offer id="8491309322" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-oliviya-tvin-90x200-8491309322/</url>
+      <price>34600</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin/90x200/8491309322/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin/90x200/8491309322/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin/90x200/8491309322/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin/90x200/8491309322/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin/90x200/8491309322/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin/90x200/8491309322/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin/90x200/8491309322/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin/90x200/8491309322/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin/90x200/8491309322/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin/90x200/8491309322/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Оливия Твин 90×200</name>
+      <description>Детская кровать односпальная Оливия Твин 90×200. Фабрика Корона. Габариты 102×212×81 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">102 см</param>
+      <param name="Высота">81 см</param>
+      <param name="Длина">212 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Серый</param>
+    </offer>
+    <offer id="8441884610" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-oliviya-tvin-2-90x200-8441884610/</url>
+      <price>36500</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin%202/90x200/8441884610/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin%202/90x200/8441884610/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin%202/90x200/8441884610/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin%202/90x200/8441884610/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin%202/90x200/8441884610/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin%202/90x200/8441884610/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin%202/90x200/8441884610/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin%202/90x200/8441884610/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin%202/90x200/8441884610/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Oliviya%20Tvin%202/90x200/8441884610/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Оливия Твин 2 90×200</name>
+      <description>Детская кровать односпальная Оливия Твин 2 90×200. Фабрика Корона. Габариты 102×212×81 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">102 см</param>
+      <param name="Высота">81 см</param>
+      <param name="Длина">212 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Серый</param>
+    </offer>
+    <offer id="8503630036" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-sabrina-90x200-8503630036/</url>
+      <price>35000</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sabrina/90x200/8503630036/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sabrina/90x200/8503630036/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sabrina/90x200/8503630036/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sabrina/90x200/8503630036/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sabrina/90x200/8503630036/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sabrina/90x200/8503630036/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sabrina/90x200/8503630036/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sabrina/90x200/8503630036/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sabrina/90x200/8503630036/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sabrina/90x200/8503630036/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Сабрина 90×200</name>
+      <description>Детская кровать односпальная Сабрина 90×200. Фабрика Корона. Габариты 102×216×122 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">102 см</param>
+      <param name="Высота">122 см</param>
+      <param name="Длина">216 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Розовый</param>
+    </offer>
+    <offer id="8452784352" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-selena-160x200-8452784352/</url>
+      <price>40500</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Selena/160x200/8452784352/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Selena/160x200/8452784352/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Selena/160x200/8452784352/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Selena/160x200/8452784352/04.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Селена 160×200</name>
+      <description>Кровать двуспальная Селена 160×200. Фабрика Корона. Габариты 173×210×118 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">173 см</param>
+      <param name="Высота">118 см</param>
+      <param name="Длина">210 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Жёлтый</param>
+    </offer>
+    <offer id="8490318744" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-simba-90x200-8490318744/</url>
+      <price>21900</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Simba/90x200/8490318744/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Simba/90x200/8490318744/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Simba/90x200/8490318744/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Simba/90x200/8490318744/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Simba/90x200/8490318744/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Simba/90x200/8490318744/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Simba/90x200/8490318744/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Simba/90x200/8490318744/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Simba/90x200/8490318744/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Simba/90x200/8490318744/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Симба 90×200</name>
+      <description>Детская кровать односпальная Симба 90×200. Фабрика Корона. Габариты 100×209×75 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">100 см</param>
+      <param name="Высота">75 см</param>
+      <param name="Длина">209 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Синий</param>
+    </offer>
+    <offer id="8455370983" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-skandi-2-160x200-8455370983/</url>
+      <price>29800</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skandi%202/160x200/8455370983/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skandi%202/160x200/8455370983/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skandi%202/160x200/8455370983/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skandi%202/160x200/8455370983/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skandi%202/160x200/8455370983/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skandi%202/160x200/8455370983/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skandi%202/160x200/8455370983/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skandi%202/160x200/8455370983/08.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Сканди 2 160×200</name>
+      <description>Кровать двуспальная Сканди 2 160×200. Фабрика Корона. Габариты 173×214×120 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">173 см</param>
+      <param name="Высота">120 см</param>
+      <param name="Длина">214 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Белый</param>
+    </offer>
+    <offer id="8398435848" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-ella-90x200-8398435848/</url>
+      <price>31800</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella/90x200/8398435848/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella/90x200/8398435848/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella/90x200/8398435848/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella/90x200/8398435848/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella/90x200/8398435848/05.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Элла 90×200</name>
+      <description>Детская кровать односпальная Элла 90×200. Фабрика Корона. Габариты 101×209×82 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">101 см</param>
+      <param name="Высота">82 см</param>
+      <param name="Длина">209 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Розовый</param>
+    </offer>
+    <offer id="8531501393" available="true">
+      <url>https://мебель-фаворит.рф/krovati/detskaya-krovat-odnospalnaya-ella-2-90x200-8531501393/</url>
+      <price>34200</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella%202/90x200/8531501393/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella%202/90x200/8531501393/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella%202/90x200/8531501393/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella%202/90x200/8531501393/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella%202/90x200/8531501393/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella%202/90x200/8531501393/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella%202/90x200/8531501393/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella%202/90x200/8531501393/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella%202/90x200/8531501393/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Ella%202/90x200/8531501393/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Детская кровать односпальная Элла 2 90×200</name>
+      <description>Детская кровать односпальная Элла 2 90×200. Фабрика Корона. Габариты 101×210×82 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">101 см</param>
+      <param name="Высота">82 см</param>
+      <param name="Длина">210 см</param>
+      <param name="Ширина спального места">90 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Серый</param>
+    </offer>
+    <offer id="4571718135" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-emili-140x200-4571718135/</url>
+      <price>24000</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Emili/140x200/4571718135/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Эмили 160×200</name>
+      <description>Кровать двуспальная Эмили 160×200. Фабрика Корона. Габариты 173×212×92 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">173 см</param>
+      <param name="Высота">92 см</param>
+      <param name="Длина">212 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Фиолетовый</param>
+    </offer>
+    <offer id="4635819783" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-dzhenifer-140x200-4635819783/</url>
+      <price>55100</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhenifer/140x200/4635819783/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhenifer/140x200/4635819783/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhenifer/140x200/4635819783/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhenifer/140x200/4635819783/04.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Дженифер 160×200</name>
+      <description>Кровать двуспальная Дженифер 160×200. Фабрика Корона. Габариты 190×234×109 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">190 см</param>
+      <param name="Высота">109 см</param>
+      <param name="Длина">234 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="4604074371" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-dzhessika-2-140x200-4604074371/</url>
+      <price>27700</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika%202/140x200/4604074371/08.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Джессика 2 160×200</name>
+      <description>Кровать двуспальная Джессика 2 160×200. Фабрика Корона. Габариты 177×214×110 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">177 см</param>
+      <param name="Высота">110 см</param>
+      <param name="Длина">214 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="4572241598" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-dzhessika-140x200-4572241598/</url>
+      <price>26400</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Dzhessika/140x200/4572241598/08.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Джессика 160×200</name>
+      <description>Кровать двуспальная Джессика 160×200. Фабрика Корона. Габариты 177×214×110 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">177 см</param>
+      <param name="Высота">110 см</param>
+      <param name="Длина">214 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бирюзовый</param>
+    </offer>
+    <offer id="4603839408" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-linda-140x200-4603839408/</url>
+      <price>32800</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Linda/140x200/4603839408/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Линда 160×200</name>
+      <description>Кровать двуспальная Линда 160×200. Фабрика Корона. Габариты 188×214×110 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">188 см</param>
+      <param name="Высота">110 см</param>
+      <param name="Длина">214 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Голубой</param>
+    </offer>
+    <offer id="4572405153" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-marta-vud-140x200-4572405153/</url>
+      <price>22100</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta%20Vud/140x200/4572405153/06.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Марта Вуд 160×200</name>
+      <description>Кровать двуспальная Марта Вуд 160×200. Фабрика Корона. Габариты 177×209×110 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">177 см</param>
+      <param name="Высота">110 см</param>
+      <param name="Длина">209 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="4571738794" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-marta-140x200-4571738794/</url>
+      <price>25600</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Marta/140x200/4571738794/09.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Марта 160×200</name>
+      <description>Кровать двуспальная Марта 160×200. Фабрика Корона. Габариты 177×214×110 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">177 см</param>
+      <param name="Высота">110 см</param>
+      <param name="Длина">214 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Голубой</param>
+    </offer>
+    <offer id="4572169375" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-polutornaya-mia-120x200-4572169375/</url>
+      <price>20800</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mia/120x200/4572169375/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mia/120x200/4572169375/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mia/120x200/4572169375/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mia/120x200/4572169375/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Mia/120x200/4572169375/05.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Миа 160×200</name>
+      <description>Кровать двуспальная Миа 160×200. Фабрика Корона. Габариты 179×212×102 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">179 см</param>
+      <param name="Высота">102 см</param>
+      <param name="Длина">212 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Белый</param>
+    </offer>
+    <offer id="4635919548" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-milena-140x200-4635919548/</url>
+      <price>47900</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena/140x200/4635919548/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena/140x200/4635919548/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena/140x200/4635919548/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Milena/140x200/4635919548/04.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Милена 160×200</name>
+      <description>Кровать двуспальная Милена 160×200. Фабрика Корона. Габариты 181×220×132 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">181 см</param>
+      <param name="Высота">132 см</param>
+      <param name="Длина">220 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Белый</param>
+    </offer>
+    <offer id="4603774110" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-monro-140x200-4603774110/</url>
+      <price>38600</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Monro/140x200/4603774110/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Monro/140x200/4603774110/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Monro/140x200/4603774110/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Monro/140x200/4603774110/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Monro/140x200/4603774110/05.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Монро 160×200</name>
+      <description>Кровать двуспальная Монро 160×200. Фабрика Корона. Габариты 193×219×106 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">193 см</param>
+      <param name="Высота">106 см</param>
+      <param name="Длина">219 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Серый</param>
+    </offer>
+    <offer id="4604144440" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-nikol-140x200-4604144440/</url>
+      <price>36500</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Nikol/140x200/4604144440/09.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Николь 160×200</name>
+      <description>Кровать двуспальная Николь 160×200. Фабрика Корона. Габариты 178×221×133 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">178 см</param>
+      <param name="Высота">133 см</param>
+      <param name="Длина">221 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="4572455984" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-polutornaya-sandra-120x200-4572455984/</url>
+      <price>19500</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sandra/120x200/4572455984/09.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Сандра 160×200</name>
+      <description>Кровать двуспальная Сандра 160×200. Фабрика Корона. Габариты 179×207×102 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">179 см</param>
+      <param name="Высота">102 см</param>
+      <param name="Длина">207 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="4604153258" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-skarlett-140x200-4604153258/</url>
+      <price>37000</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skarlett/140x200/4604153258/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Скарлетт 160×200</name>
+      <description>Кровать двуспальная Скарлетт 160×200. Фабрика Корона. Габариты 176×222×112 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">176 см</param>
+      <param name="Высота">112 см</param>
+      <param name="Длина">222 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Серебристый</param>
+    </offer>
+    <offer id="4604267158" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-silviya-140x200-4604267158/</url>
+      <price>28100</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya/140x200/4604267158/07.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Сильвия 160×200</name>
+      <description>Кровать двуспальная Сильвия 160×200. Фабрика Корона. Габариты 173×217×112 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">173 см</param>
+      <param name="Высота">112 см</param>
+      <param name="Длина">217 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="4603723307" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-silviya-2-140x200-4603723307/</url>
+      <price>28100</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya%202/140x200/4603723307/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya%202/140x200/4603723307/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya%202/140x200/4603723307/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya%202/140x200/4603723307/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Silviya%202/140x200/4603723307/05.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Сильвия 2 160×200</name>
+      <description>Кровать двуспальная Сильвия 2 160×200. Фабрика Корона. Габариты 173×217×112 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">173 см</param>
+      <param name="Высота">112 см</param>
+      <param name="Длина">217 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бирюзовый</param>
+    </offer>
+    <offer id="4603506938" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-sindi-140x200-4603506938/</url>
+      <price>30200</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi/140x200/4603506938/09.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Синди 160×200</name>
+      <description>Кровать двуспальная Синди 160×200. Фабрика Корона. Габариты 182×218×122 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">182 см</param>
+      <param name="Высота">122 см</param>
+      <param name="Длина">218 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Белый</param>
+    </offer>
+    <offer id="4603637060" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-sindi-2-140x200-4603637060/</url>
+      <price>26400</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi%202/140x200/4603637060/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi%202/140x200/4603637060/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi%202/140x200/4603637060/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi%202/140x200/4603637060/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Sindi%202/140x200/4603637060/05.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Синди 2 160×200</name>
+      <description>Кровать двуспальная Синди 2 160×200. Фабрика Корона. Габариты 179×218×121 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">179 см</param>
+      <param name="Высота">121 см</param>
+      <param name="Длина">218 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Голубой</param>
+    </offer>
+    <offer id="4604164896" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-skendi-140x200-4604164896/</url>
+      <price>29800</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Skendi/140x200/4604164896/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Сканди 160×200</name>
+      <description>Кровать двуспальная Сканди 160×200. Фабрика Корона. Габариты 173×214×120 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">173 см</param>
+      <param name="Высота">120 см</param>
+      <param name="Длина">214 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Серебристый</param>
+    </offer>
+    <offer id="4635813697" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-vanessa-3-140x200-4635813697/</url>
+      <price>41700</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%203/140x200/4635813697/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%203/140x200/4635813697/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%203/140x200/4635813697/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%203/140x200/4635813697/04.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Ванесса 3 160×200</name>
+      <description>Кровать двуспальная Ванесса 3 160×200. Фабрика Корона. Габариты 189×218×117 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">189 см</param>
+      <param name="Высота">117 см</param>
+      <param name="Длина">218 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="4635989624" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-vanessa-2-140x200-4635989624/</url>
+      <price>41700</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%202/140x200/4635989624/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%202/140x200/4635989624/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%202/140x200/4635989624/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa%202/140x200/4635989624/04.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Ванесса 2 160×200</name>
+      <description>Кровать двуспальная Ванесса 2 160×200. Фабрика Корона. Габариты 188×218×117 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">188 см</param>
+      <param name="Высота">117 см</param>
+      <param name="Длина">218 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="4636271155" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-vanessa-140x200-4636271155/</url>
+      <price>41700</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Vanessa/140x200/4636271155/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Ванесса 160×200</name>
+      <description>Кровать двуспальная Ванесса 160×200. Фабрика Корона. Габариты 188×218×117 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">188 см</param>
+      <param name="Высота">117 см</param>
+      <param name="Длина">218 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
+    </offer>
+    <offer id="4571869580" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-viola-160x200-4571869580/</url>
+      <price>26400</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/05.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/06.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/07.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/08.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/09.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viola/160x200/4571869580/10.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Виола 160×200</name>
+      <description>Кровать двуспальная Виола 160×200. Фабрика Корона. Габариты 182×219×102 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">182 см</param>
+      <param name="Высота">102 см</param>
+      <param name="Длина">219 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бирюзовый</param>
+    </offer>
+    <offer id="4635942265" available="true">
+      <url>https://мебель-фаворит.рф/krovati/krovat-dvuspalnaya-viven-140x200-4635942265/</url>
+      <price>42200</price>
+      <currencyId>RUB</currencyId>
+      <categoryId>10</categoryId>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viven/140x200/4635942265/01.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viven/140x200/4635942265/02.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viven/140x200/4635942265/03.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viven/140x200/4635942265/04.webp</picture>
+      <picture>https://artemcernysev12-svg.github.io/catalog-favorit1/items/Krovati/Korona/Viven/140x200/4635942265/05.webp</picture>
+      <vendor>Корона</vendor>
+      <name>Кровать двуспальная Вивьен 160×200</name>
+      <description>Кровать двуспальная Вивьен 160×200. Фабрика Корона. Габариты 185×221×131 см. Доставка по Стерлитамаку и району.</description>
+      <param name="Ширина">185 см</param>
+      <param name="Высота">131 см</param>
+      <param name="Длина">221 см</param>
+      <param name="Ширина спального места">160 см</param>
+      <param name="Длина спального места">200 см</param>
+      <param name="Цвет">Бежевый</param>
     </offer>
 </offers>
   </shop>
