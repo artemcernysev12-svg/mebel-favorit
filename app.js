@@ -1,3 +1,5 @@
+window.__GIZ_BEDS__=Object.assign(window.__GIZ_BEDS__||{},{"id:8219587161": {"mu": "id:8219587161", "cards": {"8219587161": {"baseKey": "ufa-bayan-100"}}, "variants": [{"key": "ufa-bayan-100", "size": "100 см", "w": 100, "cw": 100, "l": 190, "pm": false, "price": 20600, "title": "Диван прямой Баян раскладной", "card": "8219587161", "opt": "", "exec": "", "execShort": "", "sum": "ширина 100 см", "ta": {"Ширина спального места": "100", "Длина спального места": "190"}}, {"key": "ufa-bayan-120", "size": "120 см", "w": 120, "cw": 120, "l": 190, "pm": false, "price": 21600, "title": "Диван прямой Баян раскладной", "card": "8219587161", "opt": "", "exec": "", "execShort": "", "sum": "ширина 120 см", "ta": {"Ширина спального места": "120", "Длина спального места": "190"}}, {"key": "ufa-bayan-140", "size": "140 см", "w": 140, "cw": 140, "l": 190, "pm": false, "price": 22600, "title": "Диван прямой Баян раскладной", "card": "8219587161", "opt": "", "exec": "", "execShort": "", "sum": "ширина 140 см", "ta": {"Ширина спального места": "140", "Длина спального места": "190"}}, {"key": "ufa-bayan-160", "size": "160 см", "w": 160, "cw": 160, "l": 190, "pm": false, "price": 23600, "title": "Диван прямой Баян раскладной", "card": "8219587161", "opt": "", "exec": "", "execShort": "", "sum": "ширина 160 см", "ta": {"Ширина спального места": "160", "Длина спального места": "190"}}], "head": "Комплектация", "kind": "sofa", "addons": [], "keepMulti": false, "sizeLabel": "Ширина", "execLabel": "", "optLabel": ""}});window.__SOFA_TABS__=Object.assign(window.__SOFA_TABS__||{},{'уфа-евротик':true});
+const ufaColors=new Map();
 if (!document.querySelector('link[href*="korona-bed.css"]')) {
   const bedStyle = document.createElement('link');
   bedStyle.rel = 'stylesheet';
@@ -543,7 +545,7 @@ box.style.display='flex';box.innerHTML=`
     </div>
     <div class="waOpt-detail" id="seatOptDetail"></div>
     <div class="waOpt-actions" id="seatOptActionsHost"></div>`;updateTumbaSeatOptionSelection(it);}
-function updateTumbaSeatOptionSelection(it){const opt=getSeatOption(it.id);if(!opt)return;const on=isSeatOptionOn(it.id);const tumbaPrice=Number(it.p||0);const seatPrice=Number(opt.seatPrice||0);const totalPrice=tumbaPrice+(on?seatPrice:0);const priceEl=document.getElementById('mPri');if(priceEl)priceEl.textContent=rub(totalPrice);const state=getSeatOptionAvailability(it,opt,on);const stateLabel=state.loaded?state.label:'Остатки не загружены';const stateCls=state.available?'ok':(state.loaded?'none':'');const detail=document.getElementById('seatOptDetail');if(detail){if(on){detail.innerHTML=`
+function updateTumbaSeatOptionSelection(it){const opt=getSeatOption(it.id);if(!opt)return;const on=isSeatOptionOn(it.id);const tumbaPrice=Number(it.p||0);const seatPrice=Number(opt.seatPrice||0);const totalPrice=tumbaPrice+(on?seatPrice:0);const priceEl=document.getElementById('mPri');if(priceEl)priceEl.textContent=rub(totalPrice);const state=getSeatOptionAvailability(it,opt,on);if(window.__CUR_ITEM__?.id===it.id)updateBedStockBadge(state);const stateLabel=state.loaded?state.label:'Остатки не загружены';const stateCls=state.available?'ok':(state.loaded?'none':'');const detail=document.getElementById('seatOptDetail');if(detail){if(on){detail.innerHTML=`
         <div><b>Итог:</b> ${esc(it.t || 'Тумба')}</div>
         <div class="waOpt-list">
           <div>Комплектация: ${esc(opt.optSelectedOn||'тумба + мягкое сиденье')}</div>
@@ -565,7 +567,8 @@ function updateTumbaSeatOptionSelection(it){const opt=getSeatOption(it.id);if(!o
 const label=on?('Выбрано: '+(opt.optSelectedOn||'тумба + мягкое сиденье')):('Выбрано: '+(opt.optSelectedOff||'только тумба'));const btnHtml=`<button type="button" class="wardrobeOpt-open" onclick="event.stopPropagation(); openMiniSeatOptionPopup(event,'${esc(it.id)}'); return false;">⚙️ Выбрать опции</button><div class="wardrobeOptCurrent">${esc(label)}</div>`;const inBoxActions=document.getElementById('seatOptActionsHost');if(inBoxActions){inBoxActions.innerHTML=btnHtml;}
 const tools=document.getElementById('mTumbaSeatOptionTools');if(tools){tools.style.display='none';tools.innerHTML='';}}
 function refreshTumbaSeatOptionUI(tumbaId){const cur=window.__CUR_ITEM__;if(cur&&String(cur.id)===String(tumbaId))updateTumbaSeatOptionSelection(cur);}
-window.renderTumbaSeatOption=renderTumbaSeatOption;function openMiniSeatOptionPopup(ev,tumbaId){if(ev){try{ev.stopPropagation();ev.preventDefault();}catch(_){}}
+window.renderTumbaSeatOption=renderTumbaSeatOption;function openMiniSeatOptionPopup(ev,tumbaId){
+ if(window.bedPreviewOptions.menks(ev,tumbaId))return;if(ev){try{ev.stopPropagation();ev.preventDefault();}catch(_){}}
 closeMiniSeatOptionPopup();const opt=getSeatOption(tumbaId);if(!opt)return;const currentlyOn=isSeatOptionOn(tumbaId);const tumbaItem=(typeof findItemById==='function')?findItemById(tumbaId):null;const tumbaPrice=tumbaItem?Number(tumbaItem.p||0):0;const seatPrice=Number(opt.seatPrice||0);const overlay=document.createElement('div');overlay.id='seatOptionPopup';const stockNo=getSeatOptionAvailability(tumbaItem,opt,false);const stockYes=getSeatOptionAvailability(tumbaItem,opt,true);const stockNoCls=stockNo.available?'ok':(stockNo.loaded?'none':'');const stockYesCls=stockYes.available?'ok':(stockYes.loaded?'none':'');const noChoice=`
     <label class="waOpt-choice${!currentlyOn?' on':''}" data-seat-choice="off">
       <input type="radio" name="seatOpt_${esc(tumbaId)}" value="off" ${!currentlyOn?'checked':''} onchange="setSeatOptionChoice('${esc(tumbaId)}', false)">
@@ -611,7 +614,85 @@ closeMiniSeatOptionPopup();const opt=getSeatOption(tumbaId);if(!opt)return;const
       </div>
     </div>`;document.body.appendChild(overlay);}
 function closeMiniSeatOptionPopup(){if(typeof attrsFlashReplay==='function')attrsFlashReplay();const el=document.getElementById('seatOptionPopup');if(el)el.remove();}
-window.openMiniSeatOptionPopup=openMiniSeatOptionPopup;window.closeMiniSeatOptionPopup=closeMiniSeatOptionPopup;window.setSeatOptionChoice=setSeatOptionChoice;function getBedOptions(it){if(!it||!window.__BED_OPTIONS__)return null;const rec=window.__BED_OPTIONS__[String(it.id||'')];return rec&&rec.choices?rec:null;}
+window.openMiniSeatOptionPopup=openMiniSeatOptionPopup;window.closeMiniSeatOptionPopup=closeMiniSeatOptionPopup;window.setSeatOptionChoice=setSeatOptionChoice;window.mfWeldedKits=["7706988052|7995747354", "7707880368|7995747354", "7707952462|7995747354", "7995508237|7995668527", "7995547782|7995668527", "7739861945|7994984491", "7739849330|7994984491", "7739304119|7994984491", "7995241729|7995260495", "7995889090|7995260495", "7995209665|7995260495", "7739240041|7995322665", "7739544987|7995322665", "7995828181|7995044535", "7995839251|7995044535", "7995339428|7995044535", "7739789546|7995660063", "7739391649|7995660063", "7739920524|7995660063", "7579978535|7579790610", "7579312616|7579790610", "7579661162|7579790610"];
+// Состав выбранного модуля. В корзине сохраняем ключи, но не остатки.
+function mfParts(it){
+ if(!it)return null;
+ if(shouldShowBedOptions(it)){
+   const v=getBedSelectedVariant(it);
+   if(!v?.components?.length)return null;
+   return v.components.map(c=>({key:c.type==='Корпус кровати'&&c.art?'id:'+it.id:'art:'+normArt(c.art||''),need:Math.max(1,Number(c.qty)||1)}));
+ }
+ if(shouldShowSeatOption(it)){
+   const a=[{key:'id:'+it.id,need:1}];
+   if(isSeatOptionOn(it.id)){
+    const o=getSeatOption(it.id),colors=getSeatVariants(o);
+    const art=colors?colors[getSeatVariantIndex(it.id)]?.art:o.seatArt;
+    a.push({key:'seat:'+normArt(art||''),need:1});
+   }
+   return a;
+ }
+ return null;
+}
+function mfStock(key){
+ const cut=key.indexOf(':'),k=key.slice(cut+1);
+ if(!k)return 0;
+ if(key.startsWith('id:'))return Number(findItemById(k)?._stockQty)||0;
+ if(key.startsWith('seat:'))return getSeatStockQty({seatArt:k});
+ return Math.max(0,Number(STOCK.map?.[k])||0);
+}
+function mfQty(parts){
+ const totals=new Map();
+ for(const x of parts)totals.set(x.key,(totals.get(x.key)||0)+x.need);
+ return totals.size?Math.min(...Array.from(totals,([k,n])=>Math.floor(mfStock(k)/n))):0;
+}
+function mfPoolQty(m){
+ const parts=m.id&&mfParts(findItemById(m.id));
+ return parts?mfQty(parts):Math.max(0,Number(m.stockQty)||0);
+}
+function mfPoolInStock(m){
+ return m.id&&mfParts(findItemById(m.id))?mfPoolQty(m)>0:m.inStock;
+}
+function mfKitOwner(it){
+ return !!it&&['Спальные гарнитуры','Гарнитуры и комплекты','Прихожие и обувницы'].includes(it.c);
+}
+function mfActiveKit(it,rows){
+ if(!mfKitOwner(it))return null;
+ const lines=[],parts=[];let total=0,custom=false;
+ for(const row of rows){
+   const m=getKitRowItem(row),qty=Number(row.qty)||1;
+   const unit=m?getModuleCardDisplayPrice(m,row.matched_price||row.price)+getSeatOptionExtraPrice(m.id):Number(row.matched_price||row.price);
+   if(!(unit>0))return null;
+   total+=unit*qty;
+   const list=mfParts(m);
+   if(list){
+     custom=true;
+     const info=shouldShowBedOptions(m)?getBedOptionShortText(m):isSeatOptionOn(m.id)?getSeatOptionMessageInfo(m)?.titleSuffix:getSeatOption(m.id).optBaseName;
+     lines.push([m.t,m.a?.['Цвет от производителя'],info].filter(Boolean).join(' · '));
+   }else if(KIT_COMP_CHOICE[kitCompChoiceKey(it.id,String(row.order))])lines.push([m?.t||row.module_title,m?.col].filter(Boolean).join(' · '));
+   const src=list||kitRowStockSources(row,m)||[{key:'art:',need:1}];
+   for(const x of src)parts.push({key:x.key,need:(x.need||1)*qty});
+ }
+ return custom?{total,parts,text:lines.join('; ')}:null;
+}
+function mfKitCart(it){
+ return mfKitOwner(it)?mfActiveKit(it,getSmartKitCompositionRows(getKitchenCompRowsForItem(it),it.id)):null;
+}
+function mfDefaultBed(it){
+ const owner=mfScopeOwner();
+ if(!owner||owner.c!=='Спальные гарнитуры'||owner.f!=='Велес'||it.f!=='Велес')return null;
+ const key=owner.id+'|'+it.id;
+ if(!window.mfWeldedKits?.includes(key))return null;
+ return {baseKey:'orthoWeld',pm:true,box:false};
+}
+
+function mfScopeOwner(){return window.mfStockOwner||window.__CUR_ITEM__;}
+function mfBedKey(id){
+ const it=mfScopeOwner();
+ return (mfKitOwner(it)?it.id+'|':'')+String(id||'');
+}
+
+function getBedOptions(it){if(!it||!window.__BED_OPTIONS__)return null;const rec=window.__BED_OPTIONS__[String(it.id||'')];return rec&&rec.choices?rec:null;}
 function hasBedOptions(it){const rec=getBedOptions(it);return!!(rec&&Number(rec.basePrice||0)>0);}
 function shouldShowBedOptions(it){const rec=getBedOptions(it);return!!(rec&&rec.showOptions&&rec.choices&&Object.keys(rec.choices).length>1);}
 function getBedInitialPriceText(it){const rec=getBedOptions(it);if(!rec||!Number(rec.basePrice||0))return rub(it&&it.p);return(rec.showOptions&&!isFixedPlankBed(rec,it))?('от '+rub(rec.basePrice)):rub(rec.basePrice);}
@@ -675,7 +756,7 @@ function getBedOptionShortParts(it){const rec=getBedOptions(it);if(!rec)return[]
 const base=(rec.choices&&rec.choices[st.baseKey])||(rec.choices&&rec.choices.base)||null;const baseLabel=String((base&&(base.label||base.rawLabel))||'').toLowerCase().replace(/ё/g,'е');let shortBase='Без осн.';if(baseLabel.includes('настил'))shortBase=baseLabel.includes('лдсп')?'Настил ЛДСП':(baseLabel.includes('дсп')?'Настил ДСП':'Настил');else if(baseLabel.includes('разбор'))shortBase='Орт. разб.';else if(baseLabel.includes('свар'))shortBase='Орт. свар.';else if(baseLabel.includes('ортоп'))shortBase='Ортопед';const parts=[shortBase];if(st.pm||baseLabel.includes('пм')||baseLabel.includes('подъем')||baseLabel.includes('подъём'))parts.push('ПМ');if(st.box||baseLabel.includes('дно')||baseLabel.includes('короб')||baseLabel.includes('ящик'))parts.push('Ящик');return parts;}
 function getBedOptionShortText(it){return getBedOptionShortParts(it).join(', ');}
 function getBedOptionShortBadge(it){if(!shouldShowBedOptions(it))return'';const txt=getBedOptionShortText(it);return`<div class="kitCard-bedsummary${txt ? '' : ' empty'}">${esc(txt || 'Опции не выбраны')}</div>`;}
-function bedStateKey(id){return String(id||'');}
+function bedStateKey(id){return mfBedKey(id);}
 function isComboBedRec(rec){return!!(rec&&rec.mode==='combo');}
 function comboBedVariantKey(st){const metal=(st&&st.baseKey)==='metal';const pm=metal&&!!(st&&st.pm);const led=!!(st&&st.led);return(metal?'metal':'wood')+(pm?'Pm':'')+(led?'Led':'');}
 function comboBedPrice(rec,st){const v=rec&&rec.choices?rec.choices[comboBedVariantKey(st)]:null;return Number((v&&v.price)||0);}
@@ -688,7 +769,7 @@ function getBedAllowedBaseKeys(rec){const keys=[];if(isComboBedRec(rec)){['wood'
 function getBedFullKey(baseKey){if(baseKey==='orthoSplit')return'orthoSplitFull';if(baseKey==='orthoWeld')return'orthoWeldFull';if(baseKey==='ortho')return'orthoFull';return'';}
 function findBedAddonComponents(rec,baseKey){const fullKey=getBedFullKey(baseKey);const full=rec&&rec.choices?rec.choices[fullKey]:null;const comps=Array.isArray(full&&full.components)?full.components:[];const pm=comps.find(c=>/под[ъь]е?м|подъем|подъём/i.test(String((c&&(c.type||c.label||c.name))||'')));const box=comps.find(c=>/(короб|дно)/i.test(String((c&&(c.type||c.label||c.name))||'')));return{pm:pm||null,box:box||null,full};}
 function canBedBaseHaveAddons(rec,baseKey){if(!rec||!rec.allowAddons)return false;if(!String(baseKey||'').startsWith('ortho'))return false;const a=findBedAddonComponents(rec,baseKey);return!!a.pm;}
-function getBedChoiceState(it){const rec=getBedOptions(it);const id=bedStateKey(it&&it.id);const allowed=getBedAllowedBaseKeys(rec);const saved=BED_OPTION_CHOICE[id]||{};if(isComboBedRec(rec)){const baseKey=allowed.includes(saved.baseKey)?saved.baseKey:'wood';const pm=baseKey==='metal'&&!!saved.pm;const led=!!saved.led;return{baseKey,pm,led,box:false};}
+function getBedChoiceState(it){const rec=getBedOptions(it);const id=bedStateKey(it&&it.id);const allowed=getBedAllowedBaseKeys(rec);const saved=BED_OPTION_CHOICE[id]||mfDefaultBed(it)||{};if(isComboBedRec(rec)){const baseKey=allowed.includes(saved.baseKey)?saved.baseKey:'wood';const pm=baseKey==='metal'&&!!saved.pm;const led=!!saved.led;return{baseKey,pm,led,box:false};}
 let baseKey=allowed.includes(saved.baseKey)?saved.baseKey:(allowed[0]||'base');let pm=!!saved.pm;let box=!!saved.box;if(!canBedBaseHaveAddons(rec,baseKey)){pm=false;box=false;}
 if(!pm)box=false;return{baseKey,pm,box};}
 function saveBedChoiceState(id,st){BED_OPTION_CHOICE[bedStateKey(id)]={baseKey:st.baseKey||'base',pm:!!st.pm,box:!!st.box,led:!!st.led};}
@@ -969,7 +1050,7 @@ if(tools)placeGizTools(box,tools,it);const sizes=[];const seen=new Set();rec.var
 else if(li.t==='addon'){const a=(rec.addons||[]).find(x=>x.key===li.key);on=!!(a&&adOn(a));price=curTotal-grpSum+(a?Number(a.price)||0:0);}
 else if(li.t==='self'){on=true;price=curTotal;}
 else if(li.t==='link'){price=gizLinkTarget(rec,st,li).price;}
-return'<button type="button" class="gizPlate'+(on?' on':'')+'" data-gw="lnk" data-gv="'+(r?r+':':'')+i+'"><b>'+esc(li.label)+'</b>'
+return'<button type="button" class="gizPlate'+(on?' on':'')+'" data-gw="lnk" data-gv="'+(r?r+':':'') +i+'">'+amikThumb(it,li)+'<b>'+esc(li.label)+'</b>'
 +(li.hint?'<span>'+esc(li.hint)+'</span>':'')+(price?'<em>'+rubA(price)+'</em>':'')+'</button>';}).join('')+'</div></div>');});grpOrder.filter(g=>grpAddons[g][0].ui==='plate'&&linkGrps.indexOf(g)<0).forEach(g=>{const list=grpAddons[g];const none=!list.some(adOn);const a0=list[0];html.push('<div class="gizRow"><div class="gizLbl">'+esc(a0.row||'Модель')+'</div><div class="gizPlates">'
 +'<button type="button" class="gizPlate'+(none?' on':'')+'" data-gw="addon-off" data-gv="'+esc(g)+'"><b>'+esc(a0.off||'Без')+'</b>'+(a0.offHint?'<span>'+esc(a0.offHint)+'</span>':'')+'</button>'
 +list.map(a=>'<button type="button" class="gizPlate'+(adOn(a)?' on':'')+'" data-gw="addon" data-gv="'+esc(a.key)+'"><b>'+esc(a.on||a.label)+'</b>'+(a.hint?'<span>'+esc(a.hint)+'</span>':'')+'<em>'+rubP(a.price)+'</em></button>').join('')
@@ -989,6 +1070,9 @@ grpOrder.filter(g=>grpAddons[g][0].ui!=='plate').forEach(g=>{const list=grpAddon
 +(a.note?(a.info?'<button type="button" class="gizNote" data-gi="'+esc(a.key)+'" title="'+esc(a.info)+'">'+esc(a.note)+'</button>':'<span>'+esc(a.note)+'</span>'):'')+'</span>'
 +'<em>+'+Number(a.price).toLocaleString('ru-RU')+' \u20bd</em></label>').join('')+'</div></div>');}
 (rec.addons||[]).filter(a=>!a.grp&&a.ui!=='check').forEach(a=>{const on=!!(st.addons&&st.addons[a.key]);html.push('<label class="bedOpt-check"><input type="checkbox" '+(on?'checked':'')+' data-ga="'+esc(a.key)+'"> <span class="bedOpt-check-body"><span class="bedOpt-check-line">'+esc(a.label)+' <b>+'+Number(a.price).toLocaleString('ru-RU')+' \u20bd</b></span></span></label>');});if(tools){tools.innerHTML=html.join('');tools.style.display='flex';
+if(it.c==='Диваны' && it.f==='Гизмаркет')window.bedPreviewOptions.gizSofaPanel(it,rec,tools,st,cur);
+if(it.c==='Диваны' && it.f==='Османи')window.bedPreviewOptions.osPanel(it,rec,tools,st,cur);
+if(it.c==='Диваны' && it.f==='Амик') window.bedPreviewOptions.amikPanel(it,rec,tools,st,cur);
 if(it.c==='Кровати' && ['Гизмаркет','Османи'].includes(it.f)){
   window.bedPreviewOptions.renderVariantOptions(it,rec,tools,st,cur);
 }
@@ -1036,7 +1120,10 @@ const v2=rec.choices[comboBedVariantKey(s2)];return v2?bedOptionAvailabilityHtml
 const canAdd=canBedBaseHaveAddons(rec,st.baseKey);const addons=host.querySelector('#bedMiniOptAddons');if(addons)addons.style.display=canAdd?'flex':'none';const addonComps=findBedAddonComponents(rec,st.baseKey);const pmPriceEl=host.querySelector('#bedMiniAddonPmPrice');const boxPriceEl=host.querySelector('#bedMiniAddonBoxPrice');if(pmPriceEl)pmPriceEl.textContent=addonComps&&addonComps.pm?('+'+rub(Number(addonComps.pm.price||0))):'';if(boxPriceEl)boxPriceEl.textContent=addonComps&&addonComps.box?('+'+rub(Number(addonComps.box.price||0))):'';const pmAvailEl=host.querySelector('#bedMiniAddonPmAvail');const boxAvailEl=host.querySelector('#bedMiniAddonBoxAvail');if(pmAvailEl)pmAvailEl.innerHTML=addonComps&&addonComps.pm?bedOptionAvailabilityHtml(getBedComponentAvailabilityShort(it,addonComps.pm)):'';if(boxAvailEl)boxAvailEl.innerHTML=addonComps&&addonComps.box?bedOptionAvailabilityHtml(getBedComponentAvailabilityShort(it,addonComps.box)):'';const boxWrap=host.querySelector('[data-bed-mini-addon-wrap="box"]');const boxInp=host.querySelector('input[data-bed-mini-addon="box"]');if(boxInp){boxInp.disabled=!st.pm;if(!st.pm)boxInp.checked=false;}
 if(boxWrap){boxWrap.classList.toggle('off',!st.pm);boxWrap.title=st.pm?'':'Сначала выберите подъёмный механизм';}
 const total=host.querySelector('#bedMiniPopupTotal');if(total&&selected)total.innerHTML=`Итог: <b>${rub(selected.price)}</b>`;}
-function openMiniBedOptionPopup(ev,id){if(ev){ev.preventDefault();ev.stopPropagation();}
+function openMiniBedOptionPopup(ev,id){
+ const item=findItemById(id);
+ if(item&&['Велес','Микон','Миф'].includes(item.f)&&getBedOptions(item)){
+ ev?.preventDefault();ev?.stopPropagation();window.bedPreviewOptions.openStandard(item,ev?.target?.closest('button')||ev?.currentTarget||document.body,true);return;}if(ev){ev.preventDefault();ev.stopPropagation();}
 const it=findItemById(id);const rec=getBedOptions(it);const host=document.getElementById('bedMiniPopupHost');if(!it||!rec||!host)return;const baseKeys=getBedAllowedBaseKeys(rec);const baseHtml=baseKeys.map(k=>renderMiniBedOptionChoice(rec,k,id,it)).join('');window.__BED_MINI_ITEM_ID__=String(id||'');const comboMini=isComboBedRec(rec);const miniAddonsHtml=comboMini?`
       <div class="bedOpt-addons" id="bedMiniOptAddons" style="display:none">
         <div class="bedOpt-sub">Дополнительные опции</div>
@@ -1112,7 +1199,7 @@ const copied=copyTextSync(vkMsg);showVkPrepareDialog({text:vkMsg,vkUrl:vkUrl,cop
 const userFacingDomain='https://мебель-фаворит.рф/';function buildShareLink(){let link='';try{const hasSlug=window.CHPU_ITEMSLUG&&window.CHPU_ITEMSLUG[it.id];const path=(hasSlug&&typeof chpuItemPath==='function')?chpuItemPath(it):'';if(path&&path.charAt(0)==='/'&&path!=='/')link='https://мебель-фаворит.рф'+path;}catch(_){}
 if(!link)link=it.id?(userFacingDomain+'?item='+encodeURIComponent(it.id)):'';if(!link)return'';const vp=variantUrlParams(it);if(vp.length)link+=(link.indexOf('?')>=0?'&':'?')+vp.join('&');return link;}
 const mAvi=document.getElementById('mAvi');if(it.id){mAvi.innerHTML='<a href="#" id="mCopyLink">🔗 Скопировать ссылку на товар</a>';const linkEl=document.getElementById('mCopyLink');if(linkEl){linkEl.onclick=function(e){e.preventDefault();const ourLink=buildShareLink();const ok=copyTextSync(ourLink);if(ok){const orig=linkEl.innerHTML;linkEl.innerHTML='✅ Ссылка скопирована';setTimeout(()=>{linkEl.innerHTML=orig;},2000);}else{showToast('Не удалось скопировать. Скопируйте ссылку вручную: '+ourLink,6000);}};}}else{mAvi.innerHTML='';}
-renderMulti(it);if(needsKitchen){const compBox=document.getElementById('mKitComp');const poolBox=document.getElementById('mKitPool');if(compBox)compBox.style.display='none';if(poolBox)poolBox.style.display='none';ensureKitchenData().then(()=>{if(window.__CUR_ITEM__===it){renderKitComposition(it);renderKitPool(it);try{if(typeof updateModalStockBadge==='function')updateModalStockBadge(it);}catch(_){}}}).catch(err=>{console.warn('[kitchen] не удалось загрузить данные модулей',err);});}else{renderKitComposition(it);renderKitPool(it);}
+renderMulti(it);const restoreKit=()=>mfRestoreKit(it,opts.kitpick);if(needsKitchen){const compBox=document.getElementById('mKitComp');const poolBox=document.getElementById('mKitPool');if(compBox)compBox.style.display='none';if(poolBox)poolBox.style.display='none';ensureKitchenData().then(()=>{if(window.__CUR_ITEM__===it){restoreKit();renderKitComposition(it);renderKitPool(it);try{if(typeof updateModalStockBadge==='function')updateModalStockBadge(it);}catch(_){}}}).catch(err=>{console.warn('[kitchen] не удалось загрузить данные модулей',err);});}else{restoreKit();renderKitComposition(it);renderKitPool(it);}
 setPhoto(0);buildThs();document.getElementById('mOv').classList.add('open');document.body.style.overflow='hidden';if(!window.__ROUTING__){favWriteUrl({item:it.id},!window.__TAB_REPLACE__);}
 window.__TAB_REPLACE__=false;if(typeof updateSeoProduct==='function')updateSeoProduct(it);const restoreTop=Number(opts&&opts.restoreScrollTop);const sc=getModalScrollEl();if(sc){if(Number.isFinite(restoreTop)){requestAnimationFrame(()=>{sc.scrollTop=restoreTop;setTimeout(()=>{sc.scrollTop=restoreTop;},30);});}else{requestAnimationFrame(()=>{sc.scrollTop=0;setTimeout(()=>{sc.scrollTop=0;},30);});}}}
 let __CATALOG_BY_ID__=null;function getCatalogIndex(){if(__CATALOG_BY_ID__)return __CATALOG_BY_ID__;const m=new Map();if(Array.isArray(window.CATALOG)){for(const it of CATALOG){m.set(String(it.id),it);}}
@@ -1138,6 +1225,11 @@ function kitVariantLabel(row){const item=getKitRowItem(row);const a=(item&&item.
 function kitRowStockQty(row){const item=getKitRowItem(row);if(!item)return 0;return Math.max(0,Number(item._stockQty)||0);}
 function isKitRowEnough(row){const need=Math.max(1,Number(row&&row.qty)||1);return kitRowStockQty(row)>=need;}
 function chooseKitCompRow(rows,ownerId,groupKey){rows=(rows||[]).filter(Boolean);if(!rows.length)return null;const saved=KIT_COMP_CHOICE[kitCompChoiceKey(ownerId,groupKey)];if(saved){const manual=rows.find(r=>String((r.module_avito_id||r.module_item_id||''))===String(saved));if(manual)return manual;}
+// Use the checked master composition before choosing an in-stock alternative.
+if(window.mfWeldedKits?.some(pair=>pair.startsWith(String(ownerId)+'|'))){
+ const fixed=rows.filter(r=>r.required===true);
+ if(fixed.length===1)return fixed[0];
+}
 const defaultMarked=rows.find(r=>r.defaultPick===true);if(defaultMarked)return defaultMarked;const sortedDesc=rows.slice().sort((a,b)=>{const ma=kitMirrorSortRank(a,rows),mb=kitMirrorSortRank(b,rows);if(ma!==mb)return ma-mb;const ea=kitFillingSortRank(a),eb=kitFillingSortRank(b);if(ea!==eb)return ea-eb;return kitVariantSortDesc(a,b);});const hasMirrorChoice=kitUniqueValues(rows,row=>kitMirrorLabel(row,rows)).length>1;if(hasMirrorChoice)return sortedDesc[0]||rows[0];if(typeof STOCK!=='undefined'&&STOCK&&STOCK.loaded){const inStock=sortedDesc.filter(isKitRowEnough);if(inStock.length)return inStock[0];}
 return rows.find(r=>!!r.required)||sortedDesc[0]||rows[0];}
 function buildKitCompGroups(comp,ownerId){const buckets=new Map();(comp||[]).forEach((row,idx)=>{if(!row)return;const ord=(row.order!==undefined&&row.order!==null&&row.order!=='')?String(row.order):String(idx+1);const key=ord;if(!buckets.has(key))buckets.set(key,{key,order:Number(row.order)||idx+1,rows:[]});buckets.get(key).rows.push(row);});return Array.from(buckets.values()).sort((a,b)=>a.order-b.order).map(g=>{g.active=chooseKitCompRow(g.rows,ownerId,g.key)||g.rows[0];return g;});}
@@ -1179,14 +1271,21 @@ function renderKitVariantTabs(ownerId,groupKey,rows,activeRow){rows=(rows||[]).f
   </div>`;}
 function selectKitCompVariant(ownerId,groupKey,itemId,ev){if(ev){ev.preventDefault();ev.stopPropagation();}
 const key=kitCompChoiceKey(ownerId,groupKey);KIT_COMP_CHOICE[key]=String(itemId||'');const cur=(window.__CUR_ITEM__&&String(window.__CUR_ITEM__.id)===String(ownerId))?window.__CUR_ITEM__:findItemById(ownerId);if(cur){renderKitComposition(cur);const stockEl=document.getElementById('mStock');const stockState=getDisplayAvailability(cur);if(stockEl&&stockState){if(stockState.loaded){stockEl.className=stockState.className==='instock'?'m-stock ok':'m-stock none';stockEl.textContent=stockState.label;stockEl.style.display='inline-flex';}else{stockEl.style.display='none';}}}else{syncKitVariantCard(ownerId,groupKey,itemId);}}
-window.selectKitCompVariant=selectKitCompVariant;function kitRowStockSources(row,modItem){if(modItem)return[{key:'id:'+String(modItem.id),qty:Math.max(0,Number(modItem._stockQty)||0)}];if(row&&Array.isArray(row.component_arts)&&row.component_arts.length){const out=[];for(const artRaw of row.component_arts){const k=normArt(artRaw);if(!k)return null;out.push({key:'art:'+k,qty:Math.max(0,Number(getStockQtyByArt(k))||0)});}
+window.selectKitCompVariant=selectKitCompVariant;function kitRowStockSources(row,modItem){
+ const parts=mfParts(modItem);
+ if(parts)return parts.map(x=>({key:x.key,qty:mfStock(x.key),units:x.need}));if(modItem)return[{key:'id:'+String(modItem.id),qty:Math.max(0,Number(modItem._stockQty)||0)}];if(row&&Array.isArray(row.component_arts)&&row.component_arts.length){const out=[];for(const artRaw of row.component_arts){const k=normArt(artRaw);if(!k)return null;out.push({key:'art:'+k,qty:Math.max(0,Number(getStockQtyByArt(k))||0)});}
 return out;}
 const art=row&&(row.module_art||row.supplier_art||row.art||'');const na=art?normArt(art):'';return na?[{key:'art:'+na,qty:Math.max(0,Number(getStockQtyByArt(na))||0)}]:null;}
-function kitCompStockSummary(rows,getNeed,getModItem){let totalRequired=0,inStockUnits=0,minKits=null,anyRow=false,missing=false;const needByKey=new Map();const parsed=[];for(const row of rows){if(!row)continue;anyRow=true;const need=Math.max(1,Number(getNeed(row))||1);totalRequired+=need;const modItem=getModItem(row);const src=kitRowStockSources(row,modItem);parsed.push({need,src});if(src){for(const s of src){const rec=needByKey.get(s.key);if(rec)rec.need+=need;else needByKey.set(s.key,{need:need,qty:s.qty});}}else missing=true;}
+function kitCompStockSummary(rows,getNeed,getModItem){let totalRequired=0,inStockUnits=0,minKits=null,anyRow=false,missing=false;const needByKey=new Map();const parsed=[];for(const row of rows){if(!row)continue;anyRow=true;const need=Math.max(1,Number(getNeed(row))||1);totalRequired+=need;const modItem=getModItem(row);const src=kitRowStockSources(row,modItem);parsed.push({need,src});if(src){for(const s of src){const rec=needByKey.get(s.key);const units=need*(s.units||1);if(rec)rec.need+=units;else needByKey.set(s.key,{need:units,qty:s.qty});}}else missing=true;}
 for(const rec of needByKey.values()){const kits=Math.floor(rec.qty/rec.need);minKits=minKits===null?kits:Math.min(minKits,kits);}
-if(missing)minKits=0;const free=new Map();needByKey.forEach((rec,k)=>free.set(k,rec.qty));for(const r of parsed){if(!r.src)continue;let m=r.need;for(const s of r.src)m=Math.min(m,free.get(s.key)||0);if(m>0){inStockUnits+=m;for(const s of r.src)free.set(s.key,(free.get(s.key)||0)-m);}}
+if(missing)minKits=0;const free=new Map();needByKey.forEach((rec,k)=>free.set(k,rec.qty));for(const r of parsed){if(!r.src)continue;let m=r.need;for(const s of r.src)m=Math.min(m,Math.floor((free.get(s.key)||0)/(s.units||1)));if(m>0){inStockUnits+=m;for(const s of r.src)free.set(s.key,(free.get(s.key)||0)-m*(s.units||1));}}
 return{totalRequired,inStockUnits,minKits:minKits===null?0:minKits,anyRow};}
-function getCompositeAvailability(it){const comp=getCompositeRows(it);if(!comp.length)return null;if(!STOCK.loaded){return{loaded:false,available:false,qty:null,className:'nodata',label:'Остатки не загружены',badgeLabel:'',fromComposition:true};}
+function getCompositeAvailability(it){
+ const prev=window.mfStockOwner;
+ try{window.mfStockOwner=it;return mfCompositeAvailability(it);}
+ finally{window.mfStockOwner=prev;}
+}
+function mfCompositeAvailability(it){const comp=getCompositeRows(it);if(!comp.length)return null;if(!STOCK.loaded){return{loaded:false,available:false,qty:null,className:'nodata',label:'Остатки не загружены',badgeLabel:'',fromComposition:true};}
 const smartRows=getSmartKitCompositionRows(comp,it&&it.id);const sum=kitCompStockSummary(smartRows,row=>row.qty,row=>findItemById(row.module_avito_id||row.module_item_id));const totalRequired=sum.totalRequired;const inStockUnits=sum.inStockUnits;const minKits=sum.minKits;const anyRow=sum.anyRow;if(!anyRow||!totalRequired)return null;const available=inStockUnits===totalRequired;const qty=available?Math.max(0,minKits||0):0;return{loaded:true,available,qty,className:available?'instock':'preorder',label:available?('✓ В наличии — '+qty+' компл.'):'Под заказ',badgeLabel:available?'В наличии':'',fromComposition:true};}
 function getDisplayAvailability(it){const compState=getCompositeAvailability(it);if(compState)return compState;if(isAlwaysInStockItem(it)){const qty=Math.max(1,Number(it&&it._stockQty)||1);return{loaded:true,available:true,qty,className:'instock',label:'✓ В наличии'+(qty?(' — '+qty+' шт.'):''),badgeLabel:'В наличии',fromComposition:false,forced:true};}
 if(!STOCK.loaded){return{loaded:false,available:false,qty:null,className:'nodata',label:'Остатки не загружены',badgeLabel:'',fromComposition:false};}
@@ -1222,7 +1321,7 @@ function kitchenKindOf(v){const t=String((v&&v.t)||'').toLowerCase().replace(/ё
 function wardrobeEffectiveHasAttic(it){if(wardrobeTitleHasAttic(it))return true;try{if(typeof hasWardrobeAtticOption==='function'&&hasWardrobeAtticOption(it)){const rec=getWardrobeAttic(it);const v=getWardrobeAtticVariantByKey(rec,getWardrobeAtticEffectiveKey(it));return!!(v&&v.parts&&v.parts.length);}}catch(_){}
 return false;}
 function syncWardrobeAtticTabsRow(it){const tabs=document.getElementById('mMultiAtticTabs');if(!tabs||!tabs.innerHTML||!it)return;const effA=wardrobeEffectiveHasAttic(it);tabs.querySelectorAll('[data-attic]').forEach(b=>b.classList.toggle('active',(b.getAttribute('data-attic')==='1')===effA));}
-function renderMulti(it){const box=document.getElementById('mMulti');const secW=document.getElementById('mMultiSizes');const hW=secW?secW.querySelector('.mMulti-h'):null;const wSel=document.getElementById('mMultiWidthSel');const extraSel=document.getElementById('mMultiExtraSel');const moreBtn=document.getElementById('mMultiMoreBtn');const secC=document.getElementById('mMultiColors');const listC=document.getElementById('mMultiColorsList');const colorTabs=document.getElementById('mMultiColorTabs');const hC=document.getElementById('mMultiColorsH');if(!box||!secW||!wSel||!extraSel||!secC||!listC||!hC||!colorTabs)return;const _gzm=(typeof getGizBeds==='function')?getGizBeds(it):null;if(_gzm&&!_gzm.keepMulti){box.style.display='none';secW.style.display='none';secC.style.display='none';return;}
+function renderMulti(it){const ufaEuro=it.f==='Уфа'&&it.mu==='уфа-евротик';if(ufaEuro)ufaColors.set(it.a['Форма'],it.id);const box=document.getElementById('mMulti');const secW=document.getElementById('mMultiSizes');const hW=secW?secW.querySelector('.mMulti-h'):null;const wSel=document.getElementById('mMultiWidthSel');const extraSel=document.getElementById('mMultiExtraSel');const moreBtn=document.getElementById('mMultiMoreBtn');const secC=document.getElementById('mMultiColors');const listC=document.getElementById('mMultiColorsList');const colorTabs=document.getElementById('mMultiColorTabs');const hC=document.getElementById('mMultiColorsH');if(!box||!secW||!wSel||!extraSel||!secC||!listC||!hC||!colorTabs)return;const _gzm=(typeof getGizBeds==='function')?getGizBeds(it):null;if(_gzm&&!_gzm.keepMulti){box.style.display=String(it.id)==='8219587161'?'':'none';secW.style.display='none';secC.style.display='none';return;}
 const variants=findMultiVariants(it);const all=[it,...variants].sort(variantStableCompare);const isKitchen=String((it&&it.sheet)||'')==='Кухни'||String((((it||{}).a||{})['Тип товара']||'').toLowerCase()).includes('кух');function attr(v,key){return v&&v.a&&v.a[key]!=null?String(v.a[key]).trim():'';}
 function normTokenLocal(v){return String(v==null?'':v).toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
 function colorKey(v){if(!v)return'';return isKitchen?(attr(v,'Цвет от производителя')||v.col||attr(v,'Основной цвет')||attr(v,'Цвет')||''):(v.col||attr(v,'Цвет от производителя')||attr(v,'Основной цвет')||attr(v,'Цвет')||'');}
@@ -1263,7 +1362,9 @@ function sortSizeKey(key){const m=String(key||'').match(/(\d+(?:\.\d+)?)/);retur
 const kindBox=document.getElementById('mMultiKind');const kindTabs=document.getElementById('mMultiKindTabs');let pool=all;let hasKindTabs=false;if(kindBox&&kindTabs){kindTabs.innerHTML='';kindBox.style.display='none';}
 if(isTvStandSheet(it)&&kindBox&&kindTabs){const kindBuckets=new Map();all.forEach(v=>{const k=tvKindOf(v);if(!kindBuckets.has(k))kindBuckets.set(k,[]);kindBuckets.get(k).push(v);});const curKind=tvKindOf(it);pool=kindBuckets.get(curKind)||[it];if(kindBuckets.size>1){hasKindTabs=true;const kindsSorted=Array.from(kindBuckets.keys()).sort((a,b)=>{const ia=TV_KIND_ORDER.indexOf(a),ib=TV_KIND_ORDER.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib);});kindTabs.innerHTML=kindsSorted.map(k=>`<button type="button" class="mMulti-tab${k===curKind?' active':''}" data-kind="${esc(k)}">${esc(k)}</button>`).join('');kindTabs.querySelectorAll('[data-kind]').forEach(btn=>{btn.onclick=()=>{const k=btn.getAttribute('data-kind')||'';if(k===curKind)return;const items=kindBuckets.get(k)||[];if(!items.length)return;const myCol=colorKey(it);const sameCol=items.filter(v=>colorKey(v)===myCol);const cands=sameCol.length?sameCol:items;const myW=Number(it.w)||0;let target=cands[0],best=Infinity;cands.forEach(v=>{const d=Math.abs((Number(v.w)||0)-myW);if(d<best){best=d;target=v;}});if(target){window.__TAB_REPLACE__=true;navOpen(target.id);}};});kindBox.style.display='';}}
 const atticBox=document.getElementById('mMultiAttic');const atticTabs=document.getElementById('mMultiAtticTabs');let hasAtticTabs=false;if(atticBox&&atticTabs){atticTabs.innerHTML='';atticBox.style.display='none';}
-const simpleKindSpec=isShelvingMultiSheet(it)?{of:shelvingKindOf,order:SHELVING_KIND_ORDER}:isShelfMultiSheet(it)?{of:shelfKindOf,order:SHELF_KIND_ORDER}:isKitchen?{of:kitchenKindOf,order:KITCHEN_KIND_ORDER}:isKitchenModuleSheet(it)?{of:kitchenModuleKindOf,order:KITCHEN_MODULE_KIND_ORDER}:isMirrorMultiSheet(it)?{of:mirrorKindOf,order:MIRROR_KIND_ORDER}:(window.__SOFA_TABS__&&window.__SOFA_TABS__[String((it&&it.mu)||'').toLowerCase()])?{of:v=>{const f=normTokenLocal(attr(v,'Форма'));return f.startsWith('прям')?'Прямые':f.startsWith('углов')?'Угловые':f.startsWith('п-обр')?'П-образные':'Другие';},order:['Прямые','Угловые','П-образные','Другие']}:null;if(simpleKindSpec&&kindBox&&kindTabs){const kindBuckets=new Map();all.forEach(v=>{const k=simpleKindSpec.of(v);if(!kindBuckets.has(k))kindBuckets.set(k,[]);kindBuckets.get(k).push(v);});const curKind=simpleKindSpec.of(it);pool=kindBuckets.get(curKind)||[it];if(kindBuckets.size>1){hasKindTabs=true;const kindsSorted=Array.from(kindBuckets.keys()).sort((a,b)=>{const ia=simpleKindSpec.order.indexOf(a),ib=simpleKindSpec.order.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib);});kindTabs.innerHTML=kindsSorted.map(k=>`<button type="button" class="mMulti-tab${k===curKind?' active':''}" data-kind="${esc(k)}">${esc(k)}</button>`).join('');kindTabs.querySelectorAll('[data-kind]').forEach(btn=>{btn.onclick=()=>{const k=btn.getAttribute('data-kind')||'';if(k===curKind)return;const items=kindBuckets.get(k)||[];if(!items.length)return;const prodCol=v=>normTokenLocal(attr(v,'Цвет от производителя'));const myProd=prodCol(it),myCol=colorKey(it);let cands=items.filter(v=>myProd&&prodCol(v)===myProd);if(!cands.length)cands=items.filter(v=>colorKey(v)===myCol);if(!cands.length)cands=items;const myW=Number(it.w)||0;let target=cands[0],best=Infinity;cands.forEach(v=>{const d=Math.abs((Number(v.w)||0)-myW);if(d<best){best=d;target=v;}});if(target){window.__TAB_REPLACE__=true;navOpen(target.id);}};});kindBox.style.display='';}}
+const rotang=it.c==='Подвесные кресла'&&it.mu==='гизмаркет-ротанг'&&all.every(v=>['Одноместное','Двухместное'].includes(attr(v,'Количество мест')));
+if(kindBox){const h=kindBox.querySelector('.mMulti-h');if(h){if(rotang){if(!h.hasAttribute('data-old-label'))h.dataset.oldLabel=h.textContent;h.textContent='Количество мест';}else if(h.hasAttribute('data-old-label')){h.textContent=h.dataset.oldLabel;delete h.dataset.oldLabel;}}kindBox.classList.toggle('rotang-seats',rotang);}
+const simpleKindSpec=rotang?{of:v=>attr(v,'Количество мест'),order:['Одноместное','Двухместное']}:isShelvingMultiSheet(it)?{of:shelvingKindOf,order:SHELVING_KIND_ORDER}:isShelfMultiSheet(it)?{of:shelfKindOf,order:SHELF_KIND_ORDER}:isKitchen?{of:kitchenKindOf,order:KITCHEN_KIND_ORDER}:isKitchenModuleSheet(it)?{of:kitchenModuleKindOf,order:KITCHEN_MODULE_KIND_ORDER}:isMirrorMultiSheet(it)?{of:mirrorKindOf,order:MIRROR_KIND_ORDER}:(window.__SOFA_TABS__&&window.__SOFA_TABS__[String((it&&it.mu)||'').toLowerCase()])?{of:v=>{const f=normTokenLocal(attr(v,'Форма'));return f.startsWith('прям')?'Прямые':f.startsWith('углов')?'Угловые':f.startsWith('п-обр')?'П-образные':'Другие';},order:['Прямые','Угловые','П-образные','Другие']}:null;if(simpleKindSpec&&kindBox&&kindTabs){const kindBuckets=new Map();all.forEach(v=>{const k=simpleKindSpec.of(v);if(!kindBuckets.has(k))kindBuckets.set(k,[]);kindBuckets.get(k).push(v);});const curKind=simpleKindSpec.of(it);pool=kindBuckets.get(curKind)||[it];if(kindBuckets.size>1){hasKindTabs=true;const kindsSorted=Array.from(kindBuckets.keys()).sort((a,b)=>{const ia=simpleKindSpec.order.indexOf(a),ib=simpleKindSpec.order.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib);});kindTabs.innerHTML=kindsSorted.map(k=>`<button type="button" class="mMulti-tab${k===curKind?' active':''}" data-kind="${esc(k)}">${esc(k)}</button>`).join('');kindTabs.querySelectorAll('[data-kind]').forEach(btn=>{btn.onclick=()=>{const k=btn.getAttribute('data-kind')||'';if(k===curKind)return;const items=kindBuckets.get(k)||[];if(!items.length)return;if(ufaEuro){const saved=items.find(v=>v.id===ufaColors.get(v.a['Форма']));if(saved){window.__TAB_REPLACE__=true;navOpen(saved.id);return;}}const prodCol=v=>normTokenLocal(attr(v,'Цвет от производителя'));const myProd=prodCol(it),myCol=colorKey(it);let cands=items.filter(v=>myProd&&prodCol(v)===myProd);if(!cands.length)cands=items.filter(v=>colorKey(v)===myCol);if(!cands.length)cands=items;const myW=Number(it.w)||0;let target=cands[0],best=Infinity;cands.forEach(v=>{const d=Math.abs((Number(v.w)||0)-myW);if(d<best){best=d;target=v;}});if(target){window.__TAB_REPLACE__=true;navOpen(target.id);}};});kindBox.style.display='';}}
 if(isWardrobeMultiSheet(it)&&kindBox&&kindTabs){const prodColOfW=v=>normTokenLocal(attr(v,'Цвет от производителя'))||normTokenLocal(colorKey(v));const nearestByWidth=(cands)=>{const myW=Number(it.w)||0;let target=cands[0],best=Infinity;cands.forEach(v=>{const d=Math.abs((Number(v.w)||0)-myW);if(d<best){best=d;target=v;}});return target;};const pickWardrobeTarget=(items,keepAttic)=>{if(!items||!items.length)return null;let cands=items;if(keepAttic){const wantAttic=wardrobeTitleHasAttic(it);const atticMatched=cands.filter(v=>wardrobeTitleHasAttic(v)===wantAttic);if(atticMatched.length)cands=atticMatched;}
 const prodColOf=v=>normTokenLocal(attr(v,'Цвет от производителя'));const myProd=prodColOf(it);const sameProd=myProd?cands.filter(v=>prodColOf(v)===myProd):[];if(sameProd.length){cands=sameProd;}else{const myCol=colorKey(it);const sameCol=cands.filter(v=>colorKey(v)===myCol);if(sameCol.length)cands=sameCol;}
 return nearestByWidth(cands);};const kindBuckets=new Map();all.forEach(v=>{const k=wardrobeKindOf(v);if(!kindBuckets.has(k))kindBuckets.set(k,[]);kindBuckets.get(k).push(v);});const curKind=wardrobeKindOf(it);pool=kindBuckets.get(curKind)||[it];const kindTabKeys=Array.from(kindBuckets.keys()).filter(k=>k!=='Антресоли');if(curKind!=='Антресоли'&&kindTabKeys.length>1){hasKindTabs=true;const kindsSorted=kindTabKeys.sort((a,b)=>{const ia=WARDROBE_KIND_ORDER.indexOf(a),ib=WARDROBE_KIND_ORDER.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib);});kindTabs.innerHTML=kindsSorted.map(k=>`<button type="button" class="mMulti-tab${k===curKind?' active':''}" data-kind="${esc(k)}"${k==='Терминалы'?' title="Узкие шкафы со стеклом"':''}>${esc(k)}</button>`).join('');kindTabs.querySelectorAll('[data-kind]').forEach(btn=>{btn.onclick=()=>{const k=btn.getAttribute('data-kind')||'';if(k===curKind)return;const target=pickWardrobeTarget(kindBuckets.get(k)||[],true);if(target){window.__TAB_REPLACE__=true;navOpen(target.id);}};});kindBox.style.display='';}
@@ -1345,13 +1446,17 @@ function kitchenNeedsCountertop(it){if(!it)return false;const sh=String(it.sheet
 function makeKitchenCountertopRow(it){const top=getDefaultKitchenCountertopItem();if(!top)return null;return{kitchen_key:String(it&&it.id||''),kitchen_title:String(it&&it.t||'Кухня'),module_item_id:String(top.id||''),module_avito_id:String(top.id||''),module_art:'',module_code:'',module_title:top.t||'Столешница',module_factory:top.f||'Эра',qty:1,order:999,required:true,group:'Столешницы',comment:'Столешница добавлена автоматически в комплект кухни',match_type:'id',matched_price:Number(top.p||0)||null,matched_photo:top.img||''};}
 function getKitchenCompRowsForItem(it){const rows=((window.__KITCHEN_COMP__||{})[String(it&&it.id)]||[]).slice();if(kitchenNeedsCountertop(it)){const hasTop=rows.some(r=>normBuilderToken([r.group,r.module_title,r.module_code].filter(Boolean).join(' ')).includes('столеш'));if(!hasTop){const row=makeKitchenCountertopRow(it);if(row)rows.push(row);}}
 return rows;}
-function getKitCompRowStockQty(row,modItem){if(!STOCK||!STOCK.loaded)return 0;if(modItem)return Math.max(0,Number(modItem._stockQty)||0);if(row&&Array.isArray(row.component_arts)&&row.component_arts.length){let minQty=Infinity;for(const art of row.component_arts){const key=normArt(art);if(!key)return 0;minQty=Math.min(minQty,getStockQtyByArt(key));}
+function getKitCompRowStockQty(row,modItem){const parts=mfParts(modItem);if(parts&&STOCK.loaded)return mfQty(parts);if(!STOCK||!STOCK.loaded)return 0;if(modItem)return Math.max(0,Number(modItem._stockQty)||0);if(row&&Array.isArray(row.component_arts)&&row.component_arts.length){let minQty=Infinity;for(const art of row.component_arts){const key=normArt(art);if(!key)return 0;minQty=Math.min(minQty,getStockQtyByArt(key));}
 return Number.isFinite(minQty)?Math.max(0,minQty):0;}
 const art=row&&(row.module_art||row.supplier_art||row.art||'');return art?getStockQtyByArt(art):0;}
 function renderKitComposition(it){const box=document.getElementById('mKitComp'),list=document.getElementById('mKitCompList'),stats=document.getElementById('mKitStats');if(!box||!list)return;const comp=getKitchenCompRowsForItem(it);if(!comp||!comp.length){box.style.display='none';return;}
 const ownerId=String(it.id);const groups=buildKitCompGroups(comp,ownerId);const activeRows=groups.map(g=>g.active).filter(Boolean);let totalModules=0,kitSum=0,kitSumKnown=0,inStockCount=0,hasStock=STOCK.loaded;activeRows.forEach(row=>{const q=Number(row.qty)||1;totalModules+=q;const m=findItemById(row.module_avito_id||row.module_item_id);const price=m?getModuleCardDisplayPrice(m,(row.matched_price||row.price)):Number(row.matched_price||row.price||0);if(price){kitSum+=Number(price)*q;kitSumKnown+=q;}
 if(m&&shouldShowSeatOption(m)){const extra=getSeatOptionExtraPrice(m.id);if(extra>0)kitSum+=extra*q;}});if(hasStock){inStockCount=kitCompStockSummary(activeRows,row=>row.qty,row=>findItemById(row.module_avito_id||row.module_item_id)).inStockUnits;}
-const statsHtml=[`<div class="kitStat">Модулей: <b>${totalModules}</b></div>`,`<div class="kitStat accent">Сумма комплекта: <b>${kitSum.toLocaleString('ru-RU')} ₽</b></div>`,hasStock?`<div class="kitStat ${inStockCount===totalModules?'ok':''}">В наличии: <b>${inStockCount}/${totalModules}</b></div>`:`<div class="kitStat">Остатки не загружены</div>`].join('');if(stats)stats.innerHTML=statsHtml;list.innerHTML=groups.map(group=>{const row=group.active;const modItem=findItemById(row.module_avito_id||row.module_item_id);const title=(modItem&&modItem.t)||row.module_title||row.module_code||'—';const price=modItem?getModuleCardDisplayPrice(modItem,row.matched_price):Number(row.matched_price||0);const photo=(modItem&&modItem.img)||row.matched_photo||'';const qty=Number(row.qty)||1;const clickable=!!(modItem&&modItem.id);const click=clickable?`onclick="if(event.target.closest('.kitVariantSelect,.kitCard-bedopt')) return; navOpen('${esc(modItem.id)}')"`:'';const priceTxt=price?(Number(price).toLocaleString('ru-RU')+' ₽'):'—';const stockBadge=hasStock?(()=>{const stockQty=getKitCompRowStockQty(row,modItem);if(stockQty>=qty)return'<span class="kitCard-stock ok">В наличии</span>';if(stockQty>0)return'<span class="kitCard-stock part">В наличии '+stockQty+' из '+qty+'</span>';return'<span class="kitCard-stock">Под заказ</span>';})():'<span class="kitCard-stock">Нет данных</span>';const bedOptSummary=(modItem&&shouldShowBedOptions(modItem))?getBedOptionShortBadge(modItem):'';const seatOptSummary=(modItem&&shouldShowSeatOption(modItem))?getSeatOptionShortBadge(modItem):'';const meta=[row.module_factory||(modItem&&modItem.f),modItem&&modItem.art?modItem.art:(row.module_art||''),].filter(Boolean).join(' · ');const compDetails=getModuleMessageDetails({id:modItem&&modItem.id,title:title,color:row.module_color||row.color||row.matched_color||'',variantLabel:modItem?getWardrobeVariantLabelForItem(modItem):''},modItem);const variantTabs=renderKitVariantTabs(ownerId,group.key,group.rows,row);const bedOptButton=(!variantTabs&&modItem&&shouldShowBedOptions(modItem))?`<button type="button" class="kitCard-bedopt" onclick="event.stopPropagation(); openMiniBedOptionPopup(event,'${esc(modItem.id)}'); return false;">Опции</button>`:'';const seatOptButton=(!variantTabs&&modItem&&shouldShowSeatOption(modItem))?`<button type="button" class="kitCard-bedopt" onclick="event.stopPropagation(); openMiniSeatOptionPopup(event,'${esc(modItem.id)}'); return false;">Опции</button>`:'';const waLedButton=(modItem&&typeof shouldShowWardrobeLedOption==='function'&&shouldShowWardrobeLedOption(modItem))?`<button type="button" class="kitCard-bedopt" onclick="event.stopPropagation(); openMiniWardrobeLedPopup(event,'${esc(modItem.id)}'); return false;">Опции</button>`:'';const waLedSummary=(waLedButton&&isWardrobeLedOn(modItem))?'<span class="kitCard-seatbadge on">+ Подсветка</span>':'';const seatExtra=(modItem&&shouldShowSeatOption(modItem))?getSeatOptionExtraPrice(modItem.id):0;const priceWithSeat=(Number(price)||0)+seatExtra;const priceTxtFinal=priceWithSeat?(priceWithSeat.toLocaleString('ru-RU')+' ₽'):priceTxt;return`<div class="kitCard${clickable?'':' disabled'}" data-kit-owner="${esc(ownerId)}" data-kit-group="${esc(group.key)}" data-kit-item="${esc(String(row.module_avito_id || row.module_item_id || ''))}" ${click}>
+if(window.__CUR_ITEM__?.id===it.id&&mfKitOwner(it)){
+ const cfg=mfActiveKit(it,activeRows);
+ if(cfg){document.getElementById('mPri').textContent=rub(cfg.total);updateModalStockBadge(it);favSyncVariantUrl(it.id);}
+ }
+ const statsHtml=[`<div class="kitStat">Модулей: <b>${totalModules}</b></div>`,`<div class="kitStat accent">Сумма комплекта: <b>${kitSum.toLocaleString('ru-RU')} ₽</b></div>`,hasStock?`<div class="kitStat ${inStockCount===totalModules?'ok':''}">В наличии: <b>${inStockCount}/${totalModules}</b></div>`:`<div class="kitStat">Остатки не загружены</div>`].join('');if(stats)stats.innerHTML=statsHtml;list.innerHTML=groups.map(group=>{const row=group.active;const modItem=findItemById(row.module_avito_id||row.module_item_id);const title=(modItem&&modItem.t)||row.module_title||row.module_code||'—';const price=modItem?getModuleCardDisplayPrice(modItem,row.matched_price):Number(row.matched_price||0);const photo=(modItem&&modItem.img)||row.matched_photo||'';const qty=Number(row.qty)||1;const clickable=!!(modItem&&modItem.id);const click=clickable?`onclick="if(event.target.closest('.kitVariantSelect,.kitCard-bedopt')) return; navOpen('${esc(modItem.id)}')"`:'';const priceTxt=price?(Number(price).toLocaleString('ru-RU')+' ₽'):'—';const stockBadge=hasStock?(()=>{const stockQty=getKitCompRowStockQty(row,modItem);if(stockQty>=qty)return'<span class="kitCard-stock ok">В наличии</span>';if(stockQty>0)return'<span class="kitCard-stock part">В наличии '+stockQty+' из '+qty+'</span>';return'<span class="kitCard-stock">Под заказ</span>';})():'<span class="kitCard-stock">Нет данных</span>';const bedOptSummary=(modItem&&shouldShowBedOptions(modItem))?getBedOptionShortBadge(modItem):'';const seatOptSummary=(modItem&&shouldShowSeatOption(modItem))?getSeatOptionShortBadge(modItem):'';const meta=[row.module_factory||(modItem&&modItem.f),modItem&&modItem.art?modItem.art:(row.module_art||''),].filter(Boolean).join(' · ');const compDetails=getModuleMessageDetails({id:modItem&&modItem.id,title:title,color:row.module_color||row.color||row.matched_color||'',variantLabel:modItem?getWardrobeVariantLabelForItem(modItem):''},modItem);const variantTabs=renderKitVariantTabs(ownerId,group.key,group.rows,row);const bedOptButton=(!variantTabs&&modItem&&shouldShowBedOptions(modItem))?`<button type="button" class="kitCard-bedopt" onclick="event.stopPropagation(); openMiniBedOptionPopup(event,'${esc(modItem.id)}'); return false;">Опции</button>`:'';const seatOptButton=(!variantTabs&&modItem&&shouldShowSeatOption(modItem))?`<button type="button" class="kitCard-bedopt" onclick="event.stopPropagation(); openMiniSeatOptionPopup(event,'${esc(modItem.id)}'); return false;">Опции</button>`:'';const waLedButton=(modItem&&typeof shouldShowWardrobeLedOption==='function'&&shouldShowWardrobeLedOption(modItem))?`<button type="button" class="kitCard-bedopt" onclick="event.stopPropagation(); openMiniWardrobeLedPopup(event,'${esc(modItem.id)}'); return false;">Опции</button>`:'';const waLedSummary=(waLedButton&&isWardrobeLedOn(modItem))?'<span class="kitCard-seatbadge on">+ Подсветка</span>':'';const seatExtra=(modItem&&shouldShowSeatOption(modItem))?getSeatOptionExtraPrice(modItem.id):0;const priceWithSeat=(Number(price)||0)+seatExtra;const priceTxtFinal=priceWithSeat?(priceWithSeat.toLocaleString('ru-RU')+' ₽'):priceTxt;return`<div class="kitCard${clickable?'':' disabled'}" data-kit-owner="${esc(ownerId)}" data-kit-group="${esc(group.key)}" data-kit-item="${esc(String(row.module_avito_id || row.module_item_id || ''))}" ${click}>
       <div class="kitCard-ph">
         ${photo?`<img ${imgAttrs(photo,400)}alt="">`:'<div class="noph">📦</div>'}
         ${row.group?`<span class="kitCard-grp">${esc(row.group)}</span>`:''}
@@ -1444,7 +1549,7 @@ function getComparableModuleVariantItems(linkedItem){if(!linkedItem)return[];con
 function shouldShowModuleVariantField(linkedItem,field){if(!linkedItem||!field)return false;const current=cleanModuleMsgValue((linkedItem.a||{})[field]);if(!current)return false;const items=getComparableModuleVariantItems(linkedItem);if(items.length<2)return false;const values=new Set();items.forEach(x=>{const val=cleanModuleMsgValue((x.a||{})[field]);if(val)values.add(normModuleMsgToken(val));});return values.size>1;}
 function addDedupModuleDetail(parts,seen,label,value){const val=cleanModuleMsgValue(value);if(!val)return;const valKey=normModuleMsgToken(val);if(val.split('·').some(part=>seen.has(normModuleMsgToken(part))))return;const key=normModuleMsgToken((label?label+' ':'')+val);if(seen.has(key)||seen.has(valKey))return;seen.add(key);seen.add(valKey);parts.push(label?(label+': '+val):val);}
 function getModuleMessageDetails(m,linkedItem){const a=(linkedItem&&linkedItem.a)||{};const parts=[];const seen=new Set();const add=(label,value)=>addDedupModuleDetail(parts,seen,label,value);const addPlain=(value)=>addDedupModuleDetail(parts,seen,'',value);const color=a['Цвет от производителя']||a['Цвет производителя']||a['Основной цвет']||a['Цвет']||(linkedItem&&linkedItem.col)||(m&&m.color)||'';add('цвет',color);if(linkedItem){['Зеркало','Наполнение','Исполнение','Количество ящиков','Что есть у товара'].forEach(field=>{if(shouldShowModuleVariantField(linkedItem,field))addPlain(a[field]);});}else{const variantLabel=String((m&&m.variantLabel)||'').trim();if(variantLabel){variantLabel.split('·').map(x=>x.trim()).filter(Boolean).forEach(addPlain);}}
-if(linkedItem&&typeof shouldShowSeatOption==='function'&&shouldShowSeatOption(linkedItem)&&isSeatOptionOn(linkedItem.id)){const sopt=getSeatOption(linkedItem.id);if(sopt&&getSeatVariants(sopt)){const vcol=getSeatVariantColor(sopt,linkedItem.id);if(vcol)addPlain((sopt.optBadge||'Куб')+': '+vcol);}}
+if(linkedItem&&typeof shouldShowSeatOption==='function'&&shouldShowSeatOption(linkedItem)&&isSeatOptionOn(linkedItem.id)){const sopt=getSeatOption(linkedItem.id);if(sopt&&getSeatVariants(sopt)){const vcol=getSeatVariantColor(sopt,linkedItem.id);if(vcol)addPlain((sopt.optBadge||'Куб')+': '+vcol);}else if(sopt){addPlain(sopt.optBadge||sopt.seatTitle);}}
 if(linkedItem&&typeof hasWardrobeAtticOption==='function'&&hasWardrobeAtticOption(linkedItem)){const effKey=getWardrobeAtticEffectiveKey(linkedItem);if(effKey!=='base'){const v=getWardrobeAtticVariantByKey(getWardrobeAttic(linkedItem),effKey);if(v&&v.parts&&v.parts.length)addPlain(v.parts.length>1?'с антресолями':'с антресолью');if(v&&v.led)addPlain('с подсветкой');}}
 return parts.join('; ');}
 function renderModuleCardDetailsHtml(details){const raw=String(details||'').trim();if(!raw)return'';const parts=raw.split(';').map(x=>x.trim()).filter(Boolean);if(!parts.length)return'';const colorIdx=parts.findIndex(x=>/^цвет\s*:/i.test(x));const color=colorIdx>=0?parts[colorIdx]:'';const others=parts.filter((_,i)=>i!==colorIdx);const rows=[];if(color){const v=color.replace(/^цвет\s*:\s*/i,'').trim();rows.push(`<div class="kitCard-detail-line color"><b>цвет:</b> ${esc(v)}</div>`);}
@@ -1504,9 +1609,9 @@ const s=calcSummary();const lines=[];lines.push('Подбор из модуле�
 function rebuildBuilderFilterSelects(){const pool=BUILDER.pool.filter(m=>BUILDER.typeFilter==='__all__'||m.type===BUILDER.typeFilter);const uniqSorted=arr=>[...new Set(arr.filter(v=>v!==null&&v!==undefined&&String(v).trim()!==''))].sort((a,b)=>Number(a)-Number(b));const ws=uniqSorted(pool.map(m=>m.width));const hs=uniqSorted(pool.map(m=>m.height));const ds=uniqSorted(pool.map(m=>m.depth));const colors=[...new Set(pool.map(m=>String(m.color||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));if(BUILDER.w&&!ws.some(v=>String(v)===String(BUILDER.w)))BUILDER.w='';if(BUILDER.h&&!hs.some(v=>String(v)===String(BUILDER.h)))BUILDER.h='';if(BUILDER.d&&!ds.some(v=>String(v)===String(BUILDER.d)))BUILDER.d='';if(BUILDER.color&&!colors.some(v=>String(v)===String(BUILDER.color)))BUILDER.color='';function labelFor(axis,val){return String(val);}
 function fillSel(sel,axis,values,current){if(!sel)return;const lbl={width:'Ширина',height:'Высота',depth:'Глубина'}[axis];const opts=['<option value="">'+lbl+'</option>'].concat(values.map(v=>'<option value="'+esc(String(v))+'" '+(String(current)===String(v)?'selected':'')+'>'+esc(labelFor(axis,v))+'</option>'));sel.innerHTML=opts.join('');}
 fillSel(document.getElementById('mBuilderWidth'),'width',ws,BUILDER.w);fillSel(document.getElementById('mBuilderHeight'),'height',hs,BUILDER.h);fillSel(document.getElementById('mBuilderDepth'),'depth',ds,BUILDER.d);const cSel=document.getElementById('mBuilderColor');if(cSel){if(colors.length>1){cSel.style.display='';cSel.innerHTML='<option value="">Цвет</option>'+colors.map(c=>'<option value="'+esc(c)+'" '+(String(BUILDER.color)===String(c)?'selected':'')+'>'+esc(c)+'</option>').join('');}else{BUILDER.color='';cSel.value='';cSel.style.display='none';cSel.innerHTML='<option value="">Цвет</option>';}}}
-function renderBuilderGrid(){const list=document.getElementById('mKitPoolList');const stats=document.getElementById('mBuilderStats');if(!list)return;let arr=BUILDER.pool.slice();if(BUILDER.typeFilter!=='__all__')arr=arr.filter(m=>m.type===BUILDER.typeFilter);if(BUILDER.w)arr=arr.filter(m=>String(m.width)===String(BUILDER.w));if(BUILDER.h)arr=arr.filter(m=>String(m.height)===String(BUILDER.h));if(BUILDER.d)arr=arr.filter(m=>String(m.depth)===String(BUILDER.d));if(BUILDER.color)arr=arr.filter(m=>String(m.color||'').trim()===String(BUILDER.color));if(BUILDER.inStock)arr=arr.filter(m=>m.inStock);if(stats){const hasStock=STOCK.loaded;const inSt=arr.filter(m=>m.inStock).length;stats.innerHTML=[`<div class="kitStat">Показано: <b>${arr.length}</b></div>`,hasStock?`<div class="kitStat ${inSt>0?'ok':''}">В наличии: <b>${inSt}</b></div>`:`<div class="kitStat">Остатки не загружены</div>`].join('');}
+function renderBuilderGrid(){const list=document.getElementById('mKitPoolList');const stats=document.getElementById('mBuilderStats');if(!list)return;let arr=BUILDER.pool.slice();if(BUILDER.typeFilter!=='__all__')arr=arr.filter(m=>m.type===BUILDER.typeFilter);if(BUILDER.w)arr=arr.filter(m=>String(m.width)===String(BUILDER.w));if(BUILDER.h)arr=arr.filter(m=>String(m.height)===String(BUILDER.h));if(BUILDER.d)arr=arr.filter(m=>String(m.depth)===String(BUILDER.d));if(BUILDER.color)arr=arr.filter(m=>String(m.color||'').trim()===String(BUILDER.color));if(BUILDER.inStock)arr=arr.filter(mfPoolInStock);if(stats){const hasStock=STOCK.loaded;const inSt=arr.filter(mfPoolInStock).length;stats.innerHTML=[`<div class="kitStat">Показано: <b>${arr.length}</b></div>`,hasStock?`<div class="kitStat ${inSt>0?'ok':''}">В наличии: <b>${inSt}</b></div>`:`<div class="kitStat">Остатки не загружены</div>`].join('');}
 if(!arr.length){list.innerHTML='<div style="padding:16px;color:var(--muted);font-size:12px">По текущим фильтрам модулей не найдено.</div>';renderCalcPanel();return;}
-list.innerHTML=arr.slice(0,120).map((m,idx)=>{const linkedItem=m.linked?findItemById(m.id):null;const _gpBase=linkedItem?getModuleCardDisplayPrice(linkedItem,m.price):Number(m.price||0);const _gpSeatX=(linkedItem&&typeof getSeatOptionExtraPrice==='function')?getSeatOptionExtraPrice(linkedItem.id):0;const priceTxt=(_gpBase+_gpSeatX)?((_gpBase+_gpSeatX).toLocaleString('ru-RU')+' ₽'):(m.price?(Number(m.price).toLocaleString('ru-RU')+' ₽'):'—');const dims=formatModuleDims(m);const variantLabel=String(m.variantLabel||'').trim();const cardDetails=getModuleMessageDetails(m,linkedItem);const mk=moduleKey(m);const curQty=cartGet(m);const stockQty=Math.max(0,Number(m.stockQty||0)||0);const stockBadge=STOCK.loaded?(m.inStock?'<span class="kitCard-stock ok">В наличии'+(stockQty?' · '+stockQty+' шт.':'')+'</span>':'<span class="kitCard-stock">Под заказ</span>'):'<span class="kitCard-stock">Нет данных</span>';const hi=(BUILDER.highlight&&BUILDER.highlight(m))?' highlight':'';const activeCls=curQty>0?' qty-active':'';const chosenBadge=curQty>0?'<span class="kitCard-chosen">Выбрано</span>':'';const clickAttr=m.linked?`data-open="${esc(m.id)}"`:'';const bedOptBtn=(linkedItem&&shouldShowBedOptions(linkedItem))?`<button type="button" class="kitCard-bedopt" data-bedopt="${esc(linkedItem.id)}">Опции</button>`:'';const bedOptSummary=(linkedItem&&shouldShowBedOptions(linkedItem))?getBedOptionShortBadge(linkedItem):'';const seatOptBtn=(linkedItem&&shouldShowSeatOption(linkedItem))?`<button type="button" class="kitCard-bedopt" data-seatopt="${esc(linkedItem.id)}">Опции</button>`:'';const seatOptSummary=(linkedItem&&shouldShowSeatOption(linkedItem))?getSeatOptionShortBadge(linkedItem):'';const waLedBtn=(linkedItem&&typeof shouldShowWardrobeLedOption==='function'&&shouldShowWardrobeLedOption(linkedItem))?`<button type="button" class="kitCard-bedopt" data-waledopt="${esc(linkedItem.id)}">Опции</button>`:'';const waLedSummary=(waLedBtn&&isWardrobeLedOn(linkedItem))?'<span class="kitCard-seatbadge on">+ Подсветка</span>':'';return`<div class="kitCard${m.linked?'':' disabled'}${activeCls}" data-mk="${esc(mk)}" data-idx="${idx}" ${clickAttr}${hi?' style="box-shadow:0 0 0 2px rgba(45,125,255,.5) inset;border-color:var(--accent)"':''}>
+list.innerHTML=arr.slice(0,120).map((m,idx)=>{const linkedItem=m.linked?findItemById(m.id):null;const _gpBase=linkedItem?getModuleCardDisplayPrice(linkedItem,m.price):Number(m.price||0);const _gpSeatX=(linkedItem&&typeof getSeatOptionExtraPrice==='function')?getSeatOptionExtraPrice(linkedItem.id):0;const priceTxt=(_gpBase+_gpSeatX)?((_gpBase+_gpSeatX).toLocaleString('ru-RU')+' ₽'):(m.price?(Number(m.price).toLocaleString('ru-RU')+' ₽'):'—');const dims=formatModuleDims(m);const variantLabel=String(m.variantLabel||'').trim();const cardDetails=getModuleMessageDetails(m,linkedItem);const mk=moduleKey(m);const curQty=cartGet(m);const stockQty=mfPoolQty(m);const stockBadge=STOCK.loaded?(mfPoolInStock(m)?'<span class="kitCard-stock ok">В наличии'+(stockQty?' · '+stockQty+' шт.':'')+'</span>':'<span class="kitCard-stock">Под заказ</span>'):'<span class="kitCard-stock">Нет данных</span>';const hi=(BUILDER.highlight&&BUILDER.highlight(m))?' highlight':'';const activeCls=curQty>0?' qty-active':'';const chosenBadge=curQty>0?'<span class="kitCard-chosen">Выбрано</span>':'';const clickAttr=m.linked?`data-open="${esc(m.id)}"`:'';const bedOptBtn=(linkedItem&&shouldShowBedOptions(linkedItem))?`<button type="button" class="kitCard-bedopt" data-bedopt="${esc(linkedItem.id)}">Опции</button>`:'';const bedOptSummary=(linkedItem&&shouldShowBedOptions(linkedItem))?getBedOptionShortBadge(linkedItem):'';const seatOptBtn=(linkedItem&&shouldShowSeatOption(linkedItem))?`<button type="button" class="kitCard-bedopt" data-seatopt="${esc(linkedItem.id)}">Опции</button>`:'';const seatOptSummary=(linkedItem&&shouldShowSeatOption(linkedItem))?getSeatOptionShortBadge(linkedItem):'';const waLedBtn=(linkedItem&&typeof shouldShowWardrobeLedOption==='function'&&shouldShowWardrobeLedOption(linkedItem))?`<button type="button" class="kitCard-bedopt" data-waledopt="${esc(linkedItem.id)}">Опции</button>`:'';const waLedSummary=(waLedBtn&&isWardrobeLedOn(linkedItem))?'<span class="kitCard-seatbadge on">+ Подсветка</span>':'';return`<div class="kitCard${m.linked?'':' disabled'}${activeCls}" data-mk="${esc(mk)}" data-idx="${idx}" ${clickAttr}${hi?' style="box-shadow:0 0 0 2px rgba(45,125,255,.5) inset;border-color:var(--accent)"':''}>
       <div class="kitCard-ph">
         ${m.photo?`<img ${imgAttrs(m.photo,400)}alt="${esc(m.type||'')}">`:'<div class="noph">📦</div>'}
         ${m.type?`<span class="kitCard-grp">${esc(m.type)}</span>`:''}
@@ -1549,7 +1654,7 @@ try{if(!window.__ROUTING__){var pp=new URLSearchParams(window.location.search);v
 if(_isItemUrl||pp.has('item')){favWriteUrl(null,false);}}}catch(_){}
 KIT_COMP_CHOICE={};GIZ_CHOICE={};window.__GIZ_PRESELECT__=null;window.__GIZ_URL_PRE__=null;window.__GIZ_FILTER_PRE__=null;window.__BED_PRESELECT__=null;__attrFlashPending=null;WARDROBE_ATTIC_CHOICE={};WARDROBE_LED_CHOICE={};BED_OPTION_CHOICE={};SEAT_OPTION_CHOICE={};SEAT_OPTION_VARIANT={};resetBuilderSession();const b=document.getElementById('mBack');if(b)b.style.display='none';hideCalcPanel();if(typeof updateSeoForState==='function')updateSeoForState();window.__CUR_ITEM__=null;}
 function mOutClick(e){if(e.target===document.getElementById('mOv'))closeM()}
-function updateModalStockBadge(it,stockEl){stockEl=stockEl||document.getElementById('mStock');if(!stockEl||!it)return;const stockState=getDisplayAvailability(it);if(stockState.loaded){stockEl.className=stockState.className==='instock'?'m-stock ok':'m-stock none';stockEl.textContent=stockState.label;stockEl.style.display='inline-flex';}else{stockEl.style.display='none';}}
+function updateModalStockBadge(it,stockEl){stockEl=stockEl||document.getElementById('mStock');if(!stockEl||!it)return;const stockState=shouldShowSeatOption(it)?getSeatOptionAvailability(it,getSeatOption(it.id),isSeatOptionOn(it.id)):getDisplayAvailability(it);if(stockState.loaded){stockEl.className=stockState.className==='instock'?'m-stock ok':'m-stock none';stockEl.textContent=stockState.label;stockEl.style.display='inline-flex';}else{stockEl.style.display='none';}}
 let NAV_STACK=[];function navOpen(id){const cur=document.getElementById('mOv').classList.contains('open');if(cur){const curId=(window.__CUR_ITEM__&&window.__CUR_ITEM__.id)||null;const sc=getModalScrollEl();const scrollTop=sc?Number(sc.scrollTop||0):0;if(curId&&curId!==id)NAV_STACK.push({id:curId,scrollTop});}
 openM(id);}
 function navBack(){if(!NAV_STACK.length)return;const entry=NAV_STACK.pop();const id=entry&&typeof entry==='object'?entry.id:entry;const restoreScrollTop=entry&&typeof entry==='object'?Number(entry.scrollTop||0):0;openM(id,{skipStackPush:true,restoreScrollTop});}
@@ -1656,12 +1761,58 @@ function chpuItemPathById(id){try{var it=(window.CATALOG||[]).find(function(x){r
 function chpuParsePath(pathname){var segs=String(pathname||'/').split('/').filter(Boolean);if(!segs.length)return{};var last=segs[segs.length-1];var m=last.match(/-(\d{5,})$/);if(m)return{item:m[1],cat:chpuSlugToCat(segs[0])};if(segs.length>=2&&window.CHPU_FILTERS){var fkey=segs[0]+'/'+segs[1];if(window.CHPU_FILTERS[fkey])return{cat:chpuSlugToCat(segs[0]),filter:fkey};}
 return{cat:chpuSlugToCat(segs[0])};}
 function chpuParseLocation(){var out={q:'',series:'',cart:'',item:'',cat:'',filter:'',msize:'',mfab:'',admin:'',legacy:false};var sp;try{sp=new URLSearchParams(location.search);}catch(_){sp=new URLSearchParams();}
-out.q=(sp.get('q')||'').trim();out.series=sp.get('series')||'';out.cart=sp.get('cart')||'';out.msize=sp.get('msize')||'';out.mfab=sp.get('mfab')||'';out.admin=sp.get('admin')||'';out.gv=sp.get('gv')||'';out.ga=sp.get('ga')||'';out.bb=sp.get('bb')||'';out.ba=sp.get('ba')||'';out.wa=sp.get('wa')||'';out.wl=sp.get('wl')||'';out.seat=sp.get('seat')||'';out.seatv=sp.get('seatv')||'';out.kh=sp.get('kh')||'';out.ks=sp.get('ks')||'';out.kc=sp.get('kc')||'';out.kb=sp.get('kb')||'';out.kp=sp.get('kp')||'';out.kn=sp.get('kn')||'';out.ke=sp.get('ke')||'';out.kd=sp.get('kd')||'';var p=chpuParsePath(location.pathname);if(p.item){out.item=p.item;out.cat=p.cat||'';}
+out.q=(sp.get('q')||'').trim();out.series=sp.get('series')||'';out.cart=sp.get('cart')||'';out.msize=sp.get('msize')||'';out.mfab=sp.get('mfab')||'';out.admin=sp.get('admin')||'';out.gv=sp.get('gv')||'';out.ga=sp.get('ga')||'';out.bb=sp.get('bb')||'';out.ba=sp.get('ba')||'';out.wa=sp.get('wa')||'';out.wl=sp.get('wl')||'';out.seat=sp.get('seat')||'';out.kitpick=sp.get('kitpick')||'';out.seatv=sp.get('seatv')||'';out.kh=sp.get('kh')||'';out.ks=sp.get('ks')||'';out.kc=sp.get('kc')||'';out.kb=sp.get('kb')||'';out.kp=sp.get('kp')||'';out.kn=sp.get('kn')||'';out.ke=sp.get('ke')||'';out.kd=sp.get('kd')||'';var p=chpuParsePath(location.pathname);if(p.item){out.item=p.item;out.cat=p.cat||'';}
 else if(p.cat){out.cat=p.cat;out.filter=p.filter||'';}
 var legItem=sp.get('item'),legCat=sp.get('cat');if(legItem){out.item=legItem;out.legacy=true;}
 if(legCat){out.cat=legCat;out.legacy=true;}
 return out;}
-function variantUrlParams(it){const p=[];if(!it)return p;try{if(window.koronaBed&&window.koronaBed.has(it))return window.koronaBed.urlParams(it);}catch(_){}try{if(typeof hasMattressOptions==='function'&&hasMattressOptions(it)){const r=getMattressOptions(it),c=getMattressChoice(it,r);if(c&&c.size)p.push('msize='+encodeURIComponent(c.size));if(c&&c.ftype)p.push('mfab='+encodeURIComponent(c.ftype));return p;}
+// Persist only option identifiers. Resolve prices and availability from current catalog data.
+function mfKitToken(it){
+ if(!mfKitOwner(it))return '';
+ const picks=[];
+ for(const g of buildKitCompGroups(getKitchenCompRowsForItem(it),it.id)){
+   const m=getKitRowItem(g.active);
+   if(!m)continue;
+   const bed=shouldShowBedOptions(m)?getBedChoiceState(m):null;
+   const seat=shouldShowSeatOption(m),ward=getWardrobeAttic(m);
+   if(g.rows.length<2&&!bed&&!seat&&!ward)continue;
+   const flags=bed?Number(bed.pm)+2*Number(bed.box)+4*Number(!!bed.led):0;
+   const fields=[g.key,m.id,bed?.baseKey||'',flags||'',seat?(isSeatOptionOn(m.id)?getSeatVariantIndex(m.id)+1:0):'',ward?getWardrobeAtticChoice(m):'',ward&&WARDROBE_LED_CHOICE[String(m.id)]?1:''];
+   picks.push(fields.join(':').replace(/:+$/,''));
+ }
+ return picks.join(',');
+}
+function mfRestoreKit(it,token){
+ if(!mfKitOwner(it)||typeof token!=='string'||!token||token.length>4096)return;
+ const groups=new Map(buildKitCompGroups(getKitchenCompRowsForItem(it),it.id).map(g=>[String(g.key),g.rows]));
+ for(const pick of token.split(',')){
+   const [key,id,base,bits,seat,ward,led]=pick.split(':');
+   const group=groups.get(key);
+   const m=group?.map(getKitRowItem).find(x=>x&&String(x.id)===id);
+   if(!m)continue;
+   if(group.length>1)KIT_COMP_CHOICE[kitCompChoiceKey(it.id,key)]=id;
+   if(base&&shouldShowBedOptions(m)&&getBedAllowedBaseKeys(getBedOptions(m)).includes(base)){
+     const flags=Number(bits)||0;
+     saveBedChoiceState(id,{baseKey:base,pm:!!(flags&1),box:!!(flags&2),led:!!(flags&4)});
+     saveBedChoiceState(id,getBedChoiceState(m));
+   }
+   if(seat!==undefined&&seat!==''&&shouldShowSeatOption(m)){
+     const i=Number(seat),variants=getSeatVariants(getSeatOption(id));
+     if(Number.isInteger(i)&&i>=0&&i<=(variants?.length||1)){
+       SEAT_OPTION_CHOICE[id]=i>0;SEAT_OPTION_VARIANT[id]=Math.max(0,i-1);
+     }
+   }
+   if(ward){
+     const rec=getWardrobeAttic(m);
+     if(rec&&(ward==='base'||getWardrobeAtticRadioVariants(rec).some(v=>v.key===ward))){
+       WARDROBE_ATTIC_CHOICE[id]=ward;
+       WARDROBE_LED_CHOICE[id]=led==='1'&&wardrobeRecHasLed(rec);
+     }
+   }
+ }
+}
+
+function variantUrlParams(it){const p=[];if(!it)return p;const token=mfKitToken(it);if(token)p.push('kitpick='+encodeURIComponent(token));try{if(window.koronaBed&&window.koronaBed.has(it))return window.koronaBed.urlParams(it);}catch(_){}try{if(typeof hasMattressOptions==='function'&&hasMattressOptions(it)){const r=getMattressOptions(it),c=getMattressChoice(it,r);if(c&&c.size)p.push('msize='+encodeURIComponent(c.size));if(c&&c.ftype)p.push('mfab='+encodeURIComponent(c.ftype));return p;}
 const gz=(typeof getGizBeds==='function')?getGizBeds(it):null;if(gz){const gst=gizStateOf(it,gz);const baseKey=gz.cards[String(it.id)]&&gz.cards[String(it.id)].baseKey;if(gst&&gst.key&&gst.key!==baseKey)p.push('gv='+encodeURIComponent(gst.key));const ad=Object.keys((gst&&gst.addons)||{}).filter(k=>gst.addons[k]);if(ad.length)p.push('ga='+encodeURIComponent(ad.join(',')));return p;}
 if(typeof shouldShowBedOptions==='function'&&shouldShowBedOptions(it)){const bst=getBedChoiceState(it)||{};if(bst.baseKey&&bst.baseKey!=='base')p.push('bb='+encodeURIComponent(bst.baseKey));const flags=['pm','led','box'].filter(f=>bst[f]);if(flags.length)p.push('ba='+flags.join(','));}
 if(typeof hasWardrobeAtticOption==='function'&&hasWardrobeAtticOption(it)){const wk=getWardrobeAtticChoice(it);if(wk&&wk!=='base')p.push('wa='+encodeURIComponent(wk));}
@@ -1672,7 +1823,7 @@ function cartVariantOpts(vp){const o={};try{new URLSearchParams(String(vp||'')).
 return o;}
 function favSyncVariantUrl(id){try{if(window.__ROUTING__)return;const ov=document.getElementById('mOv');const cur=window.__CUR_ITEM__;if(!ov||!ov.classList.contains('open')||!cur)return;if(String(cur.id)!==String(id))return;favWriteUrl({item:cur.id},false);}catch(_){}}
 function favWriteUrl(overlay,push){try{var ctx=favCurrentCtx();var path='/';var qs;try{qs=new URLSearchParams(location.search);}catch(_){qs=new URLSearchParams();}
-['cat','item','q','series','cart','msize','mfab','gv','ga','bb','ba','wa','wl','seat','seatv','kh','ks','kc','kb','kp','kn','ke','kd'].forEach(function(k){qs.delete(k);});var curItem=(overlay&&overlay.item)?(window.CATALOG||[]).find(function(x){return String(x.id)===String(overlay.item);}):null;if(curItem){path=chpuItemPath(curItem);}
+['cat','item','q','series','cart','msize','mfab','gv','ga','bb','ba','wa','wl','seat','seatv','kitpick','kh','ks','kc','kb','kp','kn','ke','kd'].forEach(function(k){qs.delete(k);});var curItem=(overlay&&overlay.item)?(window.CATALOG||[]).find(function(x){return String(x.id)===String(overlay.item);}):null;if(curItem){path=chpuItemPath(curItem);}
 else if(ctx.cat){path=chpuFilterPathForState()||chpuCatPath(ctx.cat);}
 if(ctx.q)qs.set('q',ctx.q);if(ctx.series)qs.set('series',ctx.series);if(overlay){if(overlay.cart&&!curItem)qs.set('cart','1');if(overlay.msize)qs.set('msize',String(overlay.msize));if(overlay.mfab)qs.set('mfab',String(overlay.mfab));}
 if(curItem&&typeof variantUrlParams==='function'){variantUrlParams(curItem).forEach(function(kv){const i=kv.indexOf('=');if(i>0)qs.set(kv.slice(0,i),decodeURIComponent(kv.slice(i+1)));});}
@@ -1681,7 +1832,7 @@ if(push)window.history.pushState(null,'',url);else window.history.replaceState(n
 function favApplyUrl(){if(window.__ROUTING__)return;window.__ROUTING__=true;var __startHref=location.href;function __finish(){window.__ROUTING__=false;if(location.href!==__startHref){setTimeout(favApplyUrl,0);}}
 try{var L=chpuParseLocation();var item=L.item,cart=L.cart,series=L.series;var cat=L.cat,q=L.q;var __snap=(window.history.state&&window.history.state.f)||null;if(__snap&&(__snap.q||'')!==(q||''))__snap=null;if(__snap){favRestoreSnap(__snap);}else if(q){['hQ','mssQ','sQ'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=q;});if(typeof smartQ==='function')smartQ(q);}else if(series&&typeof selectMattressSeries==='function'){if(!(S.attrs&&S.attrs['Серия']&&S.attrs['Серия'][0]===series))selectMattressSeries(series);}else if(cat){if(S.q){if(typeof smartQ==='function')smartQ('');}
 if(L.filter){chpuApplyFilter(L.filter);}else if(S.cat!==cat){var sel=document.getElementById('catSel');if(sel){var opt=Array.from(sel.options).find(function(o){return o.value===cat;});if(opt&&typeof setCat==='function')setCat(cat);}}else if(S.attrs&&Object.keys(S.attrs).length){S.attrs={};if(typeof buildFacets==='function')buildFacets();page=1;if(typeof apply==='function')apply();}}else{if(S.q&&typeof smartQ==='function')smartQ('');if(S.cat&&typeof setCat==='function')setCat('');}
-var mOv=document.getElementById('mOv');var cardOpen=mOv&&mOv.classList.contains('open');var dlg=document.getElementById('favInfoDlg');if(item){var it=(window.CATALOG||[]).find(function(x){return String(x.id)===String(item);});if(it){if(dlg&&typeof favCloseInfo==='function')favCloseInfo();setTimeout(function(){try{openM(it.id,{msize:L.msize,mfab:L.mfab,gv:L.gv,ga:L.ga,bb:L.bb,ba:L.ba,wa:L.wa,wl:L.wl,seat:L.seat,seatv:L.seatv,kh:L.kh,ks:L.ks,kc:L.kc,kb:L.kb,kp:L.kp,kn:L.kn,ke:L.ke,kd:L.kd});}catch(_){}__finish();},40);}else{__finish();}}else if(cart){if(cardOpen&&typeof closeM==='function')closeM();setTimeout(function(){try{if(typeof favCartOpen==='function')favCartOpen();}catch(_){}__finish();},40);}else{if(cardOpen&&typeof closeM==='function')closeM();if(dlg&&typeof favCloseInfo==='function')favCloseInfo();__finish();}}catch(_){__finish();}}
+var mOv=document.getElementById('mOv');var cardOpen=mOv&&mOv.classList.contains('open');var dlg=document.getElementById('favInfoDlg');if(item){var it=(window.CATALOG||[]).find(function(x){return String(x.id)===String(item);});if(it){if(dlg&&typeof favCloseInfo==='function')favCloseInfo();setTimeout(function(){try{openM(it.id,{msize:L.msize,mfab:L.mfab,gv:L.gv,ga:L.ga,bb:L.bb,ba:L.ba,wa:L.wa,wl:L.wl,seat:L.seat,seatv:L.seatv,kitpick:L.kitpick,kh:L.kh,ks:L.ks,kc:L.kc,kb:L.kb,kp:L.kp,kn:L.kn,ke:L.ke,kd:L.kd});}catch(_){}__finish();},40);}else{__finish();}}else if(cart){if(cardOpen&&typeof closeM==='function')closeM();setTimeout(function(){try{if(typeof favCartOpen==='function')favCartOpen();}catch(_){}__finish();},40);}else{if(cardOpen&&typeof closeM==='function')closeM();if(dlg&&typeof favCloseInfo==='function')favCloseInfo();__finish();}}catch(_){__finish();}}
 window.addEventListener('popstate',function(){favApplyUrl();});var FAV_RANGE_KEYS=['pMin','pMax','wMin','wMax','kbBodyMin','kbBodyMax','kbLengthMin','kbLengthMax','hMin','hMax','dMin','dMax','tvLenMin','tvLenMax'];function favSnap(){var r={};FAV_RANGE_KEYS.forEach(function(k){r[k]=S[k]||'';});return{q:S.q||'',cat:S.cat||'',fac:S.fac||'',sort:S.sort||'',r:r,attrs:JSON.parse(JSON.stringify(S.attrs||{}))};}
 function favHasFilters(){return!!(S.fac||FAV_RANGE_KEYS.some(function(k){return S[k]!==''&&S[k]!=null;})||Object.keys(S.attrs||{}).length);}
 function favClearFilters(keepCat){FAV_RANGE_KEYS.forEach(function(k){S[k]='';var el=document.getElementById(k);if(el)el.value='';});S.fac='';var fs=document.getElementById('facSel');if(fs)fs.value='';S.attrs={};S.facetSearch={};if(!keepCat){S.cat='';var cs=document.getElementById('catSel');if(cs)cs.value='';try{updateFactoryOptions('');}catch(_){}}}
@@ -1765,7 +1916,7 @@ if(qParam){['hQ','mssQ','sQ'].forEach(id=>{const el=document.getElementById(id);
 if(typeof favSearchXSync==='function')favSearchXSync();setTimeout(()=>{const a=document.getElementById('catAnchor');if(a)a.scrollIntoView({behavior:'smooth'});},150);}
 if(seriesParam&&typeof selectMattressSeries==='function'){window.__ROUTING__=true;try{selectMattressSeries(seriesParam);}catch(_){}
 window.__ROUTING__=false;}
-if(itemParam){const it=window.CATALOG.find(x=>String(x.id)===String(itemParam));if(it){window.__ROUTING__=true;setTimeout(()=>{try{openM(it.id,{msize:params.get('msize'),mfab:params.get('mfab'),gv:params.get('gv'),ga:params.get('ga'),bb:params.get('bb'),ba:params.get('ba'),wa:params.get('wa'),wl:params.get('wl'),seat:params.get('seat'),seatv:params.get('seatv'),kh:params.get('kh'),ks:params.get('ks'),kc:params.get('kc'),kb:params.get('kb'),kp:params.get('kp'),kn:params.get('kn'),ke:params.get('ke'),kd:params.get('kd')});}catch(_){}window.__ROUTING__=false;},200);}else{console.warn('[router] товар не найден:',itemParam);}}
+if(itemParam){const it=window.CATALOG.find(x=>String(x.id)===String(itemParam));if(it){window.__ROUTING__=true;setTimeout(()=>{try{openM(it.id,{msize:params.get('msize'),mfab:params.get('mfab'),gv:params.get('gv'),ga:params.get('ga'),bb:params.get('bb'),ba:params.get('ba'),wa:params.get('wa'),wl:params.get('wl'),seat:params.get('seat'),seatv:params.get('seatv'),kitpick:params.get('kitpick'),kh:params.get('kh'),ks:params.get('ks'),kc:params.get('kc'),kb:params.get('kb'),kp:params.get('kp'),kn:params.get('kn'),ke:params.get('ke'),kd:params.get('kd')});}catch(_){}window.__ROUTING__=false;},200);}else{console.warn('[router] товар не найден:',itemParam);}}
 if(cartParam&&typeof favCartOpen==='function'){window.__ROUTING__=true;setTimeout(()=>{try{favCartOpen();}catch(_){}window.__ROUTING__=false;},250);}
 if(window.__CHPU_LEGACY__){setTimeout(function(){try{if(window.__ROUTING__)return;if(itemParam){const _ov=document.getElementById('mOv');const _cur=window.__CUR_ITEM__;if(!_ov||!_ov.classList.contains('open')||!_cur||String(_cur.id)!==String(itemParam))return;}
 favWriteUrl(itemParam?{item:itemParam}:null,false);}catch(_){}},350);}}catch(err){console.warn('[router] ошибка применения URL-параметров:',err);}};tryApply();})();let userPickedCat=S.cat||'';const _origSetCat=setCat;setCat=function(cat){var user=!window.__ROUTING__,before=user?(window.__FAV_BEFORE_NAV__||favSnap()):null;window.__FAV_BEFORE_NAV__=null;if(user&&S.q){var has=!cat||CATALOG.some(function(it){return favCatHas(cat,it)&&favItemMatchesQ(it,S.q);});if(!has){S.q='';favSetQInputs('');favClearFilters(true);}}else if(user&&(cat||'')!==(S.cat||'')){favClearFilters(true);}
@@ -2836,16 +2987,16 @@ var upd=function(){btn.textContent=grid.classList.contains('m-hide')?'Фильт
     return html;
   }
 
-  function showChooser(title, heading, opener, content, choose, apply) {
+  function showChooser(title, heading, opener, content, choose, apply, owner=null) {
     const dialog = document.createElement('dialog');
-    dialog.className = 'kf-dialog';
+    dialog.className = 'kf-dialog'+(opener.classList.contains('am-launch')?' am-dialog':'');
     dialog.setAttribute('aria-labelledby', 'kf-title');
-    const photo = document.getElementById('mImg')?.src;
+    const photo = owner?.img || document.getElementById('mImg')?.src;
     dialog.innerHTML = `<div class="kf-head">${photo ? '<img alt="" src="' + kbEscape(photo) + '">' : ''}
       <div><h3 id="kf-title">${heading}</h3>
       <p>${kbEscape(title)}</p></div>
       <button type="button" aria-label="Закрыть без сохранения" class="kf-x">×</button></div>
-      <div class="kf-body"></div><footer><div><span>Итого за кровать</span>
+      <div class="kf-body"></div><footer><div><span>Итого за ${owner?.c==='Тумбы под телевизор'?'тумбу':opener.classList.contains('am-launch')?'диван':'кровать'}</span>
       <output aria-live="polite"></output></div><button type="button" class="kf-apply">Применить</button></footer>`;
     document.body.append(dialog);
     const body = dialog.querySelector('.kf-body');
@@ -2942,7 +3093,7 @@ var upd=function(){btn.textContent=grid.classList.contains('m-hide')?'Фильт
     return `<span aria-hidden="true" class="kf-sketch sk-${kbEscape(key)}"><i></i></span>`;
   }
 
-  function openStandard(it, opener) {
+  function openStandard(it, opener, mini=false) {
     const rec = getBedOptions(it);
     const draft = {...getBedChoiceState(it)};
     const combo = isComboBedRec(rec);
@@ -2987,11 +3138,11 @@ var upd=function(){btn.textContent=grid.classList.contains('m-hide')?'Фильт
       if (key === 'base') bedApplyBaseChoice(rec, draft, value);
       else bedApplyAddon(rec, draft, value, !draft[value]);
     }, () => {
-      saveBedChoiceState(it.id, draft);
+      saveBedChoiceState(it.id, draft);if(mini){refreshBedMiniOptionViews();return;}
       updateBedOptionSelection(it);
       renderModalAttrs(it, {flash:true});
       favSyncVariantUrl(it.id);
-    });
+    },it);
   }
 
   function gizPartImage(it, v, rail=false) {
@@ -3063,7 +3214,389 @@ var upd=function(){btn.textContent=grid.classList.contains('m-hide')?'Фильт
       });
     };
   }
-  window.bedPreviewOptions = {openStandard, renderVariantOptions};
+  const osLoopPreview=new URLSearchParams(location.search).get('motion')==='loop';
+function osPanel(it,rec,tools,st,cur){
+ const corner={'8489128050':'l','8512058779':'k','8545799206':'f'}[it.id];if(corner)return osCorner(it,rec,tools,st,cur,corner);
+ if(["8358418600", "8409522978", "8295984110", "8467787895", "8450944289", "8405323720", "8350795761", "8349933216", "8450680968", "8543551036", "8450367657", "8452849749", "8524883487", "8512211393", "8337154408", "8525739843", "8545674207", "8437929318", "8338485154"].includes(String(it.id)) && rec.variants.length===1 && rec.addons.length===1 && rec.addons[0].grp==='fill')return osDetails(it,rec,tools,st,cur);
+ if(['8450777273','8358091197','8316239751'].includes(String(it.id)))return osDetails(it,rec,tools,st,cur);
+ if(["8366436834", "8377955690", "8340008830", "8451179893", "8391446022", "8450256105", "8413748672", "8545251780", "8543301547", "8437888817", "8412839728"].includes(String(it.id)))return osSections(it,rec,tools,st,cur);
+ const vs=['Еврокнижка','Тик-так'].map(name=>rec.variants.find(v=>v.opt===name));
+ if(rec.variants.length!==2||vs.some(v=>!v)||rec.addons.some(x=>x.grp!=='fill')||rec.addons.length>1)return;
+ const fill=rec.addons[0],op=document.createElement('button');
+ op.className='kf-launch am-launch';op.type='button';op.setAttribute('aria-haspopup','dialog');
+ op.innerHTML='<span>Опции дивана<small>'+cur.opt+(fill?' · '+(st.addons?.[fill.key]?'Независимые пружины':'ППУ'):'')+'</small></span><b aria-hidden="true">›</b>';
+ tools.replaceChildren(op);
+ op.onclick=()=>{
+ const draft=structuredClone(st);draft.addons ||= {};
+ const cost=n=>n?'+ '+kbRub(n):'Без доплаты';
+ const picture=(i,v)=>`<svg viewBox="-8 -14 350 222" role="img" aria-label="${v.opt}, вид сбоку">
+<defs><linearGradient id="seat${i}" x2="0" y2="1"><stop stop-color="#378981"/><stop offset="1" stop-color="#145754"/></linearGradient></defs>
+<path d="M0 184H333" stroke="#adbac8" stroke-width="2"/><path d="M22 170v14m135-14v14" stroke="#25364b" stroke-width="12"/>
+<rect x="10" y="139" width="166" height="36" rx="6" fill="#334862"/>
+<g class="os-back" transform="translate(42 139) rotate(-90)"><rect y="-36" width="136" height="36" rx="9" fill="#506d91"/><path d="M9 -29H126" stroke="#7696b6" stroke-width="2"/></g>
+<g class="os-seat" transform="translate(113 ${i?-35:0})">${i?'<path d="M10 166v18m116-18v18" stroke="#283342" stroke-width="11"/>':'<rect x="4" y="165" width="128" height="19" rx="4" fill="#195956"/>'}
+<rect y="134" width="136" height="36" rx="5" fill="#195956"/><rect y="103" width="136" height="36" rx="9" fill="url(#seat${i})"/><path d="M9 110H127" stroke="#74bab3" stroke-width="2"/></g>
+<g class="os-arrow" stroke="#bd6207" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="${i?'M95 49Q164 -14 233 49M214 44L233 49L230 30':'M95 76H233M218 63L233 76L218 89'}"/></g></svg>`;
+
+ function content(){
+ const mech=vs.map((v,i)=>`<button type="button" class="am-card" data-kbw="mech" data-kbv="${i}" aria-pressed="${v.key===draft.key}">${picture(i,v)}<span class="am-text"><strong>${v.opt}</strong><em>${cost(v.price-vs[0].price)}</em><small>${i?'Поднимается и шагает вперёд':'Выдвигается вперёд'}</small></span></button>`).join('');
+ const soft=fill?[0,1].map(i=>`<button type="button" class="am-card" data-kbw="soft" data-kbv="${i}" aria-pressed="${!!draft.addons[fill.key]===!!i}"><span class="os-pic os-pic${i}"></span><span class="am-text"><strong>${i?'Независимые пружины':'Пенополиуретан'}</strong><em>${cost(i*fill.price)}</em></span></button>`).join(''):'';
+ return {total:gizPriceOf(rec,draft),html:`<div class="os-body"><h4>Механизм раскладывания</h4><div class="am-grid">${mech}</div><p class="os-hint">Затем опустите спинку на свободное место.</p>${soft?'<h4>Наполнение сиденья</h4><div class="am-grid">'+soft+'</div>':''}<p>Схемы и разрезы условные. Конструкция зависит от модели.</p></div>`};
+ }
+ showChooser(gizTitleFor(it,cur),'Опции дивана',op,content,(kind,i)=>{
+ if(kind==='mech')draft.key=vs[+i].key;
+ else if(+i)draft.addons[fill.key]=true;else delete draft.addons[fill.key];
+
+ },()=>{st.addons=draft.addons;gizPick(String(it.id),'key',draft.key);tools.querySelector('.am-launch')?.focus({preventScroll:true})});
+ const d=document.querySelector('.am-dialog[open]');d.classList.add('os-dialog');
+ if(osLoopPreview){
+ d.classList.add('os-loop');
+ const sync=()=>d.classList.toggle('os-paused',document.hidden);
+ sync();document.addEventListener('visibilitychange',sync);
+ d.addEventListener('close',()=>document.removeEventListener('visibilitychange',sync),{once:true});
+ }
+ };
+}
+
+function osSections(it,rec,tools,st,cur){
+ const id=String(it.id),alt=['8451179893','8391446022'].includes(id),duo=['8543301547','8437888817'].includes(id),chair=duo||id==='8412839728';
+ const plain=alt?'8451179893':duo?'8543301547':id,corner=alt?'8391446022':duo?'8437888817':'';
+ const get=k=>window.__GIZ_BEDS__['id:'+k],base=get(plain);
+ const lounge=base.addons.filter(a=>a.grp==='lounge'),fill=base.variants.filter(v=>v.size===cur.size);
+ let section=id===corner?'corner':lounge.find(a=>st.addons?.[a.key])?.key||'',extra=!!st.addons?.ad5dfa7,exec=cur.exec;
+ const current=(s=section,x=exec,plus=extra)=>{
+  const key=s==='corner'?corner:plain,r=get(key),v=r.variants.find(t=>t.size===cur.size&&t.exec===x);
+  const addons={};if(s&&s!=='corner')addons[s]=true;if(plus)addons.ad5dfa7=true;
+  const state={key:v.key,addons};return {id:key,r,state,price:gizPriceOf(r,state)};
+ };
+ const btn=document.createElement('button');btn.type='button';btn.className='kf-launch am-launch';btn.setAttribute('aria-haspopup','dialog');
+ const sub=alt&&section?(section==='corner'?'Лонг · 90 × 200 см':'Стандарт · 90 × 140 см'):[chair?(duo?'Оттоманка':'Секция-кресло'):'Шезлонг',duo?'Секция-кресло':fill.length>1?'Наполнение':''].filter(Boolean).join(' · ');
+ btn.innerHTML='<span>Опции дивана<small>'+sub+'</small></span><b aria-hidden="true">›</b>';
+ const sizes=tools.querySelector('[data-gw=size]')?.closest('.gizRow');tools.replaceChildren(...(sizes?[sizes]:[]),btn);
+ if(alt&&id===plain){
+  const image=findItemById(corner).img;
+  if(section&&mPh[0]===it.img){mPh.unshift(image);buildThs();setPhoto(0)}
+  else if(!section&&mPh[0]===image){mPh.shift();buildThs();setPhoto(0)}
+ }
+ function plan(kind,h=100){
+  const ott=duo&&section==='corner',added=kind==='chair',long=kind==='long';
+  const n=2+Number(added),unit=chair?(ott?61:79):82,depth=chair?(ott?81:98):96;
+  const gap=3,w=n*unit+(n-1)*gap,tip=long||ott;
+  const x=(276-w-(tip?unit+gap:0))/2,y=chair?(ott?32:47):12;
+  function block(left,width,len,highlight,role){
+   const [outline,face,back]=highlight?['#096356','#36a08b','#147664']:['#617d95','#a9bed1','#839db7'];
+   return `<g transform="translate(${left} ${y})" data-piece="${role}">
+    <rect y="4" width="${width}" height="${len}" rx="10" fill="#243449" opacity=".12"/>
+    <rect width="${width}" height="${len}" rx="9" fill="${face}" stroke="${outline}" stroke-width="1.6"/>
+    <rect x="3" y="3" width="${width-6}" height="22" rx="6" fill="${back}"/>
+    <path d="M7 29 H${width-7} M7 ${len-6} H${width-7}" stroke="white" opacity=".42" stroke-width="1.6" stroke-linecap="round"/>
+    </g>`;
+  }
+  let art=chair?Array.from({length:n},(_,i)=>block(x+i*(unit+gap),unit,depth,added&&i===1,added&&i===1?'extra':'base')).join(''):block(x,w,depth,false,'base');
+  if(tip)art+=block(x+w+gap,unit,ott?132:h,long,ott?'ottoman':'lounge');
+  if(added)art+=`<path transform="translate(${x+unit+gap} ${y+depth+17})" d="M2 0H${unit-2} M9 -6L2 0L9 6 M${unit-9} -6l7 6 -7 6" fill="none" stroke="#12786b" stroke-width="3.5" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 276 200" aria-hidden="true">${art}</svg>`;
+ }
+ const photo=k=>'<img alt="" src="'+kbEscape(findItemById(k).img)+'">';
+ function option(type,val,on,art,title,add,note=''){
+ return `<button type="button" class="am-card" data-kbw="${type}" data-kbv="${kbEscape(val)}" aria-pressed="${on}">${art}<span class="am-text"><strong>${title}</strong>${note?'<small>'+note+'</small>':''}<em>${add?'+ '+kbRub(add):'Без доплаты'}</em></span></button>`;
+ }
+ const group=(title,choices)=>'<h4>'+title+'</h4><div class="am-grid os-grid">'+choices.join('')+'</div>';
+ function content(){
+ let html='';
+ if(!chair||duo){
+ const choices=[option('section','',!section,duo?photo(plain):plan('plain'),duo?'Прямой':'Без шезлонга',0)];
+ for(const a of lounge){const std=a.key==='a598a73',long=a.key==='a79445b';
+ choices.push(option('section',a.key,section===a.key,plan('long',std?123:long?176:146),std?'Стандарт':long?'Лонг':'С шезлонгом',a.price,std?'90 × 140 см':long?'90 × 200 см':id==='8545251780'?'С коробом для белья':''))}
+ if(corner)choices.push(option('section','corner',section==='corner',duo?photo(corner):plan('long',176),duo?'С оттоманкой':'Лонг',current('corner',fill[0].exec).price-current('',fill[0].exec).price,alt?'90 × 200 см':''));
+ html+=group(duo?'Форма дивана':'Шезлонг',choices);
+ }
+ if(chair)html+=group('Дополнительное место',[option('extra','0',!extra,plan('plain'),'Без секции',0),option('extra','1',extra,plan('chair'),'Секция-кресло',current(section,exec,true).price-current(section,exec,false).price,'+90 см к ширине')]);
+ if(fill.length>1)html+=group('Наполнение дивана',fill.map((v,i)=>option('fill',v.exec,v.exec===exec,'<span class="os-pic os-pic'+i+'"></span>',i?'Независимые пружины':'Пенополиуретан',current(section,v.exec).price-current(section,fill[0].exec).price)));
+ return {html:'<div class="os-body os-sections">'+html+'<p>Зелёным показана дополнительная секция. Схемы условные.</p></div>',total:current().price};
+ }
+ function header(){
+  if(!alt&&!duo)return;
+  const dlg=document.querySelector('.am-dialog[open]');if(!dlg)return;
+  const pic=dlg.querySelector('.kf-head img'),src=findItemById(section?corner:plain).img;
+  if(pic&&pic.getAttribute('src')!==src)pic.src=src;
+  dlg.querySelector('.kf-head p').textContent=(alt?'Альтаир':'Дуэт')+' · '+cur.size+(section?(alt?(section==='corner'?' · Лонг':' · Стандарт'):' · с оттоманкой'):' · прямой');
+ }
+ btn.onclick=()=>{
+ section=id===corner?'corner':lounge.find(a=>st.addons?.[a.key])?.key||'';extra=!!st.addons?.ad5dfa7;exec=cur.exec;
+ showChooser(alt?'Альтаир · '+cur.size:duo?'Дуэт · '+cur.size:gizTitleFor(it,cur),'Опции дивана',btn,content,(type,value)=>{if(type==='section')section=value;else if(type==='extra')extra=value==='1';else exec=value;header()},()=>{
+ const t=current();if(t.id!==id){GIZ_CHOICE[t.r.mu]=t.state;window.__TAB_REPLACE__=true;navOpen(t.id);return}
+ st.addons=t.state.addons;gizPick(id,'key',t.state.key);
+ });
+ document.querySelector('.am-dialog[open]').classList.add('os-dialog');header();
+ };
+}
+
+function osDetails(it,rec,tools,st,cur){
+ const f=String(it.id)==='8450777273',arm=rec.addons.find(a=>a.grp==='arm'),side=rec.addons.find(a=>a.grp==='side'),fill=rec.addons.find(a=>a.grp==='fill');
+ const op=document.createElement('button');
+ op.className='kf-launch am-launch';op.type='button';op.setAttribute('aria-haspopup','dialog');
+ const sub=[arm||side,fill].filter(Boolean).map(a=>st.addons?.[a.key]?(a===fill&&!arm?'Независимый пружинный блок':a.on):a===fill?'ППУ':a===arm&&!f?'Без накладки':a.off).join(' · ');
+ op.innerHTML='<span>Опции дивана<small>'+kbEscape(sub)+'</small></span><b aria-hidden="true">›</b>';
+ const sizes=tools.querySelector('[data-gw="size"]')?.closest('.gizRow');
+ tools.replaceChildren(...(sizes?[sizes]:[]),op);
+ op.onclick=()=>{
+ const draft=structuredClone(st);draft.addons ||= {};
+ function choices(a){
+ return [0,1].map(i=>{
+ const attrs='type="button" data-kbw="detail" data-kbv="'+a.key+'" data-kbg="'+i+'" aria-pressed="'+(!!draft.addons[a.key]===!!i)+'"';
+ const title=a===fill&&i&&!arm?'Независимый пружинный блок':a===arm&&!f?(i?'С накладкой МДФ':'Без накладки'):(i?a.on:a.off);
+ const label='<strong>'+kbEscape(title)+'</strong><em>'+(i?'+ '+kbRub(a.price):'Без доплаты')+'</em>';
+ if(a===arm){
+ const src=f?(i?'p4.jpg':'17.png'):(i?'1.png':'kvint-soft.png');
+ return '<button class="am-card od-choice-arm" '+attrs+'><span class="od-photo '+(i?(f?'od-f':'od-k'):f?'od-f0':'od-k0')+'"><img alt="" src="http://127.0.0.1:8881/details/'+src+'"></span><span class="am-text">'+label+'</span></button>';
+ }
+ return a===fill?'<button class="am-card" '+attrs+'><span class="os-pic os-pic'+i+'"></span><span class="am-text">'+label+'</span></button>':'<button class="od-choice" '+attrs+'>'+label+'</button>';
+ }).join('');
+ }
+ function content(){
+ let html='<div class="os-body">';
+ if(arm||side)html+='<h4>'+(arm?'Подлокотники':'Дополнительный бортик')+'</h4><div class="'+(arm?'am-grid':'od-list')+'">'+choices(arm||side)+'</div>';
+ if(arm&&!f)html+='<p class="os-hint">Вариант без накладки показан на иллюстрации.</p>';
+ if(f)html+='<p class="os-hint">Хромированные подлокотники показаны на прямой «Финке Сити».</p>';
+ if(fill)html+='<h4>Наполнение сиденья</h4><div class="am-grid">'+choices(fill)+'</div>';
+ return {html:html+'</div>',total:gizPriceOf(rec,draft)};
+ }
+ showChooser(gizTitleFor(it,cur),'Опции дивана',op,content,(kind,key,on)=>{
+ if(on==='1')draft.addons[key]=true;else delete draft.addons[key];
+ },()=>{st.addons=draft.addons;gizPick(String(it.id),'key',draft.key);tools.querySelector('.am-launch')?.focus({preventScroll:true})});
+ document.querySelector('.am-dialog[open]').classList.add('os-dialog');
+ };
+}
+
+function osCornerArt(model,open){
+ const l=model==='l', k=model==='k';
+ const [top,front,end,base,edge,line]=l?['#ff6460','#d13239','#a31d2b','#f2eada','#d1c6b5','#a83337']:k?['#fff2d6','#dbc5a3','#b7a283','#e2cdae','#baa387','#796249']:['#78b1c8','#417b99','#315c78','#386e89','#234c65','#214e65'];
+ const pt=(x,y,z)=>[20+x+.77*y,133-.29*x+.42*y-z];
+ let out='';
+ function poly(points,c,stroke='rgba(28,36,47,.16)',w=1){
+ out+='<polygon points="'+points.map(t=>pt(...t).join(',')).join(' ')+'" fill="'+c+'" stroke="'+stroke+'" stroke-linejoin="round" stroke-width="'+w+'"/>';
+ }
+ function block(x,y,z,w,d,h,a,b,c){
+ const X=x+w,Y=y+d,Z=z+h;
+ poly([[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z]],c);
+ poly([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],b);
+ poly([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],a);
+ }
+ function panel(right,start,width,z,height,c,r=3,stroke=line,sw=.8){
+ let [x,y]=right?pt(187,start,z):pt(start,13,z);
+ out+='<rect transform="matrix('+(right?'.77 .42':'1 -.29')+' 0 1 '+x+' '+y+')" y="0" width="'+width+'" height="'+height+'" rx="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ }
+ poly([[0,0,0],[200,0,0],[200,140,0],[135,140,0],[135,67,0],[0,67,0]],'#c6d1da','none');
+ block(0,0,3,200,65,32,top,base,edge);
+ block(135,65,3,65,75,32,top,base,edge);
+ block(0,0,35,200,12,52,l?'#faf8ed':top,l?base:front,edge);
+ block(188,12,35,12,128,52,l?'#faf8ed':top,l?base:front,edge);
+ for(const side of [false,true]){
+ const n=l?(side?2:3):k?(side?4:6):(side?5:8),span=(side?126:186)/n;
+ for(let i=0;i<n;i++){
+ let x=(side?13:1)+span*i;
+ if(l){panel(side,x+span/2-2,4,91,9,'#a2acb9',1,'#667281');panel(side,x+3,span-6,80,30,front,5);panel(side,x+4,span-8,79,26,'#ed4544',4,'none')}
+ else if(k){if(i)panel(side,x,1.6,87,20,line,1);if(i)panel(side,x-1,4,67,3,line,1)}
+ else for(let j=0;j<2;j++)panel(side,x+.5,span-1,86-21*j,20,j?'#467e99':'#528ea8',3,'#376985');
+ }
+ }
+ block(0,13,35,187,52,10,top,front,end);
+ block(135,65,35,52,75,10,top,front,end);
+ if(k)for(const y of [65,140])for(const z of [11,28]){
+ let x=y===65?0:135;
+ poly([[x,y-8,z],[x,y,z],[x,y,z+2],[x,y-8,z+2]],line);
+ poly([[x,y,z],[x+10,y,z],[x+10,y,z+2],[x,y,z+2]],line);
+ }
+ if(open){
+ const low=open===2,z=low?14:35;
+ const steel='#384858';
+ function rod(a,b,width,color){
+ out+='<path d="M'+pt(...a)+' L'+pt(...b)+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round"/>';
+ }
+ poly([[1,65,0],[134,65,0],[134,141,0],[1,141,0]],'#becbd6','none');
+ poly([[2,65,4],[133,65,4],[133,65,34],[2,65,34]],'#303944');
+ block(5,66,4,126,69,4,'#596674',steel,steel);
+ for(const x of [7,127]){
+ for(const y of [81,127]){
+ const [cx,cy]=pt(x,y,5);
+ out+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#222f3d"/><circle cx="'+cx+'" cy="'+cy+'" r="2" fill="#b9c9d2"/>';
+ }
+ rod([x,68,8],[x,136,8],5,steel);
+ for(const y of [79,111]){
+ const a=[x,y,9],b=[x,y+(low?25:8),z];
+ rod(a,b,5,steel);rod(a,b,2,'#9babb7');
+ for(const t of [a,b])rod(t,t,4,'#202e3d');
+ }
+ rod([x,69,z-1],[x,134,z-1],4,steel);
+ }
+ block(4,133,4,127,7,low?21:28,base,base,edge);
+ rod([6,140,6],[129,140,6],1.6,edge);
+ block(0,low?69:65,z,135,low?66:75,10,top,front,end);
+ rod([2,low?135:140,z+9],[133,low?135:140,z+9],1.6,'#ffffff8c');
+ const [hx,hy]=pt(62,140,low?24:35);
+ out+='<path d="M'+hx+' '+hy+' q4 15 13 -4" fill="none" stroke="#283342" stroke-width="3"/>';
+ if(low){
+ out+='<path d="M145 145v-30m-10 10 10-10 10 10" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M145 145v-30m-10 10 10-10 10 10" stroke="#096866" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+ }
+ }
+ return '<svg class="oc-art" viewBox="0 -16 348 232" aria-hidden="true"><rect x="0" y="-16" width="348" height="232" fill="#eff3f7"/><g'+(l||k?'':' transform="translate(348 0) scale(-1 1)"')+'>'+out+'</g></svg>';
+}
+function osCorner(it,rec,tools,st,cur,model){
+ const add=rec.addons.find(a=>a.grp==='sleep'),vs=rec.variants;
+ const op=document.createElement('button');op.type='button';op.className='kf-launch am-launch';op.setAttribute('aria-haspopup','dialog');
+ const labels=['Без спального места','Со спальным местом'];
+ let on=add?!!st.addons?.[add.key]:cur.opt===labels[1];
+ op.innerHTML='<span>Спальное место<small>'+(on?'Есть':'Нет')+'</small></span><b aria-hidden="true">›</b>';
+ tools.replaceChildren(op);
+ op.onclick=()=>{
+ const draft=structuredClone(st);draft.addons ||= {};
+ const cost=add?add.price:vs.find(v=>v.opt===labels[1]).price-vs.find(v=>v.opt===labels[0]).price;
+ function content(){return {total:gizPriceOf(rec,draft),html:'<div class="os-body"><div class="am-grid">'+labels.map((label,i)=>'<button type="button" class="am-card od-choice-arm" data-kbw="sleep" data-kbv="'+i+'" aria-pressed="'+(on===!!i)+'">'+osCornerArt(model,i)+'<span class="am-text"><strong>'+label+'</strong><em>'+(i?'+ '+kbRub(cost):'Без доплаты')+'</em></span></button>').join('')+'</div><details class="oc-how"><summary>Как раскладывается «Дельфин»</summary><div class="am-grid"><div>'+osCornerArt(model,2)+'1. Выдвиньте секцию</div><div>'+osCornerArt(model,1)+'2. Потяните за петлю и поднимите секцию до уровня сиденья</div></div></details></div>'}}
+ showChooser(gizTitleFor(it,cur),'Спальное место',op,content,(_,i)=>{
+ on=i==='1';if(add){if(on)draft.addons[add.key]=true;else delete draft.addons[add.key]}else draft.key=vs.find(v=>v.opt===labels[+i]).key;
+ },()=>{st.addons=draft.addons;gizPick(String(it.id),'key',draft.key);tools.querySelector('.am-launch')?.focus({preventScroll:true})});
+ document.querySelector('.am-dialog[open]').classList.add('os-dialog','oc-dialog');
+ };
+}
+
+
+function amikPanel(it,rec,tools,st,cur){
+ const crops={
+  8122904238:[5,49,40,107],8123646839:[5,62,47,135],
+  8123282013:[7,46,42,110],8123378709:[7,56,43,122],
+  8123884068:[5,48,43,110],8123584128:[7,55,43,122],
+  8123107455:[2,31,59,236],8123585187:[5,50,34,106],
+  8123391376:[2,29,57,212],8123832243:[2,31,51,230],
+  8123458855:[2,30,53,257],8123486448:[3,19,51,262],
+  8123512796:[6,42,37,133],8123347902:[3,27,54,285],
+  8123385682:[1,32,63,364],8123701719:[3,26,58,217]
+ };
+ const opts=rec.addons||[],row=rec.linkRows?.[0],items=row?.items||[];
+ if((!opts.length&&!row)||opts.some(a=>a.ui!=='check'||a.grp||!/спинка|разобранном/i.test(a.label)))return;
+ const arms=items.map(li=>{
+  const id=String(li.card||it.id),obj=findItemById(id);
+  const {trec,key}=li.t==='self'?{trec:rec,key:st.key}:gizLinkTarget(rec,st,li);
+  if(!trec||!key||!obj?.img||!crops[id])return null;
+  const [frame,x,y,z]=crops[id],url=obj.img.replace(/01\.webp/,String(frame).padStart(2,'0')+'.webp');
+  const label=li.label.replace('Обычный подлокотник','Обычный').replace('Подлокотник со столиком','Со столиком').replace('Мягкие, без декора','Без декора').replace('Обычные',/Лофт/i.test(it.t)?'Широкие':'Обычные');
+  return {id,trec,key,label,url,x,y,z,hint:li.hint};
+ });
+ if(arms.some(x=>!x))return;
+ const self=items.findIndex(i=>i.t==='self');
+ const back=a=>/спинка/.test(a.label);
+ const labels=opts.map(a=>st.addons?.[a.key]?(back(a)?'Спинка в ткани дивана':'По частям'):'').filter(Boolean);
+ const opener=document.createElement('button');
+ opener.className='kf-launch am-launch';opener.type='button';opener.setAttribute('aria-haspopup','dialog');
+ const summary=[arms[self]?.label ? (row.row==='Подлокотники'?'Подлокотники':'Подлокотник') : '',...(labels.length?labels:opts.map(a=>back(a)?'Обивка спинки':'Вариант доставки'))].filter(Boolean).join(' · ');
+ opener.innerHTML='<span>Опции дивана<small>'+kbEscape(summary)+'</small></span><b aria-hidden="true">›</b>';
+ tools.querySelector('.gizAdds')?.closest('.gizRow')?.remove();
+ tools.querySelector('[data-gw="lnk"]')?.closest('.gizRow')?.remove();
+ tools.querySelector('.gizTools-h')?.remove();
+ tools.append(opener);
+ opener.onclick=()=>{
+  const draft=structuredClone(st);draft.addons ||= {};
+  let selected=self;
+  function content(){
+    const current=arms[selected]||{trec:rec,key:st.key};
+    const cards=arms.map((m,i)=>{
+     const v=gizVariant(m.trec,m.key);
+     const picture=m.id==='8123701719'
+      ? '<span class="am-detail"><img alt="Выкатной столик" src="'+kbEscape(m.url)+'" style="width:294%;transform:translate(-23%,-61%)"></span><span class="am-detail"><img alt="Выдвижные ящики" src="'+kbEscape(m.url)+'" style="width:441%;transform:translate(-82%,-61%)"></span>'
+      :'<img alt="" src="'+kbEscape(m.url)+'" style="width:'+m.z+'%;transform:translate(-'+m.x+'%,-'+m.y+'%)">';
+     return '<button type="button" class="am-card" data-kbw="arm" data-kbv="'+i+'" aria-pressed="'+(i===selected)+'"><span class="am-frame">'+picture+'</span><span class="am-text"><strong>'+kbEscape(m.label)+'</strong><em>'+kbRub(v.price)+'</em><small>'+(m.hint?kbEscape(m.hint)+'<br>':'')+'Ширина дивана '+v.cw+' см</small></span></button>';
+    }).join('');
+    const intro=cards?'<section class="am-group"><h4>'+row.row+'</h4><div class="am-grid">'+cards+'</div><p>Указана цена дивана с выбранными подлокотниками без дополнительных услуг.</p></section>':'';
+    const html=intro+(current.trec.addons||[]).map(a=>{
+
+     const isBack=back(a),on=!!draft.addons[a.key];
+     function button(enabled){
+      const label=isBack?(enabled?'В ткани дивана':'Техническая ткань'):(enabled?'По частям':'Стандартно');
+      return '<button type="button" class="am-card" data-kbw="choice" data-kbv="'+kbEscape(a.key)+'" data-kbg="'+Number(enabled)+'" aria-pressed="'+(enabled===on)+'"><span class="am-photo am-'+((isBack?0:2)+Number(enabled))+'"></span><span class="am-text"><strong>'+label+'</strong><em>'+(enabled?'+ '+kbRub(a.price):'Без доплаты')+'</em></span></button>';
+     }
+     return '<section class="am-group"><h4>'+(isBack?'Задняя сторона спинки':'Как привезти диван')+'</h4><div class="am-grid">'+button(false)+button(true)+'</div><p>'+(isBack?'Если спинка будет на виду, выберите ту же ткань, что и на сиденье.':'Из-за высокой спинки диван может не пройти в дверь или лифт. Для узких проёмов рекомендуем доставку по частям. Перед заказом измерьте проёмы и повороты.')+'</p></section>';
+    }).join('')+(opts.length?'<p class="am-note">Спинка и доставка показаны на примере. Цвет и состав секций зависят от модели.</p>':'');
+    return {html,total:gizPriceOf(current.trec,{key:current.key,addons:draft.addons})};
+  }
+  showChooser(gizTitleFor(it,cur),'Опции дивана',opener,content,(kind,key,on)=>{if(kind==='arm'){selected=Number(key);return;}
+    if(on==='1')draft.addons[key]=true;else delete draft.addons[key];
+  },()=>{if(selected!==self){
+    const m=arms[selected];GIZ_CHOICE[m.trec.mu]={key:m.key,addons:draft.addons};
+    window.__TAB_REPLACE__=true;navOpen(m.id);return;
+   }st.addons=draft.addons;gizPick(String(it.id),'key',draft.key);tools.querySelector('.am-launch')?.focus({preventScroll:true});});
+ };
+}
+
+
+function gizSofaPanel(it,rec,tools,st,cur){
+ const ids=['8445126939','8422975872'],start=ids.indexOf(String(it.id));
+ if(start<0)return;
+ const records=ids.map(id=>window.__GIZ_BEDS__['id:'+id]);
+ if(records.some(r=>!r||r.variants.length!==2))return;
+ const find=(s,h)=>records[s].variants.find(v=>v.exec===(h?'хромированные подлокотники':'без подлокотников'));
+ if(![0,1].every(s=>find(s,0)&&find(s,1)))return;
+ for(const r of records)for(const v of r.variants){
+  if(!v.sum.includes(v.exec))v.sum+=', '+v.exec;
+ }
+ const btn=document.createElement('button');btn.type='button';btn.className='kf-launch am-launch gd-open';btn.setAttribute('aria-haspopup','dialog');
+ const shape=['Прямой','С оттоманкой'];
+ btn.innerHTML='<span>Опции дивана<small>'+shape[start]+' · '+(cur.exec.startsWith('хром')?'Хромированные подлокотники':'Без подлокотников')+'</small></span><b aria-hidden="true">›</b>';
+ tools.replaceChildren(btn);
+ btn.onclick=()=>{
+ let s=start,h=Number(cur.exec.startsWith('хром'));
+ function arm(i){
+ return '<img class="gd-arm" alt="" src="/'+(i?'chrome':'arm-illustration')+'.webp">';
+ }
+ function card(type,i,on,pic,title,hint){
+ return '<button type="button" class="am-card" data-kbw="'+type+'" data-kbv="'+i+'" aria-pressed="'+(i===on)+'">'+pic+'<span class="am-text"><strong>'+title+'</strong><em>'+hint+'</em></span></button>';
+ }
+ function content(){
+ const v=find(s,h),diff=find(s,1).price-find(s,0).price;
+ const forms=shape.map((title,i)=>card('form',i,s,'<img alt="" src="/'+(i?4:2)+'.jpg">',title,find(i,h).size+' см')).join('');
+ const arms=['Без подлокотников','Хромированные'].map((title,i)=>card('arm',i,h,arm(i),title,i?'+ '+kbRub(diff):'Без доплаты')).join('');
+ return {total:v.price,html:'<div class="os-body"><h4>Форма и спальное место</h4><div class="am-grid">'+forms+'</div><h4>Подлокотники</h4><div class="am-grid">'+arms+'</div><p class="os-hint">Вариант без подлокотников показан на иллюстрации.</p></div>'}
+ }
+ showChooser('Диана','Опции дивана',btn,content,(kind,i)=>{if(kind==='form')s=+i;else h=+i;const d=document.querySelector('.gd-dialog[open]');if(d){const img=d.querySelector('.kf-head img');if(img)img.src=s?'/3.jpg':'/1.jpg'}},()=>{
+ const v=find(s,h);
+ if(s!==start){GIZ_CHOICE[records[s].mu]={key:v.key,addons:{}};window.__TAB_REPLACE__=true;navOpen(ids[s])}
+ else gizPick(ids[s],'key',v.key);
+ tools.querySelector('.gd-open')?.focus({preventScroll:true})
+ });
+ document.querySelector('.am-dialog[open]').classList.add('os-dialog','gd-dialog');
+ };
+}
+
+function menks(ev,id){
+ const it=findItemById(id),opt=getSeatOption(id);
+ if(!it||!opt||it.c!=='Тумбы под телевизор'||it.f!=='Микон'||opt.series!=='Мэнкс')return false;
+ ev?.preventDefault();ev?.stopPropagation();
+ const colors=getSeatVariants(opt), cube=!!colors;
+ let on=isSeatOptionOn(id), index=getSeatVariantIndex(id)||0;
+ const photo=({'8027392749':'3.jpg','8027470722':'17.jpg','8437998646':'7.png','8413533709':'13.png','8482498332':'10.png','8316255694':'22.png','8441613436':'28.png','8390291474':'25.png'})[id];
+ const pic=file=>'<img alt="" class="mx-img" src="/parts/'+file+'">';
+ const swatch=i=>'<span class="mx-cube mx-'+i+'" aria-hidden="true"><i></i></span>';
+ function content(){
+ const status=v=>{
+   const state=getSeatOptionAvailability(it,opt,v);
+   const tone=!state.loaded?'muted':state.available?'ok':'none';
+   return '<small class="mx-stock '+tone+'">'+kbEscape(state.label)+'</small>';
+ };
+ const front=insert=>'<span class="mx-front mx-'+id+'">'+pic(photo)+(insert?swatch(index):'')+'</span>';
+ const base=optionButton('mode','off',cube?'Без куба':'Подвесная',!on,'<b>Без доплаты</b>'+status(false),cube?front(false):pic(photo));
+ const yes=optionButton('mode','on',cube?'Тумба + куб':'Тумба + ножки',on,'<b>+'+kbRub(opt.seatPrice)+'</b>'+status(true),cube?front(true):pic('19.jpg'));
+ let html='<div class="mx-wrap"><div class="mx-grid">'+base+yes+'</div>';
+ if(cube&&on)html+='<h4>Цвет куба</h4><div class="mx-grid mx-colors">'+colors.map((v,i)=>optionButton('tone',i,v.color,i===index,'',swatch(i))).join('')+'</div>';
+ html+='<p class="mx-note">'+(cube?'Куб показан в центральной нише схематично. Оттенки примерные.':(id==='8027470722'?'Для напольной установки добавляется комплект чёрных опор.':'Пример установки на ножки показан на белой тумбе. Цвет вашей тумбы сохранится.'))+'</p></div>';
+ return {html,total:Number(it.p)+(on?Number(opt.seatPrice):0)};
+ }
+ showChooser('Мэнкс · '+it.w+' см · '+it.a['Цвет от производителя'],'Опции тумбы',ev?.target?.closest('button')||document.body,content,(key,v)=>{if(key==='mode')on=v==='on';else index=Number(v)},()=>{
+ if(on&&cube)setSeatVariant(id,index);else setSeatOptionChoice(id,on);
+ },{...it,img:photo?'/parts/'+photo:it.img});
+ return true;
+}
+
+
+window.bedPreviewOptions = {menks,openStandard, renderVariantOptions,amikPanel,osPanel,gizSofaPanel};
 
 
   function render(it){
@@ -3229,3 +3762,5 @@ var upd=function(){btn.textContent=grid.classList.contains('m-hide')?'Фильт
     applyUrl: applyUrlFromOpts
   };
 })();
+
+function amikThumb(it,li){if(it.f!=='Амик'||it.c!=='Диваны')return '';const x=li.t==='self'?it:findItemById(li.card);return x?.img?'<img class=amik-thumb alt="" src="'+esc(x.img)+'">':''}
