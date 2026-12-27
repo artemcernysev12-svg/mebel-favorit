@@ -342,3 +342,7 @@ if(typeof renderModalAttrs==='function')renderModalAttrs(_bi);}}catch(_){}
 try{if(typeof apply==='function'&&Array.isArray(window.CATALOG)&&window.CATALOG.length)apply();else if(typeof renderGrid==='function')renderGrid();}catch(_){}}).catch(function(){});}
 function schedule(){if('requestIdleCallback'in window)requestIdleCallback(go,{timeout:1500});else setTimeout(go,600);}
 if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});})();
+/* Новогоднее оформление: само включается 15 декабря и само исчезает после 14 января */
+(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=15)||(m===0&&n<=14)))return;
+function go(){var s=document.createElement('script');s.src='/festive.js?v=1';s.async=true;document.head.appendChild(s);}
+if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300);},{once:true});})();
